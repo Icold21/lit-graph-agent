@@ -21,7 +21,7 @@
 | Описание архитектуры с диаграммами | [`KP3_REPORT.md`](KP3_REPORT.md), [`assets/architecture_kp3.png`](assets/architecture_kp3.png) |
 | Работающий прототип | `litgraph` CLI + `vaults/transformer_circuits` |
 | Демонстрация | [`DEMO.md`](DEMO.md), скриншоты в `assets/` |
-| Результаты оценки качества | [`KP3_REPORT.md`](KP3_REPORT.md#6-результаты-оценки-качества), `assets/quality_kp3.png` |
+| Результаты оценки качества | [`KP3_REPORT.md`](KP3_REPORT.md#6-результаты-оценки-качества), `assets/quality_kp3.png`, `../../benchmarks/e2e/results/e2e_qwen2.5-3b.png` |
 | Тестовые данные | [`benchmarks/fixtures/scierc20.json`](../../benchmarks/fixtures/scierc20.json) |
 | Код тестирования метрик | [`benchmarks/verify_metrics.py`](../../benchmarks/verify_metrics.py), [`tests/test_benchmark.py`](../../tests/test_benchmark.py) |
 | Индивидуальный вклад | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) |
@@ -34,7 +34,7 @@
 | Файл | Назначение |
 | --- | --- |
 | `KP3_REPORT.md` | Итоговый отчёт: дорожная карта, факт, архитектура, метрики, риски, вклад, самооценка |
-| `KP3_REPORT.pdf` | Тот же отчёт в PDF (19 страниц) |
+| `KP3_REPORT.pdf` | Тот же отчёт в PDF (21 страница) |
 | `KP3_REPORT.docx` | Редактируемая версия |
 | `KP3_SLIDES.md` | Структура презентации и текст выступления на 4 минуты |
 | `kp3_presentation.pptx` | Презентация на 10 слайдов |
@@ -70,7 +70,7 @@ litgraph --check --id transformer_circuits
 Ожидаемо:
 
 ```text
-59 passed
+64 passed
 All checks passed!
 PASS: every committed metric matches an independent recomputation.
 0 errors, 0 warnings
@@ -85,7 +85,7 @@ PASS: every committed metric matches an independent recomputation.
 3. Архитектура: пять агентов, состояние, потоки `create`/`update`.
 4. Работающий прототип и метрики реального vault.
 5. Ссылка на репозиторий и инструкция по запуску.
-6. Метрики: протокол, формулы, 4 среза, CI, error analysis, ограничения.
+6. Метрики: SciERC, CI, error analysis и полносистемный LitGraph-E2E.
 7. Изменения плана и причины отклонений.
 8. Задачи до финальной защиты.
 9. Вклад каждого участника.
@@ -115,12 +115,14 @@ PASS: every committed metric matches an independent recomputation.
 ## 6. Ключевые числа
 
 ```text
-59 тестов · CI 3.10–3.13 · 0 ошибок QA
+64 тестов · CI 3.10–3.13 · 0 ошибок QA
 8 источников · 57 концептов · 68 заметок · 118 связей
 SciERC: 20 абстрактов · seed 42 · qwen3.5:4b · 0 падений
 F1: 0.422 exact · 0.583 relaxed · 0.629 content relaxed
 95% CI content relaxed: 0.557–0.702
 Прирост prompt v1 → v2: +0.079 [+0.028; +0.130]
+LitGraph-E2E: 8 тем · 5 статей · P@5 0.475 · nDCG@10 0.452
+              content F1 0.550 · QA 1.0 · 76 с на тему
 ```
 
 ---
@@ -128,7 +130,7 @@ F1: 0.422 exact · 0.583 relaxed · 0.629 content relaxed
 ## 7. Что честно не сделано
 
 - выборка не расширена до 100 абстрактов и трёх seed;
-- end-to-end метрика поиска не построена (нет `qrels`);
+- живой поиск через API не измерен: controlled E2E использует BM25 по SciERC;
 - ранжирование не откалибровано эмпирически;
 - видео заменено скриншотами и mock-пайплайном.
 

@@ -146,7 +146,7 @@ def slide_roadmap(prs, blank):
     picture(slide, ASSETS / "roadmap_slide.png", 0.55, 1.55, 12.2, 4.55)
     ui.textbox(
         slide, 0.78, 6.25, 11.8, 0.55,
-        "2 отклонения: 20 абстрактов вместо 100 и нет E2E-поиска. Компенсация — фикстура, CI, bootstrap.",
+        "2 отклонения: 20 абстрактов вместо 100 и живой E2E-поиск не измерен. Компенсация — фикстура, CI, controlled-бенчмарк.",
         14, SOFT, line_spacing=1.05,
     )
     ui.footer(slide, 3, FOOT)
@@ -214,6 +214,9 @@ def slide_quality(prs, blank):
     ui.textbox(slide, 0.78, 6.25, 11.8, 0.3,
                "Prompt v1 → v2: +0.079 [+0.028; +0.130] · baseline 3B: 0.512",
                14, INK, True)
+    ui.textbox(slide, 0.78, 6.58, 11.8, 0.3,
+               "LitGraph-E2E: P@5 0.475 · nDCG@10 0.452 · content F1 0.550 · QA 1.0",
+               14, TEAL, True)
     ui.footer(slide, 6, FOOT)
     ui.notes(slide, "2:10–2:45. SciERC: 20 абстрактов, seed 42. Exact 0.422, relaxed 0.583, content relaxed 0.629. Прирост промпта +0.079, интервал не пересекает ноль. Но CI широкий: 0.557–0.702.")
     return slide
@@ -239,7 +242,7 @@ def slide_repro(prs, blank):
         ui.textbox(slide, 0.95, y + 0.44, 4.1, 0.32, body, 14, MUTED)
 
     picture(slide, ASSETS / "terminal_verify.png", 5.45, 1.58, 7.3, 3.55)
-    ui.textbox(slide, 5.45, 5.30, 7.3, 0.3, "59 тестов · 11 тестов скорера · CI 3.10–3.13",
+    ui.textbox(slide, 5.45, 5.30, 7.3, 0.3, "64 тестов · 11 тестов скорера · CI 3.10–3.13",
                14, INK, True)
     ui.textbox(slide, 5.45, 5.70, 7.3, 0.3, "Фикстура и сырые предсказания лежат в репозитории.",
                14, SOFT)
@@ -247,7 +250,7 @@ def slide_repro(prs, blank):
                "python benchmarks/verify_metrics.py --bootstrap 5000",
                14, INK, True, font="Consolas")
     ui.footer(slide, 7, FOOT)
-    ui.notes(slide, "2:45–3:10. Метрики не нарисованы: фикстура, сырые предсказания, скорер, верификатор. Все числа пересчитываются без LLM, расхождений нет. Плюс 59 тестов и CI.")
+    ui.notes(slide, "2:45–3:10. Метрики не нарисованы: фикстура, сырые предсказания, скорер, верификатор. Все числа пересчитываются без LLM, расхождений нет. Плюс 64 тестов и CI.")
     return slide
 
 
@@ -258,7 +261,7 @@ def slide_changes(prs, blank):
 
     rows = [
         ("100 абстрактов × 3 seed", "20 × 1 seed", "~15 ч на конфигурацию", "фикстура, CI, bootstrap"),
-        ("E2E-метрика поиска", "не измерена", "нет размеченных qrels", "честно зафиксировано"),
+        ("Живой E2E-поиск", "не измерен", "нет qrels по ответам API", "controlled E2E на SciERC"),
         ("Видео демонстрации", "скриншоты", "сеть и локальная LLM", "mock-пайплайн"),
         ("Калибровка ранжирования", "эвристика", "нет эталонного порядка", "--no-elbow, параметры"),
     ]
@@ -295,7 +298,7 @@ def slide_changes(prs, blank):
                "Итоговая цель не изменилась: тема → проверенные источники → граф → библиография.",
                18, INK, True)
     ui.footer(slide, 8, FOOT)
-    ui.notes(slide, "3:10–3:35. Честно: выборка 20 вместо 100, E2E-поиск не измерен, видео заменено скриншотами, ранжирование — эвристика. Причины названы, компенсация — фикстура, CI, mock-пайплайн. Цель не изменилась.")
+    ui.notes(slide, "3:10–3:35. Честно: выборка 20 вместо 100, живой API-поиск не измерен — вместо него controlled LitGraph-E2E, видео заменено скриншотами, ранжирование — эвристика. Причины названы, компенсация — фикстура, CI, controlled-бенчмарк и mock-пайплайн. Цель не изменилась.")
     return slide
 
 
@@ -320,14 +323,14 @@ def slide_team(prs, blank):
 
     ui.shadow_card(slide, 8.75, 3.32, 3.75, 1.62, fill=PALE_TEAL, line=GREEN, radius=0.12)
     ui.textbox(slide, 8.95, 3.44, 3.3, 0.5, "8.5 / 10", 30, GREEN, True, font=FONT_BOLD)
-    ui.textbox(slide, 8.95, 4.06, 3.35, 0.80, "прототип силён,\nвыборка и E2E — слабы", 14, MUTED, line_spacing=1.0)
+    ui.textbox(slide, 8.95, 4.06, 3.35, 0.80, "прототип силён,\nвыборка и API — слабы", 14, MUTED, line_spacing=1.0)
 
     ui.shadow_card(slide, 0.75, 5.22, 11.83, 0.90, fill=CARD_ALT, line=BORDER, radius=0.10)
     ui.textbox(slide, 1.0, 5.42, 11.3, 0.5,
-               "Сильное: прототип, 59 тестов, воспроизводимость. Слабое: выборка, E2E-поиск, видео.",
+               "Сильное: прототип, 64 теста, воспроизводимость. Слабое: выборка, живой поиск, видео.",
                18, INK, True)
     ui.footer(slide, 9, FOOT)
-    ui.notes(slide, "3:35–3:55. Пять ролей, у каждого свой модуль и проверяемые артефакты. Самооценка 8.5: сильны прототип и воспроизводимость, слабы выборка и E2E-поиск.")
+    ui.notes(slide, "3:35–3:55. Пять ролей, у каждого свой модуль и проверяемые артефакты. Самооценка 8.5: сильны прототип и воспроизводимость, слабы выборка и API-поиск.")
     return slide
 
 
@@ -349,7 +352,7 @@ def slide_final(prs, blank):
         ui.textbox(slide, 3.25, y + 0.18, 9.0, 0.35, value, 18, INK, True)
 
     ui.textbox(slide, 0.78, 6.05, 11.8, 0.35,
-               "Python 3.10+ · MIT · Obsidian-native · 59 tests · SciERC benchmark",
+               "Python 3.10+ · MIT · Obsidian-native · 64 tests · SciERC + E2E",
                14, SOFT)
     ui.footer(slide, 10, FOOT)
     ui.notes(slide, "3:55–4:00. Спасибо. Ссылки на репозиторий, отчёт и инструкцию по запуску. Готовы к вопросам.")

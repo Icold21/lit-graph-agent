@@ -104,7 +104,7 @@ litgraph --check --id transformer_circuits
 
 - `docs/kp2/assets/obsidian_graph_example.png` — реальный граф;
 - `docs/kp3/assets/terminal_qa.png` — QA без ошибок;
-- `docs/kp3/assets/terminal_tests.png` — 59 тестов;
+- `docs/kp3/assets/terminal_tests.png` — 64 тестов;
 - `docs/kp3/assets/terminal_verify.png` — независимый пересчёт;
 - `docs/kp3/assets/quality_kp3.png` — метрики с CI.
 
@@ -129,6 +129,7 @@ litgraph --check --id transformer_circuits
 - [x] `verify_metrics.py` — `terminal_verify.png`.
 - [x] Граф реального vault — `obsidian_graph_example.png`.
 - [x] Метрики с CI — `quality_kp3.png`.
+- [x] LitGraph-E2E — `benchmarks/e2e/results/e2e_qwen2.5-3b.png`.
 - [x] Дорожная карта — `roadmap_kp3.png`.
 - [x] Архитектура — `architecture_kp3.png`.
 
@@ -160,5 +161,6 @@ SciERC.
 Фикстура + сырые предсказания + `verify_metrics.py` + 11 тестов скорера.
 
 **Что не сделано?**
-End-to-end метрика поиска, калибровка ранжирования, видео, расширенная
-выборка. Всё перечислено в отчёте.
+Живой поиск через API, калибровка ранжирования, видео, расширенная выборка.
+Controlled E2E на SciERC построен; live-API остаётся в backlog. Всё
+перечислено в отчёте.

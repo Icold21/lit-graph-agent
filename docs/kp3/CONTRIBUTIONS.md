@@ -14,7 +14,7 @@
 | Иван Холодило | Lead AI Engineer | [@Icold21](https://github.com/Icold21) | `agent/core.py`, `agent/workflow.py`, `agent/graph_state.py`, `agent/roles.py`, `cli.py`, `config.py` | LangGraph workflow, CLI, `_state.json`, интеграция агентов, README, отчёты и презентации КП2/КП3 |
 | Вадим Лялькин | Graph & Knowledge Engineer | [@Geniy_molodec](https://github.com/Geniy_molodec) | `agent/graph_agent.py`, `agent/concepts.py`, `storage/`, `models.py` | Онтология vault, каноникализация, `[[wikilinks]]`, graph preset, скриншоты графа |
 | Нодар Чигладзе | Data / IR Engineer | [@NodarNeo](https://github.com/NodarNeo) | `agent/retrieval_agent.py`, `search/`, `utils/http.py`, `utils/cache.py` | arXiv/S2/web-клиенты, дедупликация, retry/backoff, citation expansion, PDF, демо-сценарий |
-| Давид Чигладзе | QA / Evaluation Engineer | [@David52228](https://github.com/David52228) | `agent/evaluation_agent.py`, `qa/`, `tests/`, `benchmarks/`, `.github/workflows/ci.yml` | QA-проверки, 59 тестов, CI-матрица, SciERC-бенчмарк, верификатор метрик |
+| Давид Чигладзе | QA / Evaluation Engineer | [@David52228](https://github.com/David52228) | `agent/evaluation_agent.py`, `qa/`, `tests/`, `benchmarks/`, `.github/workflows/ci.yml` | QA-проверки, 64 тестов, CI-матрица, SciERC-бенчмарк, верификатор метрик |
 | Илья Синко | LLM Engineer | [@mang1ch5](https://github.com/mang1ch5) | `agent/prompt_agent.py`, `agent/validator.py`, `agent/synthesizer.py`, `llm/` | Промпты, консолидированная валидация, синтез, батчинг, JSON-устойчивость, prompt v2 |
 
 ---
@@ -162,6 +162,9 @@ QA-агент, тесты, CI, бенчмарк, воспроизводимос�
 - Настроен CI: Python 3.10–3.13, `ruff` fails build, `pytest` на push/PR.
 - Добавлен `litgraph --check`.
 - Реализован SciERC-бенчмарк, графики и независимый верификатор метрик.
+- Реализован полносистемный контролируемый бенчмарк LitGraph-E2E:
+  сценарии, qrels из SciERC, BM25 replay, метрики retrieval/validation/
+  selection/extraction/graph/QA и график.
 - Подготовлены фикстура, bootstrap CI и error analysis.
 
 ### 5.3. Проверка
@@ -171,6 +174,7 @@ git log --oneline -- lit_graph/qa/ tests/ benchmarks/ .github/workflows/
 pytest -q
 litgraph --check --id transformer_circuits
 python benchmarks/verify_metrics.py --bootstrap 5000
+python benchmarks/e2e/run_e2e.py --data-dir ./raw_data --rescore
 ```
 
 ### 5.4. Что готов показать и объяснить
@@ -180,6 +184,7 @@ python benchmarks/verify_metrics.py --bootstrap 5000
 - Как устроен one-to-one relaxed matching и где он ошибается.
 - Как воспроизводится метрика без повторного вызова LLM.
 - Что такое bootstrap CI и почему интервалы широкие.
+- Как LitGraph-E2E измеряет retrieval, валидацию, отбор, граф и QA за один прогон.
 
 ---
 
@@ -242,6 +247,7 @@ git log --format="%h | %(trailers:key=Co-authored-by,valueonly)"
 
 | Коммит | Зона | Что закрывает |
 | --- | --- | --- |
+| [`b0b7a57`](https://github.com/Icold21/LitGraphAgent/commit/b0b7a57) | Давид, Нодар, Иван | LitGraph-E2E: сценарии, harness, результаты |
 | [`200d8ea`](https://github.com/Icold21/LitGraphAgent/commit/200d8ea) | Давид, Илья, Иван | Фикстура, верификатор метрик, тесты скорера |
 | [`c37ed52`](https://github.com/Icold21/LitGraphAgent/commit/c37ed52) | Иван, Вадим, Нодар | Итоговый отчёт, RUNBOOK, диаграммы, evidence |
 | [`cc75708`](https://github.com/Icold21/LitGraphAgent/commit/cc75708) | Вадим, Иван, Давид | Презентация, текст выступления, скриншоты |

@@ -56,6 +56,36 @@ Raw results: [qwen2.5:3b](benchmarks/results/scierc_qwen2.5-3b.json),
 [qwen3.5:4b baseline](benchmarks/results/scierc_qwen3.5-4b.json),
 [qwen3.5:4b prompt v2](benchmarks/results/scierc_qwen3.5-4b-prompt8.json).
 
+## 🧭 Full-system benchmark: LitGraph-E2E
+
+The SciERC score covers one step. **LitGraph-E2E** runs the whole pipeline on a
+frozen SciERC corpus: search → LLM validation → ranking/selection → synthesis →
+graph → bibliography → QA. Only the live retrieval APIs are replaced by a local
+BM25 replay backend, so the benchmark is reproducible without network access.
+
+Eight topics, five papers each, `qwen2.5:3b`, zero QA errors:
+
+| Stage | Metric | Value |
+| --- | --- | ---: |
+| Retrieval | P@5 / strong P@5 | 0.475 / 0.275 |
+| Retrieval | nDCG@10 / MRR | 0.452 / 0.875 |
+| Validation | Accept rate | 0.500 |
+| Selection | Precision / strong recall | 0.475 / 0.300 |
+| Extraction | Content relaxed F1 | 0.550 |
+| Graph | Topic concept coverage | 0.667 |
+| QA | Success rate | 1.000 |
+| Runtime | Seconds per topic | 76.4 |
+
+The candidate funnel is `80 retrieved → 40 validated → 40 selected → 19 relevant`.
+The first relevant paper is usually ranked first (MRR 0.875), but multi-concept
+coverage in the top-5 is weaker (strong P@5 0.275): retrieval, not graph writing,
+is the current bottleneck.
+
+Protocol, metrics and limitations: [benchmarks/e2e/README.md](benchmarks/e2e/README.md).
+Chart: [results/e2e_qwen2.5-3b.png](benchmarks/e2e/results/e2e_qwen2.5-3b.png).
+This is a controlled pipeline benchmark, not a live-API quality claim; citation
+ranking is disabled because SciERC has no citation metadata.
+
 ## Key capabilities
 
 - **Agent team architecture.** Five specialist agents (Lead, Graph, Retrieval,
