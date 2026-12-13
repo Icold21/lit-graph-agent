@@ -1,0 +1,19 @@
+﻿                                                 ЁЯФО Search Engine Catalog (selected by the model)                                                  
+тФМтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФмтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФмтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФмтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФмтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФР
+тФВ Key              тФВ Engine                тФВ Description                                             тФВ Best for                       тФВ Citations тФВ
+тФЬтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФ╝тФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФ╝тФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФ╝тФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФ╝тФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФд
+тФВ semantic_scholar тФВ Semantic Scholar      тФВ Large cross-domain academic index (200M+ papers) with   тФВ established literature,        тФВ    yes    тФВ
+тФВ                  тФВ                       тФВ citation counts, influential-citation signals and a     тФВ impact-aware ranking, surveys  тФВ           тФВ
+тФВ                  тФВ                       тФВ citation/reference graph. Best general-purpose          тФВ and citation networks,         тФВ           тФВ
+тФВ                  тФВ                       тФВ scholarly search when impact or lineage matters.        тФВ cross-domain topics            тФВ           тФВ
+тФВ arxiv            тФВ arXiv                 тФВ Open preprint server for computer science, physics,     тФВ state-of-the-art and recent    тФВ    no     тФВ
+тФВ                  тФВ                       тФВ mathematics, statistics and related fields. Strongest   тФВ preprints, theoretical or      тФВ           тФВ
+тФВ                  тФВ                       тФВ for cutting-edge, very recent and formula-heavy work;   тФВ mathematical topics, deep PDF  тФВ           тФВ
+тФВ                  тФВ                       тФВ provides full-text PDFs but no citation counts and no   тФВ reading, emerging subfields    тФВ           тФВ
+тФВ                  тФВ                       тФВ peer-review guarantee.                                  тФВ                                тФВ           тФВ
+тФВ web              тФВ Open Web (DuckDuckGo) тФВ General web search used as a last-resort fallback.      тФВ industry / policy research,    тФВ    no     тФВ
+тФВ                  тФВ                       тФВ Useful for gray literature, industry reports,           тФВ applied engineering reports,   тФВ           тФВ
+тФВ                  тФВ                       тФВ documentation, policy papers and non-academic sources   тФВ topics with thin academic      тФВ           тФВ
+тФВ                  тФВ                       тФВ that do not live in scholarly indexes; results are      тФВ coverage                       тФВ           тФВ
+тФВ                  тФВ                       тФВ noisy and lack reliable metadata.                       тФВ                                тФВ           тФВ
+тФФтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФ┤тФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФ┤тФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФ┤тФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФ┤тФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФАтФШ
