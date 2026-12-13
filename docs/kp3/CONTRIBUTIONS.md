@@ -242,10 +242,10 @@ git log --format="%h | %(trailers:key=Co-authored-by,valueonly)"
 
 | Коммит | Зона | Что закрывает |
 | --- | --- | --- |
-| `KP3_COMMIT_BENCH` | Давид, Илья | Фикстура, верификатор метрик, тесты скорера |
-| `KP3_COMMIT_REPORT` | Иван, Вадим | Итоговый отчёт, диаграммы, README |
-| `KP3_COMMIT_DECK` | Иван, Нодар | Презентация, текст выступления, демо |
-| `KP3_COMMIT_DOCS` | Все | RUNBOOK, CONTRIBUTIONS, финальные ссылки |
+| [`200d8ea`](https://github.com/Icold21/LitGraphAgent/commit/200d8ea) | Давид, Илья, Иван | Фикстура, верификатор метрик, тесты скорера |
+| [`c37ed52`](https://github.com/Icold21/LitGraphAgent/commit/c37ed52) | Иван, Вадим, Нодар | Итоговый отчёт, RUNBOOK, диаграммы, evidence |
+| [`cc75708`](https://github.com/Icold21/LitGraphAgent/commit/cc75708) | Вадим, Иван, Давид | Презентация, текст выступления, скриншоты |
+| [`adeeb48`](https://github.com/Icold21/LitGraphAgent/commit/adeeb48) | Нодар, Илья, Иван | Ссылки на КП3 из README |
 
 Точные хеши фиксируются после коммита и дублируются в
 `docs/kp3/README.md`.
