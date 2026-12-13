@@ -66,6 +66,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--list", action="store_true", help="List existing literature bases and exit")
     parser.add_argument("--delete", action="store_true", help="Delete the base identified by --id and exit")
+    parser.add_argument("--yes", action="store_true", help="Skip the confirmation prompt for --delete")
     parser.add_argument("--check", action="store_true", help="Run QA checks on the vault identified by --id")
     parser.add_argument("--team", action="store_true", help="Show the agent team and role ownership")
     parser.add_argument(
@@ -134,6 +135,11 @@ def _print_issues(issues: list) -> None:
 
 
 def _run_check(base_id: str) -> int:
+    try:
+        base_id = LiteratureManager._validate_base_id(base_id)
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        return 1
     vault_path = settings.default_vaults_dir / base_id
     if not vault_path.exists():
         console.print(f"[red]Vault not found: {vault_path}[/red]")
@@ -198,6 +204,16 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.delete:
             manager = LiteratureManager(root_vaults_dir=settings.default_vaults_dir)
+            if not args.yes:
+                if not sys.stdin.isatty():
+                    console.print(
+                        "[red]Refusing to delete without --yes in a non-interactive shell.[/red]"
+                    )
+                    return 1
+                answer = input(f"Type the base id '{args.id}' to confirm deletion: ").strip()
+                if answer != args.id.strip():
+                    console.print("[yellow]Deletion cancelled.[/yellow]")
+                    return 1
             manager.delete_base(args.id)
             console.print(f"[green]Deleted base '{args.id}'.[/green]")
             return 0
@@ -235,7 +251,7 @@ def main(argv: list[str] | None = None) -> int:
             deep_scan=args.deep,
         )
         if result is None:
-            console.print(f"[red]Base '{args.id}' already exists. Use --update to extend it.[/red]")
+            console.print(f"[red]{manager.last_error or f'Could not create base {args.id!r}.'}[/red]")
             return 1
         return 0
     except KeyboardInterrupt:

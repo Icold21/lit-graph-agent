@@ -267,6 +267,7 @@ class LiteratureAgent:
         )
         self._bind_vault(vault)
         state.updated_at = utc_now_iso()
+        original_topic = state.topic
         combined_topic = f"{state.topic} {directive_or_query}"
         before = len(state.papers)
 
@@ -280,6 +281,9 @@ class LiteratureAgent:
             deep_scan=deep_scan,
         )
         updated = LiteratureBaseState(**final["base"])
+        # The directive is a one-off search hint, not a permanent topic rewrite.
+        # Keep the original topic so repeated updates do not grow it without bound.
+        updated.topic = original_topic
         added = len(updated.papers) - before
 
         if added <= 0:
