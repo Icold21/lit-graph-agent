@@ -460,7 +460,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             scenario = by_id[item["id"]]
             item["retrieval"] = retrieval_metrics(item["ranked_ids"], scenario["qrels"])
             item["selection"] = selected_metrics(item["selected_ids"], scenario["qrels"])
-            item["validation"] = validation_from_activity(args.runs_dir / item["id"])
+            if (args.runs_dir / item["id"] / "_Agent_Activity.md").exists():
+                item["validation"] = validation_from_activity(args.runs_dir / item["id"])
             refreshed.append(item)
         existing["aggregate"] = aggregate(refreshed)
         existing["per_scenario"] = refreshed
