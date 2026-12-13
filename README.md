@@ -50,6 +50,8 @@ so the numbers are not directly comparable.
 
 Protocol and reproduction: [benchmarks/README.md](benchmarks/README.md).
 Harness: [benchmarks/scierc_benchmark.py](benchmarks/scierc_benchmark.py).
+Verify the committed numbers without an LLM (frozen fixture + independent
+recomputation): `python benchmarks/verify_metrics.py --bootstrap 5000`.
 Raw results: [qwen2.5:3b](benchmarks/results/scierc_qwen2.5-3b.json),
 [qwen3.5:4b baseline](benchmarks/results/scierc_qwen3.5-4b.json),
 [qwen3.5:4b prompt v2](benchmarks/results/scierc_qwen3.5-4b-prompt8.json).
@@ -303,6 +305,7 @@ vaults/transformer_circuits/
 pytest -q
 ruff check lit_graph tests
 litgraph --check --id your_base
+python benchmarks/verify_metrics.py --bootstrap 5000
 ```
 
 The Retrieval agent asks the LLM agent to choose a search strategy from the
@@ -334,7 +337,8 @@ Project documents:
 - [docs/LLM_LAYER.md](docs/LLM_LAYER.md) — prompts, validation and synthesis;
 - [docs/KG_METRICS.md](docs/KG_METRICS.md) — standard metrics for KG benchmarks and what to report;
 - [docs/LitGraphAgent_Handbook.pdf](docs/LitGraphAgent_Handbook.pdf) — full 60+ page technical handbook for newcomers (architecture, agents, metrics, runbook);
-- [docs/kp2/README.md](docs/kp2/README.md) — milestone 2 report, slides, demo script and contribution evidence.
+- [docs/kp2/README.md](docs/kp2/README.md) — milestone 2 report, slides, demo script and contribution evidence;
+- [docs/kp3/README.md](docs/kp3/README.md) — final report, 4-minute deck, runbook, demo, contributions and reproducible metrics.
 
 ## Contributors
 
