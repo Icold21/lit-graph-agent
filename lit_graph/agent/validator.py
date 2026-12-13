@@ -15,6 +15,21 @@ def _to_float(value: Any, default: float = 0.0) -> float:
         return default
 
 
+def _to_bool(value: Any, default: bool = False) -> bool:
+    """Parse JSON-ish booleans without treating "false" as truthy."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return value != 0
+    if isinstance(value, str):
+        cleaned = value.strip().lower()
+        if cleaned in {"true", "yes", "y", "1"}:
+            return True
+        if cleaned in {"false", "no", "n", "0", ""}:
+            return False
+    return default
+
+
 class LiteratureValidator:
     """Fast consolidated scientific and requirements validation pipeline."""
 
@@ -43,6 +58,6 @@ class LiteratureValidator:
 
         paper.topic_relevance_score = _to_float(res.get("topic_score"))
         paper.topic_relevance_reason = str(res.get("reason") or "No reason provided")
-        paper.requirements_met = bool(res.get("meets_requirements", False))
-        is_relevant = bool(res.get("is_relevant", False))
+        paper.requirements_met = _to_bool(res.get("meets_requirements", False))
+        is_relevant = _to_bool(res.get("is_relevant", False))
         return is_relevant and paper.requirements_met
