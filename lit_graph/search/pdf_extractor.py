@@ -20,9 +20,10 @@ class EphemeralPDFReader:
             return None
         url = doi_or_url.strip()
         if "arxiv.org/abs/" in url:
-            return url.replace("arxiv.org/abs/", "arxiv.org/pdf/") + ".pdf"
+            # arXiv serves the PDF at /pdf/<id>, without an extra .pdf suffix.
+            return url.replace("arxiv.org/abs/", "arxiv.org/pdf/").split("?")[0].rstrip("/")
         if "arxiv.org/pdf/" in url:
-            return url if url.endswith(".pdf") else f"{url}.pdf"
+            return url.split("?")[0]
         if url.lower().endswith(".pdf"):
             return url
         return None

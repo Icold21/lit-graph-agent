@@ -57,15 +57,26 @@ class SemanticScholarClient:
             return results
 
         for item in data:
+            paper_id = item.get("paperId")
+            if not paper_id:
+                continue
             open_access = item.get("openAccessPdf") or {}
             external_ids = item.get("externalIds") or {}
+            if not isinstance(open_access, dict):
+                open_access = {}
+            if not isinstance(external_ids, dict):
+                external_ids = {}
             doi = external_ids.get("DOI")
             url_value = item.get("url") or (f"https://doi.org/{doi}" if doi else None)
             results.append(
                 {
-                    "id": f"s2_{item.get('paperId')}",
+                    "id": f"s2_{paper_id}",
                     "title": (item.get("title") or "Untitled").strip(),
-                    "authors": [author.get("name", "") for author in item.get("authors", []) if author.get("name")],
+                    "authors": [
+                        author.get("name", "")
+                        for author in (item.get("authors") or [])
+                        if isinstance(author, dict) and author.get("name")
+                    ],
                     "year": item.get("year"),
                     "venue": item.get("venue") or "Semantic Scholar",
                     "doi_or_url": url_value,
