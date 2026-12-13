@@ -28,7 +28,7 @@ OpenAI-совместимый API. Без LLM работают только оф
 ## 2. Установка
 
 ```bash
-git clone https://github.com/Icold21/LitGraphAgent.git
+git clone https://github.com/Icold21/lit-graph-agent.git
 cd LitGraphAgent
 python -m venv .venv
 ```
@@ -243,7 +243,7 @@ python benchmarks/verify_metrics.py --bootstrap 5000
 Ожидаемо:
 
 ```text
-64 passed
+79 passed
 All checks passed!
 PASS: every committed metric matches an independent recomputation.
 ```
@@ -342,7 +342,7 @@ python benchmarks/plot_results.py \
 - [ ] `litgraph --version` работает.
 - [ ] `litgraph --team` показывает 5 ролей.
 - [ ] `litgraph --tools` показывает 3 движка.
-- [ ] `pytest -q` — 64 passed.
+- [ ] `pytest -q` — 79 passed.
 - [ ] `ruff check lit_graph tests benchmarks` — без ошибок.
 - [ ] `python benchmarks/verify_metrics.py` — PASS.
 - [ ] `litgraph --check --id transformer_circuits` — 0 errors.

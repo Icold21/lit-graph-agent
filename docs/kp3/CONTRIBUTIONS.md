@@ -14,7 +14,7 @@
 | Иван Холодило | Lead AI Engineer | [@Icold21](https://github.com/Icold21) | `agent/core.py`, `agent/workflow.py`, `agent/graph_state.py`, `agent/roles.py`, `cli.py`, `config.py` | LangGraph workflow, CLI, `_state.json`, интеграция агентов, README, отчёты и презентации КП2/КП3 |
 | Вадим Лялькин | Graph & Knowledge Engineer | [@Geniy_molodec](https://github.com/Geniy_molodec) | `agent/graph_agent.py`, `agent/concepts.py`, `storage/`, `models.py` | Онтология vault, каноникализация, `[[wikilinks]]`, graph preset, скриншоты графа |
 | Нодар Чигладзе | Data / IR Engineer | [@NodarNeo](https://github.com/NodarNeo) | `agent/retrieval_agent.py`, `search/`, `utils/http.py`, `utils/cache.py` | arXiv/S2/web-клиенты, дедупликация, retry/backoff, citation expansion, PDF, демо-сценарий |
-| Давид Чигладзе | QA / Evaluation Engineer | [@David52228](https://github.com/David52228) | `agent/evaluation_agent.py`, `qa/`, `tests/`, `benchmarks/`, `.github/workflows/ci.yml` | QA-проверки, 64 тестов, CI-матрица, SciERC-бенчмарк, верификатор метрик |
+| Давид Чигладзе | QA / Evaluation Engineer | [@David52228](https://github.com/David52228) | `agent/evaluation_agent.py`, `qa/`, `tests/`, `benchmarks/`, `.github/workflows/ci.yml` | QA-проверки, 79 тестов, CI-матрица, SciERC-бенчмарк, верификатор метрик |
 | Илья Синко | LLM Engineer | [@mang1ch5](https://github.com/mang1ch5) | `agent/prompt_agent.py`, `agent/validator.py`, `agent/synthesizer.py`, `llm/` | Промпты, консолидированная валидация, синтез, батчинг, JSON-устойчивость, prompt v2 |
 
 ---
@@ -247,6 +247,8 @@ git log --format="%h | %(trailers:key=Co-authored-by,valueonly)"
 
 | Коммит | Зона | Что закрывает |
 | --- | --- | --- |
+| [`1baa69e`](https://github.com/Icold21/LitGraphAgent/commit/1baa69e) | Давид, Нодар, Иван | LitGraph-E2E: 19 тем, bootstrap CI, график |
+| [`51c1b21`](https://github.com/Icold21/LitGraphAgent/commit/51c1b21) | Иван, Вадим, Давид | Аудит: валидация, CLI, S2/PDF, конфиг |
 | [`b0b7a57`](https://github.com/Icold21/LitGraphAgent/commit/b0b7a57) | Давид, Нодар, Иван | LitGraph-E2E: сценарии, harness, результаты |
 | [`200d8ea`](https://github.com/Icold21/LitGraphAgent/commit/200d8ea) | Давид, Илья, Иван | Фикстура, верификатор метрик, тесты скорера |
 | [`c37ed52`](https://github.com/Icold21/LitGraphAgent/commit/c37ed52) | Иван, Вадим, Нодар | Итоговый отчёт, RUNBOOK, диаграммы, evidence |

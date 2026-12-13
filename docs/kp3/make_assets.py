@@ -122,7 +122,7 @@ def draw_architecture() -> Path:
     box(ax, 0.78, 0.38, 0.20, 0.19, "Durable state",
         ["_state.json (atomic write)", "incremental --update", "search_plan provenance"], AMBER, body_size=7.8)
     box(ax, 0.78, 0.14, 0.20, 0.19, "Quality loop",
-        ["64 tests · CI 3.10–3.13", "SciERC + frozen fixture", "independent metric verifier"], RED, body_size=7.8)
+        ["79 tests · CI 3.10–3.13", "SciERC + frozen fixture", "independent metric verifier"], RED, body_size=7.8)
 
     arrow(ax, (0.21, 0.66), (0.245, 0.66), color=BLUE, width=2)
     arrow(ax, (0.21, 0.46), (0.245, 0.58), color=SOFT, width=1.2, style="<|-|>")
@@ -153,7 +153,7 @@ def draw_roadmap() -> Path:
     stages = [
         ("6 Oct", "MVP", "search + filtering + Obsidian notes", "full vault: sources, concepts, bibliography, synthesis", "DONE", GREEN),
         ("5 Nov", "Modular search", "engine catalog, LLM routing, first metrics", "3 engines + SearchRouter; SciERC v1 = 0.349 exact", "DONE", GREEN),
-        ("25 Nov", "Test & stabilize", "ranking calibration, incremental updates", "64 tests, CI matrix, QA agent, safe --update; ranking heuristic", "DONE · caveat", AMBER),
+        ("25 Nov", "Test & stabilize", "ranking calibration, incremental updates", "79 tests, CI matrix, QA agent, safe --update; ranking heuristic", "DONE · caveat", AMBER),
         ("15 Dec", "Final release", "final metrics, demo, documentation", "frozen fixture, CI verifier, LitGraph-E2E, report, deck", "DONE · caveat", AMBER),
     ]
 

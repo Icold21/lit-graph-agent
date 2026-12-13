@@ -63,22 +63,22 @@ frozen SciERC corpus: search → LLM validation → ranking/selection → synthe
 graph → bibliography → QA. Only the live retrieval APIs are replaced by a local
 BM25 replay backend, so the benchmark is reproducible without network access.
 
-Eight topics, five papers each, `qwen2.5:3b`, zero QA errors:
+19 topics, five papers each, `qwen2.5:3b`, zero QA errors:
 
 | Stage | Metric | Value |
 | --- | --- | ---: |
-| Retrieval | P@5 / strong P@5 | 0.475 / 0.275 |
-| Retrieval | nDCG@10 / MRR | 0.452 / 0.875 |
+| Retrieval | P@5 / strong P@5 | 0.484 / 0.221 |
+| Retrieval | nDCG@10 / MRR | 0.459 / 0.882 |
 | Validation | Accept rate | 0.500 |
-| Selection | Precision / strong recall | 0.475 / 0.300 |
-| Extraction | Content relaxed F1 | 0.550 |
-| Graph | Topic concept coverage | 0.667 |
+| Selection | Precision / strong recall | 0.484 / 0.361 |
+| Extraction | Content relaxed F1 | 0.508 |
+| Graph | Topic concept coverage | 0.544 |
 | QA | Success rate | 1.000 |
-| Runtime | Seconds per topic | 76.4 |
+| Runtime | Mean / median seconds per topic | 126.2 / 81.0 |
 
-The candidate funnel is `80 retrieved → 40 validated → 40 selected → 19 relevant`.
-The first relevant paper is usually ranked first (MRR 0.875), but multi-concept
-coverage in the top-5 is weaker (strong P@5 0.275): retrieval, not graph writing,
+The candidate funnel is `190 retrieved → 95 validated → 95 selected → 46 relevant`.
+The first relevant paper is usually ranked first (MRR 0.882), but multi-concept
+coverage in the top-5 is weaker (strong P@5 0.221): retrieval, not graph writing,
 is the current bottleneck.
 
 Protocol, metrics and limitations: [benchmarks/e2e/README.md](benchmarks/e2e/README.md).
@@ -193,7 +193,7 @@ EvaluationAgent: connectivity / format / state audit --> QA report
 ## Installation
 
 ```bash
-git clone https://github.com/Icold21/LitGraphAgent.git
+git clone https://github.com/Icold21/lit-graph-agent.git
 cd LitGraphAgent
 python -m venv .venv
 
@@ -288,7 +288,7 @@ litgraph --id "transformer_circuits" --update "Induction heads" --deep
 # Inspect, audit or remove bases
 litgraph --list
 litgraph --check --id "transformer_circuits"
-litgraph --delete --id "transformer_circuits"
+litgraph --delete --id "transformer_circuits" --yes
 
 # Team and agent ownership
 litgraph --team
