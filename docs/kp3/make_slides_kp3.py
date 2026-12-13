@@ -14,8 +14,9 @@ from pathlib import Path
 
 from PIL import Image
 from pptx import Presentation
+from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN
-from pptx.util import Inches
+from pptx.util import Inches, Pt
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets"
@@ -46,6 +47,30 @@ FONT = ui.FONT
 FONT_BOLD = ui.FONT_BOLD
 
 FOOT = "LitGraphAgent · КП3 · декабрь 2026"
+REPO = "github.com/Icold21/lit-graph-agent"
+
+
+def typeset(slide, x, y, w, h, value, size, color=INK, bold=False, align=PP_ALIGN.LEFT,
+         font=FONT, line_spacing=None):
+    """Text box with an exact font size (no deck-wide rounding)."""
+    box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    frame = box.text_frame
+    frame.word_wrap = True
+    frame.margin_left = 0
+    frame.margin_right = 0
+    frame.margin_top = 0
+    frame.margin_bottom = 0
+    paragraph = frame.paragraphs[0]
+    paragraph.alignment = align
+    if line_spacing:
+        paragraph.line_spacing = line_spacing
+    run = paragraph.add_run()
+    run.text = value
+    run.font.name = font
+    run.font.size = Pt(size)
+    run.font.bold = bold
+    run.font.color.rgb = color
+    return box
 
 
 def picture(slide, path: Path, x: float, y: float, max_w: float, max_h: float) -> None:
@@ -63,10 +88,10 @@ def picture(slide, path: Path, x: float, y: float, max_w: float, max_h: float) -
     )
 
 
-def card(slide, x, y, w, h, title, body, accent=TEAL, pale=CARD, title_size=18, body_size=14):
+def card(slide, x, y, w, h, title, body, accent=TEAL, pale=CARD, title_size=18, body_size=15):
     ui.shadow_card(slide, x, y, w, h, fill=pale, line=accent, radius=0.12)
-    ui.textbox(slide, x + 0.22, y + 0.14, w - 0.44, 0.35, title, title_size, accent, True)
-    ui.textbox(slide, x + 0.22, y + 0.55, w - 0.44, h - 0.65, body, body_size, MUTED, line_spacing=1.05)
+    typeset(slide, x + 0.22, y + 0.14, w - 0.44, 0.35, title, title_size, accent, True)
+    typeset(slide, x + 0.22, y + 0.56, w - 0.44, h - 0.64, body, body_size, MUTED, line_spacing=1.05)
 
 
 def new_slide(prs, blank):
@@ -94,7 +119,7 @@ def slide_title(prs, blank):
         x += width + 0.10
 
     ui.shadow_card(slide, 0.78, 4.02, 6.35, 0.52, fill=CARD, line=BORDER, radius=0.16)
-    ui.textbox(slide, 1.0, 4.13, 5.9, 0.3, "github.com/Icold21/LitGraphAgent", 14, INK, True)
+    typeset(slide, 1.0, 4.14, 5.9, 0.3, REPO, 15, INK, True)
     ui.textbox(slide, 0.78, 4.82, 6.6, 0.3, "Команда AI-RIldium · КП3 · 15 декабря 2026", 14, SOFT, True)
     ui.textbox(slide, 0.78, 5.18, 6.6, 0.3, "4 минуты доклада · 1 минута вопросов", 14, SOFT)
 
@@ -119,12 +144,12 @@ def slide_problem(prs, blank):
     ui.heading(slide, "Статей слишком много,\nа связей между ними нет", 40, y=0.72)
 
     cards = [
-        ("Информационный шум", "Сотни препринтов по теме. Вручную не просмотреть и не отличить ключевое от проходного.", TEAL, PALE_TEAL),
-        ("Потеря связей", "Даже найденные статьи нужно связать: кто какой метод использует, где общий концепт.", PURPLE, PALE_PURPLE),
+        ("Информационный шум", "Сотни препринтов по теме. Вручную не отличить ключевое от проходного.", TEAL, PALE_TEAL),
+        ("Потеря связей", "Найденные статьи нужно связать: кто какой метод использует, где общий концепт.", PURPLE, PALE_PURPLE),
         ("Рутина оформления", "Библиография, цитаты, конспекты и ссылки отнимают дни.", AMBER, PALE_AMBER),
     ]
     for index, (title, body, accent, pale) in enumerate(cards):
-        card(slide, 0.75 + index * 4.05, 2.55, 3.82, 1.80, title, body, accent, pale)
+        card(slide, 0.75 + index * 4.05, 2.55, 3.82, 1.80, title, body, accent, pale, body_size=16)
 
     ui.shadow_card(slide, 0.75, 4.55, 11.83, 0.85, fill=PALE_BLUE, line=BLUE, radius=0.10)
     ui.textbox(slide, 1.0, 4.75, 11.3, 0.45,
@@ -142,83 +167,187 @@ def slide_problem(prs, blank):
 def slide_roadmap(prs, blank):
     slide = new_slide(prs, blank)
     ui.section(slide, "Дорожная карта")
-    ui.heading(slide, "План и фактический статус", 40)
-    picture(slide, ASSETS / "roadmap_slide.png", 0.55, 1.55, 12.2, 4.55)
-    ui.textbox(
-        slide, 0.78, 6.25, 11.8, 0.55,
-        "2 отклонения: 20 абстрактов вместо 100 и живой E2E-поиск не измерен. Компенсация — фикстура, CI, controlled-бенчмарк.",
-        14, SOFT, line_spacing=1.05,
+    typeset(slide, 0.75, 0.72, 11.9, 0.8, "План и фактический статус", 40, INK, True, font=FONT_BOLD)
+
+    milestones = [
+        ("6 ОКТ", "MVP", "ГОТОВО", GREEN,
+         "Поиск, фильтрация,\nObsidian-заметки",
+         "Полный vault: источники,\nконцепты, синтез, библиография"),
+        ("5 НОЯ", "Модульный поиск", "ГОТОВО", GREEN,
+         "Каталог движков,\nLLM-роутинг, метрики",
+         "3 движка + SearchRouter,\nSciERC v1: 0.349 exact"),
+        ("25 НОЯ", "Стабилизация", "ОГОВОРКА", AMBER,
+         "Ранжирование,\nинкрементальные апдейты",
+         "79 тестов, CI, QA-агент,\nбезопасный --update; эвристика"),
+        ("15 ДЕК", "Финальный релиз", "ОГОВОРКА", AMBER,
+         "Финальные метрики,\nдемо, документация",
+         "Фикстура, верификатор,\nLitGraph-E2E, отчёт и доклад"),
+    ]
+
+    axis_y = 2.40
+    line = slide.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, Inches(0.85), Inches(axis_y), Inches(11.5), Inches(0.045)
+    )
+    line.fill.solid()
+    line.fill.fore_color.rgb = BORDER
+    line.line.fill.background()
+    ui.no_shadow(line)
+
+    for index, (date, title, status, accent, planned, actual) in enumerate(milestones):
+        x = 0.75 + index * 3.00
+        center = x + 1.425
+        typeset(slide, x, 1.52, 2.85, 0.3, date, 14, accent, True, align=PP_ALIGN.CENTER)
+        typeset(slide, x, 1.82, 2.85, 0.38, title, 18, INK, True, align=PP_ALIGN.CENTER, font=FONT_BOLD)
+
+        dot = slide.shapes.add_shape(
+            MSO_SHAPE.OVAL, Inches(center - 0.15), Inches(axis_y - 0.13), Inches(0.30), Inches(0.30)
+        )
+        dot.fill.solid()
+        dot.fill.fore_color.rgb = accent
+        dot.line.color.rgb = WHITE
+        dot.line.width = Pt(3)
+        ui.no_shadow(dot)
+
+        ui.shadow_card(slide, x, 2.72, 2.85, 2.70, fill=CARD, line=BORDER, radius=0.10)
+        pill_width = 0.62 + len(status) * 0.088
+        ui.pill(slide, x + 0.18, 2.88, pill_width, 0.34, status, accent, WHITE, 10.5)
+        typeset(slide, x + 0.18, 3.36, 2.5, 0.28, "ПЛАН", 12.5, SOFT, True)
+        typeset(slide, x + 0.18, 3.64, 2.52, 0.66, planned, 14, MUTED, line_spacing=1.05)
+        typeset(slide, x + 0.18, 4.36, 2.5, 0.28, "ФАКТ", 12.5, accent, True)
+        typeset(slide, x + 0.18, 4.64, 2.52, 0.72, actual, 14, INK, line_spacing=1.05)
+
+    typeset(
+        slide, 0.78, 5.62, 11.8, 0.65,
+        "2 отклонения: 20 абстрактов вместо 100 и живой E2E-поиск не измерен.\n"
+        "Компенсация — фикстура, CI и controlled-бенчмарк.",
+        14, SOFT, line_spacing=1.1,
     )
     ui.footer(slide, 3, FOOT)
-    ui.notes(slide, "0:40–1:10. Все четыре вехи закрыты. Два отклонения: выборка 20 вместо 100 и нет end-to-end метрики поиска. Причины — время и отсутствие qrels; что сделали вместо — фикстура, CI, bootstrap.")
+    ui.notes(slide, "0:40–1:10. Все четыре вехи закрыты. Два отклонения: 20 абстрактов вместо 100 и нет end-to-end метрики live-поиска. Что сделали вместо — фикстура, CI, bootstrap и controlled-бенчмарк.")
     return slide
 
 
 def slide_architecture(prs, blank):
     slide = new_slide(prs, blank)
     ui.section(slide, "Архитектура")
-    ui.heading(slide, "Пять агентов, одно состояние", 40)
-    picture(slide, ASSETS / "architecture_slide.png", 1.45, 1.62, 10.4, 4.88)
-    ui.textbox(
-        slide, 0.78, 6.52, 11.8, 0.35,
-        "LangGraph маршрутизирует; бизнес-логика — в агентах; каждый шаг — событие в _Agent_Activity.md.",
+    typeset(slide, 0.75, 0.72, 11.9, 0.8, "Пять агентов, одно состояние", 40, INK, True, font=FONT_BOLD)
+
+    agents = [
+        ("Lead", "CLI, конфиг,\nLangGraph, состояние", TEAL, PALE_TEAL),
+        ("Retrieval", "3 движка, дедуп,\nцитаты, PDF", BLUE, PALE_BLUE),
+        ("Prompt", "валидация, синтез,\nконцепты, библиография", PURPLE, PALE_PURPLE),
+        ("Graph", "онтология, wikilinks,\nvault, _state.json", GREEN, PALE_TEAL),
+        ("QA", "ссылки, формат,\nдубли, целостность", AMBER, PALE_AMBER),
+    ]
+    x = 0.75
+    for index, (name, body, accent, pale) in enumerate(agents):
+        ui.shadow_card(slide, x, 1.75, 2.12, 1.65, fill=pale, line=accent, radius=0.12)
+        typeset(slide, x + 0.17, 1.90, 1.8, 0.32, name, 18, accent, True, font=FONT_BOLD)
+        typeset(slide, x + 0.17, 2.30, 1.8, 0.95, body, 13.5, MUTED, line_spacing=1.05)
+        if index < 4:
+            arrow = slide.shapes.add_shape(
+                MSO_SHAPE.RIGHT_ARROW, Inches(x + 2.17), Inches(2.46), Inches(0.22), Inches(0.22)
+            )
+            arrow.fill.solid()
+            arrow.fill.fore_color.rgb = BORDER
+            arrow.line.fill.background()
+            ui.no_shadow(arrow)
+        x += 2.42
+
+    ui.shadow_card(slide, 0.75, 3.62, 11.83, 0.86, fill=CARD_ALT, line=BORDER, radius=0.10)
+    typeset(slide, 1.0, 3.76, 11.3, 0.32, "ResearchState — общий для всех узлов", 18, INK, True, font=FONT_BOLD)
+    typeset(
+        slide, 1.0, 4.12, 11.3, 0.28,
+        "papers · concepts · edges · activity · search_plan   →   _state.json после каждого запуска",
+        13.5, MUTED,
+    )
+
+    bottom = [
+        ("LangGraph", "явные узлы и условные рёбра,\nMemorySaver на запуск", BLUE, PALE_BLUE),
+        ("Obsidian vault", "Sources/ + Concepts/, _Overview,\n_Bibliography и references.bib", PURPLE, PALE_PURPLE),
+        ("Качество", "79 тестов, CI 3.10–3.13,\nверификатор метрик", GREEN, CARD_ALT),
+    ]
+    x = 0.75
+    for name, body, accent, pale in bottom:
+        ui.shadow_card(slide, x, 4.70, 3.73, 1.24, fill=pale, line=accent, radius=0.12)
+        typeset(slide, x + 0.20, 4.84, 3.3, 0.3, name, 18, accent, True, font=FONT_BOLD)
+        typeset(slide, x + 0.20, 5.22, 3.33, 0.62, body, 13.5, MUTED, line_spacing=1.05)
+        x += 4.01
+
+    typeset(
+        slide, 0.75, 6.22, 11.85, 0.45,
+        "Бизнес-логика живёт в агентах. Граф маршрутизирует шаги и пишет hand-off в _Agent_Activity.md.",
         14, SOFT,
     )
     ui.footer(slide, 4, FOOT)
-    ui.notes(slide, "1:10–1:40. Пять ролей: Lead, Retrieval, Prompt, Graph, QA. Общее состояние ResearchState, явные узлы LangGraph, журнал hand-off. LangGraph не содержит бизнес-логику.")
+    ui.notes(slide, "1:10–1:40. Пять ролей: Lead, Retrieval, Prompt, Graph, QA. Общее состояние ResearchState, явные узлы LangGraph, журнал hand-off. Бизнес-логика — в агентах, граф только маршрутизирует.")
     return slide
 
 
 def slide_prototype(prs, blank):
     slide = new_slide(prs, blank)
     ui.section(slide, "Работающий прототип")
-    ui.heading(slide, "Реальный vault, а не макет", 40)
-    picture(slide, HERE.parent / "kp2" / "assets" / "obsidian_graph_example.png", 0.55, 1.72, 7.0, 4.55)
+    typeset(slide, 0.75, 0.72, 11.9, 0.8, "Реальный vault, а не макет", 40, INK, True, font=FONT_BOLD)
+    picture(slide, ASSETS / "vault_graph_hero.png", 0.55, 1.58, 7.3, 4.4)
 
     stats = [("8", "источников", TEAL, PALE_TEAL),
              ("57", "концептов", PURPLE, PALE_PURPLE),
              ("118", "связей", BLUE, PALE_BLUE),
              ("0", "ошибок QA", GREEN, CARD_ALT)]
     for index, (value, label, accent, pale) in enumerate(stats):
-        y = 1.72 + index * 1.12
-        ui.shadow_card(slide, 7.95, y, 4.62, 0.98, fill=pale, line=accent, radius=0.12)
-        ui.textbox(slide, 8.18, y + 0.12, 0.9, 0.5, value, 30, accent, True, font=FONT_BOLD)
-        ui.textbox(slide, 9.05, y + 0.30, 3.3, 0.4, label, 18, INK, True)
+        y = 1.58 + index * 1.16
+        ui.shadow_card(slide, 8.15, y, 4.42, 1.00, fill=pale, line=accent, radius=0.12)
+        typeset(slide, 8.38, y + 0.20, 1.1, 0.55, value, 30, accent, True, font=FONT_BOLD)
+        typeset(slide, 9.35, y + 0.36, 3.05, 0.35, label, 15, INK, True)
 
-    ui.textbox(slide, 0.78, 6.40, 11.8, 0.3,
-               "litgraph --check --id transformer_circuits  →  0 errors, 0 warnings",
-               14, INK, True)
+    typeset(
+        slide, 0.75, 6.10, 7.2, 0.55,
+        "Фрагмент transformer_circuits: концепты слева, источники справа,\nсвязи взяты из реальных [[wikilinks]].",
+        13.5, SOFT, line_spacing=1.1,
+    )
+    typeset(
+        slide, 0.75, 6.68, 7.4, 0.25,
+        "litgraph --check --id transformer_circuits  →  0 errors, 0 warnings",
+        12.5, INK, True, font="Consolas",
+    )
     ui.footer(slide, 5, FOOT)
-    ui.notes(slide, "1:40–2:10. Это реальный vault: 8 источников, 57 концептов, 118 связей, 0 ошибок QA. Граф построен из [[wikilinks]], concept hubs содержат определения и обратные ссылки.")
+    ui.notes(slide, "1:40–2:10. Это реальный vault: 8 источников, 57 концептов, 118 связей, 0 ошибок QA. Слева — концепты, справа — источники; каждое ребро — реальный [[wikilink]] из заметки.")
     return slide
 
 
 def slide_quality(prs, blank):
     slide = new_slide(prs, blank)
     ui.section(slide, "Качество")
-    ui.heading(slide, "4 среза и честный интервал", 40)
-    picture(slide, ASSETS / "quality_slide.png", 0.55, 1.75, 8.0, 3.85)
+    typeset(slide, 0.75, 0.72, 11.9, 0.8, "Качество: SciERC и полный E2E", 40, INK, True, font=FONT_BOLD)
+    picture(slide, ASSETS / "quality_slide.png", 0.5, 1.62, 8.1, 3.9)
 
-    stats = [("0.422", "exact", BLUE, PALE_BLUE),
-             ("0.583", "relaxed", TEAL, PALE_TEAL),
-             ("0.629", "content relaxed", GREEN, PALE_TEAL)]
+    stats = [("0.422", "exact F1 · SciERC", BLUE, PALE_BLUE),
+             ("0.583", "relaxed F1 · SciERC", TEAL, PALE_TEAL),
+             ("0.629", "content F1 · SciERC", GREEN, CARD_ALT),
+             ("0.484", "P@5 · LitGraph-E2E", PURPLE, PALE_PURPLE)]
     for index, (value, label, accent, pale) in enumerate(stats):
-        y = 1.72 + index * 1.22
-        ui.shadow_card(slide, 8.85, y, 3.72, 1.06, fill=pale, line=accent, radius=0.12)
-        ui.textbox(slide, 9.05, y + 0.10, 2.0, 0.5, value, 30, accent, True, font=FONT_BOLD)
-        ui.textbox(slide, 9.05, y + 0.64, 3.2, 0.3, label, 14, MUTED, True)
+        y = 1.62 + index * 0.96
+        ui.shadow_card(slide, 8.78, y, 3.8, 0.86, fill=pale, line=accent, radius=0.10)
+        typeset(slide, 8.98, y + 0.16, 1.2, 0.45, value, 26, accent, True, font=FONT_BOLD)
+        typeset(slide, 10.15, y + 0.30, 2.3, 0.3, label, 13.5, MUTED, True)
 
-    ui.textbox(slide, 0.78, 5.85, 11.8, 0.3,
-               "95% CI content relaxed: 0.557–0.702 · 20 абстрактов · seed 42 · qwen3.5:4b · 0 падений",
-               14, SOFT)
-    ui.textbox(slide, 0.78, 6.25, 11.8, 0.3,
-               "Prompt v1 → v2: +0.079 [+0.028; +0.130] · baseline 3B: 0.512",
-               14, INK, True)
-    ui.textbox(slide, 0.78, 6.58, 11.8, 0.3,
-               "LitGraph-E2E: 19 тем · P@5 0.484 · nDCG@10 0.459 · content F1 0.508 · QA 1.0",
-               14, TEAL, True)
+    typeset(
+        slide, 0.75, 5.70, 11.8, 0.28,
+        "95% CI content relaxed: 0.557–0.702 · 20 абстрактов · seed 42 · qwen3.5:4b · 0 падений",
+        13.5, SOFT,
+    )
+    typeset(
+        slide, 0.75, 6.04, 11.8, 0.28,
+        "Prompt v1 → v2: +0.079 [+0.028; +0.130] · baseline 3B: 0.512",
+        13.5, INK, True,
+    )
+    typeset(
+        slide, 0.75, 6.40, 11.8, 0.28,
+        "E2E: 19 тем · nDCG@10 0.459 · content F1 0.508 · QA 1.0",
+        13.5, TEAL, True,
+    )
     ui.footer(slide, 6, FOOT)
-    ui.notes(slide, "2:10–2:45. SciERC: 20 абстрактов, seed 42. Exact 0.422, relaxed 0.583, content relaxed 0.629. Прирост промпта +0.079, интервал не пересекает ноль. Но CI широкий: 0.557–0.702.")
+    ui.notes(slide, "2:10–2:45. SciERC: 20 абстрактов, seed 42. Exact 0.422, relaxed 0.583, content relaxed 0.629. Прирост промпта +0.079, интервал не пересекает ноль. Полный E2E на 19 темах: P@5 0.484, nDCG 0.459, content F1 0.508, QA без ошибок.")
     return slide
 
 
@@ -266,7 +395,7 @@ def slide_changes(prs, blank):
         ("Калибровка ранжирования", "эвристика", "нет эталонного порядка", "--no-elbow, параметры"),
     ]
     headers = ["План", "Факт", "Причина", "Компенсация"]
-    shape = slide.shapes.add_table(len(rows) + 1, 4, Inches(0.75), Inches(1.75), Inches(11.83), Inches(3.55))
+    shape = slide.shapes.add_table(len(rows) + 1, 4, Inches(0.75), Inches(1.75), Inches(11.83), Inches(3.05))
     table = shape.table
     for index, width in enumerate([3.35, 2.55, 3.05, 2.88]):
         table.columns[index].width = Inches(width)
@@ -341,7 +470,7 @@ def slide_final(prs, blank):
     ui.textbox(slide, 0.78, 2.15, 11.0, 0.6, "Готовы ответить на вопросы.", 18, MUTED)
 
     items = [
-        ("Репозиторий", "github.com/Icold21/LitGraphAgent"),
+        ("Репозиторий", REPO),
         ("Отчёт", "docs/kp3/KP3_REPORT.md"),
         ("Запуск", "docs/kp3/RUNBOOK.md"),
     ]

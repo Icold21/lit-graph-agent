@@ -239,7 +239,7 @@ litgraph --delete --id transformer_circuits --yes
 
 | Артефакт | Файл |
 | --- | --- |
-| Граф реального vault | `docs/kp2/assets/obsidian_graph_example.png` |
+| Граф реального vault | `docs/kp3/assets/vault_graph_hero.png` |
 | QA-проверка без ошибок | `docs/kp3/assets/terminal_qa.png` |
 | Команда и каталог движков | `docs/kp3/assets/terminal_team.png`, `terminal_tools.png` |
 | 79 тестов | `docs/kp3/assets/terminal_tests.png` |

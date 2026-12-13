@@ -14,10 +14,11 @@ Run from the repository root::
 from __future__ import annotations
 
 import json
+import re
 import sys
 import textwrap
 from pathlib import Path
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 
 import matplotlib
 
@@ -53,6 +54,7 @@ RED = "#dc2626"
 GREEN = "#059669"
 LINE = "#94a3b8"
 PANEL = "#f8fafc"
+PAPER = "#f6f6f4"
 BORDER = "#cbd5e1"
 
 
@@ -60,13 +62,13 @@ BORDER = "#cbd5e1"
 def box(ax, x, y, w, h, title, lines, color, title_size=11, body_size=8.4, spacing=0.038):
     ax.add_patch(
         FancyBboxPatch(
-            (x, y), w, h, boxstyle="round,pad=0.012,rounding_size=0.02",
+            (x, y), w, h, boxstyle="round,pad=0.006,rounding_size=0.02",
             linewidth=1.2, edgecolor=color, facecolor="white", zorder=2,
         )
     )
     ax.add_patch(
         FancyBboxPatch(
-            (x, y + h - 0.06), w, 0.06, boxstyle="round,pad=0.012,rounding_size=0.02",
+            (x, y + h - 0.06), w, 0.06, boxstyle="round,pad=0.006,rounding_size=0.02",
             linewidth=0, facecolor=color, alpha=0.12, zorder=3,
         )
     )
@@ -82,61 +84,58 @@ def arrow(ax, start, end, color=LINE, width=1.6, style="-|>"):
 
 # ---------------------------------------------------------------- architecture
 def draw_architecture() -> Path:
-    fig, ax = plt.subplots(figsize=(13.2, 7.4), dpi=200)
+    fig, ax = plt.subplots(figsize=(11.0, 5.4), dpi=220)
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    ax.text(0.02, 0.965, "LitGraphAgent — architecture (KP3)", fontsize=19, fontweight="bold", color=INK)
+    cards = [
+        ("Lead", ["CLI · config · lifecycle", "LangGraph compilation"], BLUE, 0.69),
+        ("Retrieval", ["3 engines · dedup · citations", "PDF · DOI · cache"], TEAL, 0.69),
+        ("Prompt", ["validate · synthesize", "concepts · bibliography"], VIOLET, 0.69),
+        ("Graph", ["ontology · canonicalization", "vault · _state.json"], GREEN, 0.44),
+        ("QA", ["links · frontmatter · duplicates", "orphans · coverage"], RED, 0.44),
+        ("Hand-off log", ["one event per node", "sender · action · status"], AMBER, 0.44),
+    ]
+    for index, (name, lines, color, y) in enumerate(cards):
+        x = 0.02 + (index % 3) * 0.3275
+        box(
+            ax, x, y, 0.305, 0.20, name, lines, color,
+            title_size=14.5, body_size=11.8, spacing=0.062,
+        )
+
+    ax.add_patch(
+        FancyBboxPatch(
+            (0.02, 0.285), 0.96, 0.10,
+            boxstyle="round,pad=0.008,rounding_size=0.02",
+            linewidth=1.2, edgecolor=BORDER, facecolor=PANEL, zorder=2,
+        )
+    )
     ax.text(
-        0.02, 0.925,
-        "Five role agents are LangGraph nodes; they share one ResearchState and leave an auditable hand-off log.",
-        fontsize=9.6, color=MUTED,
+        0.04, 0.358, "ResearchState — shared by every node", fontsize=13, fontweight="bold",
+        color=INK, va="center", zorder=3,
+    )
+    ax.text(
+        0.04, 0.317,
+        "papers · concepts · edges · activity · search_plan   →   _state.json after every run",
+        fontsize=11.5, color=MUTED, va="center", zorder=3,
     )
 
-    box(ax, 0.02, 0.60, 0.19, 0.24, "CLI + LeadAIAgent",
-        ["litgraph create / update", "--check / --deep / --team", "lifecycle, config,", "LangGraph compilation"], BLUE, body_size=7.9)
-    box(ax, 0.02, 0.38, 0.19, 0.16, "Inputs",
-        ["topic + requirements", "format + paper quota"], SOFT, body_size=7.9)
-    box(ax, 0.02, 0.14, 0.19, 0.17, "External sources",
-        ["Semantic Scholar · arXiv", "open web · PDF / DOI"], SOFT, body_size=7.9)
-
-    ax.add_patch(FancyBboxPatch((0.245, 0.12), 0.50, 0.72, boxstyle="round,pad=0.012,rounding_size=0.03",
-                                linewidth=1.4, edgecolor=BORDER, facecolor=PANEL, zorder=0))
-    ax.text(0.265, 0.805, "LangGraph StateGraph · ResearchState + activity reducer", fontsize=10.6, fontweight="bold", color=INK)
-    ax.text(0.265, 0.778, "explicit nodes and conditional edges · MemorySaver per run · activity → _Agent_Activity.md", fontsize=7.8, color=MUTED)
-
-    box(ax, 0.265, 0.52, 0.215, 0.22, "RetrievalAgent",
-        ["plan_request", "choose_engines (LLM)", "finalize_plan", "search · dedup · citations · PDF"], TEAL, title_size=9.6, body_size=7.5, spacing=0.032)
-    box(ax, 0.505, 0.52, 0.215, 0.22, "PromptAgent",
-        ["validate (topic + criteria)", "synthesize · ground_concepts", "define_concepts", "bibliography · typed links · overview"], VIOLET, title_size=9.6, body_size=7.5, spacing=0.032)
-    box(ax, 0.265, 0.25, 0.215, 0.22, "GraphAgent",
-        ["rebuild_graph", "canonicalize concepts", "flush vault + _state.json", "bidirectional [[wikilinks]]"], AMBER, title_size=9.6, body_size=7.5, spacing=0.032)
-    box(ax, 0.505, 0.25, 0.215, 0.22, "EvaluationAgent",
-        ["audit vault", "check_state", "links · frontmatter · duplicates", "orphans · coverage"], RED, title_size=9.6, body_size=7.5, spacing=0.032)
-    box(ax, 0.265, 0.12, 0.455, 0.105, "Hand-off log",
-        ["one event per node: sender, recipient, action, status, duration"], BLUE, title_size=8.5, body_size=7.4, spacing=0.03)
-
-    box(ax, 0.78, 0.62, 0.20, 0.24, "Obsidian vault",
-        ["Sources/ + Concepts/", "_Overview_Synthesis.md", "_Bibliography.md + .bib", "graph preset, no dangling links"], TEAL, body_size=7.8)
-    box(ax, 0.78, 0.38, 0.20, 0.19, "Durable state",
-        ["_state.json (atomic write)", "incremental --update", "search_plan provenance"], AMBER, body_size=7.8)
-    box(ax, 0.78, 0.14, 0.20, 0.19, "Quality loop",
-        ["79 tests · CI 3.10–3.13", "SciERC + frozen fixture", "independent metric verifier"], RED, body_size=7.8)
-
-    arrow(ax, (0.21, 0.66), (0.245, 0.66), color=BLUE, width=2)
-    arrow(ax, (0.21, 0.46), (0.245, 0.58), color=SOFT, width=1.2, style="<|-|>")
-    arrow(ax, (0.745, 0.74), (0.78, 0.74), color=TEAL, width=2)
-    arrow(ax, (0.745, 0.475), (0.78, 0.475), color=AMBER, width=2)
-    arrow(ax, (0.745, 0.235), (0.78, 0.235), color=RED, width=2)
+    bottom = [
+        ("LangGraph", ["explicit nodes · edges", "MemorySaver per run"], BLUE),
+        ("Obsidian vault", ["Sources/ + Concepts/", "_Overview · .bib"], TEAL),
+        ("Quality loop", ["79 tests · CI 3.10–3.13", "SciERC + independent verifier"], RED),
+    ]
+    for index, (name, lines, color) in enumerate(bottom):
+        box(
+            ax, 0.02 + index * 0.3275, 0.03, 0.305, 0.20, name, lines, color,
+            title_size=14.5, body_size=11.6, spacing=0.07,
+        )
 
     output = ASSETS / "architecture_kp3.png"
     output.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output, bbox_inches="tight", facecolor="white")
+    fig.savefig(output, bbox_inches="tight", facecolor="white", pad_inches=0.05)
     plt.close(fig)
-    with Image.open(output) as image:
-        width, height = image.size
-        image.crop((0, int(height * 0.105), width, height)).save(ASSETS / "architecture_slide.png")
     return output
 
 
@@ -174,9 +173,6 @@ def draw_roadmap() -> Path:
     output = ASSETS / "roadmap_kp3.png"
     fig.savefig(output, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    with Image.open(output) as image:
-        width, height = image.size
-        image.crop((0, int(height * 0.14), width, int(height * 0.98))).save(ASSETS / "roadmap_slide.png")
     return output
 
 
@@ -234,7 +230,7 @@ def draw_quality() -> Path:
 
 
 def draw_quality_slide() -> Path:
-    """Single-panel chart for the 4-minute deck."""
+    """Single-panel chart sized 1:1 for the deck (8.0 x 3.85 in)."""
     _, rows = load_predictions(RESULTS / "scierc_qwen3.5-4b-prompt8.json")
     old_rows = load_predictions(RESULTS / "scierc_qwen3.5-4b.json")[1]
     labels = ["Concepts\nexact", "Concepts\nrelaxed", "Content\nexact", "Content\nrelaxed"]
@@ -243,28 +239,30 @@ def draw_quality_slide() -> Path:
     old_values = [micro_f1(old_rows, key) for key in keys]
     lows, highs = zip(*(bootstrap_ci(rows, key, 5000) for key in keys))
 
-    fig, ax = plt.subplots(figsize=(11.2, 4.9), dpi=200)
+    fig, ax = plt.subplots(figsize=(8.0, 3.85), dpi=220)
+    fig.patch.set_facecolor(PAPER)
+    ax.set_facecolor(PAPER)
     x = list(range(len(keys)))
-    ax.bar([i - 0.19 for i in x], old_values, width=0.34, color="#cbd5e1", label="prompt v1")
-    ax.bar([i + 0.19 for i in x], values, width=0.34, color=[BLUE, TEAL, BLUE, TEAL], label="prompt v2")
-    ax.errorbar(x=[i + 0.19 for i in x], y=values,
+    ax.bar([i - 0.18 for i in x], old_values, width=0.30, color="#cbd5e1", label="prompt v1")
+    ax.bar([i + 0.18 for i in x], values, width=0.30, color=[BLUE, TEAL, BLUE, TEAL], label="prompt v2")
+    ax.errorbar(x=[i + 0.18 for i in x], y=values,
                 yerr=[[v - l for v, l in zip(values, lows)], [h - v for v, h in zip(values, highs)]],
-                fmt="none", ecolor=INK, elinewidth=1.8, capsize=6, label="95% bootstrap CI")
+                fmt="none", ecolor=INK, elinewidth=1.6, capsize=5, label="95% CI")
     for i, value, high in zip(x, values, highs):
-        ax.text(i + 0.19, high + 0.025, f"{value:.3f}", ha="center", fontsize=15, fontweight="bold", color=INK)
+        ax.text(i + 0.18, high + 0.025, f"{value:.3f}", ha="center", fontsize=11.5, fontweight="bold", color=INK)
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=15)
+    ax.set_xticklabels(labels, fontsize=11.5)
     ax.set_ylim(0, 0.82)
-    ax.set_ylabel("F1", fontsize=14)
-    ax.tick_params(axis="y", labelsize=13)
+    ax.set_ylabel("F1", fontsize=11.5)
+    ax.tick_params(axis="y", labelsize=11)
     ax.grid(axis="y", color="#e2e8f0")
     ax.set_axisbelow(True)
-    ax.legend(frameon=False, fontsize=13, loc="upper left", ncol=3)
+    ax.legend(frameon=False, fontsize=10.5, loc="upper left")
     for spine in ("top", "right"):
         ax.spines[spine].set_visible(False)
-    fig.tight_layout()
+    fig.tight_layout(pad=0.4)
     output = ASSETS / "quality_slide.png"
-    fig.savefig(output, bbox_inches="tight", facecolor="white")
+    fig.savefig(output, facecolor=PAPER)
     plt.close(fig)
     return output
 
@@ -285,10 +283,18 @@ def _font(size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
-def render_terminal(text_path: Path, output: Path, title: str, width_chars: int = 118) -> Path:
-    text = text_path.read_text(encoding="utf-8")
+def render_terminal(
+    text_path: Path,
+    output: Path,
+    title: str,
+    width_chars: int = 100,
+    font_size: int = 20,
+    line_height: int = 28,
+    text: str | None = None,
+) -> Path:
+    raw = text if text is not None else text_path.read_text(encoding="utf-8")
     cleaned: List[str] = []
-    for line in text.splitlines():
+    for line in raw.splitlines():
         line = line.rstrip()
         line = "".join(ch if ord(ch) < 0x2600 else " " for ch in line)
         if not line.strip():
@@ -296,12 +302,11 @@ def render_terminal(text_path: Path, output: Path, title: str, width_chars: int 
             continue
         cleaned.extend(textwrap.wrap(line, width_chars, replace_whitespace=False, drop_whitespace=False) or [""])
 
-    font = _font(17)
+    font = _font(font_size)
     small = _font(14)
-    line_height = 24
     padding = 26
     header = 48
-    width = 1000
+    width = 1040
     height = header + padding * 2 + line_height * len(cleaned)
     image = Image.new("RGB", (width, height), "#0d1117")
     draw = ImageDraw.Draw(image)
@@ -323,20 +328,216 @@ def render_terminal(text_path: Path, output: Path, title: str, width_chars: int 
     return output
 
 
+def _verify_excerpt() -> str:
+    """Real verifier output, trimmed to the rows that fit on a slide."""
+    lines = (EVIDENCE / "verify.txt").read_text(encoding="utf-8").splitlines()
+    out = [
+        "$ python benchmarks/verify_metrics.py --bootstrap 5000",
+        "Papers: 20 · fixture: benchmarks/fixtures/scierc20.json",
+        "",
+    ]
+    section = None
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("95% bootstrap"):
+            section = "ci"
+            out.extend(["", stripped])
+            continue
+        if stripped.startswith("Paired difference"):
+            section = "paired"
+            out.extend(["", stripped])
+            continue
+        if stripped.startswith("PASS:"):
+            out.extend(["", stripped])
+            continue
+        if section and stripped.startswith("concepts_content_relaxed"):
+            out.append(line.rstrip())
+            section = None
+            continue
+        if line.startswith(("metric ", "---")):
+            out.append(line.rstrip())
+        elif re.match(r"^concepts_(all|content)_(exact|relaxed)\s+0\.\d+", line):
+            out.append(line.rstrip())
+    return "\n".join(out)
+
+
 def render_terminals() -> List[Path]:
     jobs = [
         ("qa_check.txt", "terminal_qa.png", "litgraph --check --id transformer_circuits"),
         ("team.txt", "terminal_team.png", "litgraph --team"),
         ("tools.txt", "terminal_tools.png", "litgraph --tools"),
-        ("verify.txt", "terminal_verify.png", "python benchmarks/verify_metrics.py --bootstrap 5000"),
-        ("tests.txt", "terminal_tests.png", "pytest -q"),
     ]
     produced: List[Path] = []
     for source, target, title in jobs:
         path = EVIDENCE / source
         if path.exists():
-            produced.append(render_terminal(path, ASSETS / target, title))
+            produced.append(render_terminal(path, ASSETS / target, title, width_chars=108, font_size=16, line_height=23))
+    verify = EVIDENCE / "verify.txt"
+    if verify.exists():
+        produced.append(
+            render_terminal(
+                verify,
+                ASSETS / "terminal_verify.png",
+                "verify_metrics.py — transcript excerpt",
+                width_chars=78,
+                font_size=20,
+                line_height=28,
+                text=_verify_excerpt(),
+            )
+        )
+    tests = EVIDENCE / "tests.txt"
+    if tests.exists():
+        produced.append(
+            render_terminal(tests, ASSETS / "terminal_tests.png", "pytest -q", width_chars=100, font_size=20, line_height=28)
+        )
     return produced
+
+
+def draw_graph_hero() -> Path | None:
+    """Readable bipartite fragment of the real vault for the prototype slide."""
+    import re
+
+    import networkx as nx
+
+    vault = ROOT / "vaults" / "transformer_circuits"
+    if not vault.exists():
+        return None
+
+    link = re.compile(r"\[\[([^\]\|#]+)")
+
+    def meta(path: Path) -> tuple[str, str]:
+        text = path.read_text(encoding="utf-8")
+        label = ""
+        kind = "source" if path.parent.name == "Sources" else "concept"
+        for line in text.splitlines():
+            if line.startswith("concept:"):
+                label = line.split(":", 1)[1].strip().strip('"')
+            elif line.startswith("title:") and not label:
+                label = line.split(":", 1)[1].strip().strip('"')
+        return label or path.stem, kind
+
+    nodes: Dict[str, tuple[str, str]] = {}
+    for folder in ("Sources", "Concepts"):
+        for path in (vault / folder).glob("*.md"):
+            nodes[path.stem.lower()] = meta(path)
+
+    graph = nx.Graph()
+    for folder in ("Sources", "Concepts"):
+        for path in (vault / folder).glob("*.md"):
+            source = path.stem.lower()
+            for target in link.findall(path.read_text(encoding="utf-8")):
+                key = target.strip().replace("\\", "/").split("/")[-1].lower()
+                if key in nodes and key != source:
+                    graph.add_edge(source, key)
+
+    concepts = [
+        node for node in graph.nodes
+        if nodes[node][1] == "concept" and any(nodes[n][1] == "source" for n in graph.neighbors(node))
+    ]
+    concepts.sort(key=lambda node: (-graph.degree(node), nodes[node][0]))
+    concepts = concepts[:5]
+    if len(concepts) < 4:
+        return None
+
+    sources = [
+        node for node in graph.nodes
+        if nodes[node][1] == "source" and any(n in concepts for n in graph.neighbors(node))
+    ]
+    sources.sort(key=lambda node: (-sum(n in concepts for n in graph.neighbors(node)), nodes[node][0]))
+    sources = sources[:6]
+
+    fig, ax = plt.subplots(figsize=(7.0, 4.2), dpi=220)
+    fig.patch.set_facecolor("#0b1220")
+    ax.set_facecolor("#0b1220")
+
+    def spread(items: list[str], half: float) -> Dict[str, tuple[float, float]]:
+        count = len(items)
+        step = (2 * half) / max(count - 1, 1)
+        return {
+            node: (-1.08 if nodes[node][1] == "concept" else 1.05, half - index * step)
+            for index, node in enumerate(items)
+        }
+
+    positions = {**spread(concepts, 0.86), **spread(sources, 1.04)}
+    for source in sources:
+        for concept in graph.neighbors(source):
+            if concept in positions:
+                ax.plot(
+                    [positions[concept][0], positions[source][0]],
+                    [positions[concept][1], positions[source][1]],
+                    color="#3d4d68", linewidth=1.5, alpha=0.75, zorder=1,
+                )
+
+    ax.scatter(
+        [positions[node][0] for node in concepts],
+        [positions[node][1] for node in concepts],
+        s=430, color="#2dd4bf", edgecolor="#0b1220", linewidth=2.2, zorder=3,
+    )
+    ax.scatter(
+        [positions[node][0] for node in sources],
+        [positions[node][1] for node in sources],
+        s=330, color="#60a5fa", edgecolor="#0b1220", linewidth=2.2, zorder=3,
+    )
+
+    for node in concepts:
+        label = nodes[node][0]
+        if len(label) > 17:
+            words = label.split()
+            line, lines = "", []
+            for word in words:
+                if len(line) + len(word) > 17:
+                    lines.append(line)
+                    line = word
+                else:
+                    line = f"{line} {word}".strip()
+            lines.append(line)
+            label = "\n".join(lines[:2])
+        ax.text(
+            positions[node][0] - 0.14, positions[node][1], label,
+            color="#e2e8f0", fontsize=11.2, fontweight="bold", ha="right", va="center",
+            linespacing=1.1, zorder=4,
+        )
+
+    def short_title(title: str) -> str:
+        known = {
+            "nnterp": "nnterp toolkit",
+            "prisma": "Prisma",
+            "binary and ternary": "Binary / ternary",
+            "induction head": "Induction heads study",
+            "fine-tuned vision": "Fine-tuned ViT study",
+            "even heads": "Head repair study",
+            "towards mechanistic": "Towards mech. interp.",
+        }
+        lowered = title.lower()
+        for key, value in known.items():
+            if key in lowered:
+                return value
+        head = title.split(":")[0].split(" of ")[0].split(" A ")[0].split(" An ")[0]
+        return head if len(head) <= 23 else head[:21].rstrip() + "…"
+
+    for node in sources:
+        ax.text(
+            positions[node][0] + 0.16, positions[node][1], short_title(nodes[node][0]),
+            color="#cbd5e1", fontsize=10.2, ha="left", va="center", zorder=4,
+        )
+
+    ax.set_xlim(-3.35, 3.35)
+    ax.set_ylim(-1.16, 1.16)
+    ax.axis("off")
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+
+    output = ASSETS / "vault_graph_hero.png"
+    fig.savefig(output, facecolor=fig.get_facecolor(), dpi=220)
+    plt.close(fig)
+
+    with Image.open(output) as image:
+        image = image.convert("RGBA")
+        width, height = image.size
+        mask = Image.new("L", (width, height), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, width - 1, height - 1], radius=22, fill=255)
+        image.putalpha(mask)
+        image.save(output)
+    return output
 
 
 def main() -> int:
@@ -345,6 +546,9 @@ def main() -> int:
     print(f"Wrote {draw_roadmap()}")
     print(f"Wrote {draw_quality()}")
     print(f"Wrote {draw_quality_slide()}")
+    graph = draw_graph_hero()
+    if graph:
+        print(f"Wrote {graph}")
     for path in render_terminals():
         print(f"Wrote {path}")
     return 0
