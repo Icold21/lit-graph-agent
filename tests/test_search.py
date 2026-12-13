@@ -1,4 +1,5 @@
 from lit_graph.search.engine import AcademicSearchEngine
+from lit_graph.search.s2_client import SemanticScholarClient
 
 
 def test_academic_search_pre_ranking():
@@ -22,3 +23,40 @@ def test_academic_search_pre_ranking():
     score_b = engine._calculate_pre_rank_heuristic(paper_b, "Mechanistic Interpretability")
 
     assert score_a > score_b
+
+
+def test_s2_search_handles_null_metadata(monkeypatch):
+    class Response:
+        status_code = 200
+
+        @staticmethod
+        def json():
+            return {
+                "data": [
+                    {
+                        "paperId": "abc",
+                        "title": "A paper",
+                        "authors": None,
+                        "year": 2020,
+                        "venue": None,
+                        "abstract": None,
+                        "url": "https://example.org/abc",
+                        "citationCount": 1,
+                        "influentialCitationCount": 0,
+                        "openAccessPdf": None,
+                        "externalIds": None,
+                    },
+                    {
+                        "title": "Missing id",
+                        "authors": [],
+                    },
+                ]
+            }
+    monkeypatch.setattr(
+        "lit_graph.search.s2_client.request_with_retry",
+        lambda *args, **kwargs: Response(),
+    )
+    results = SemanticScholarClient().search("query")
+    assert len(results) == 1
+    assert results[0]["authors"] == []
+    assert results[0]["abstract"] == ""
