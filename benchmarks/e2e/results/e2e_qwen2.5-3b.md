@@ -1,35 +1,47 @@
 # LitGraph-E2E — controlled end-to-end benchmark
 
 - Model: `qwen2.5:3b`
-- Scenarios: 8
+- Scenarios: 19
 - Papers per topic: 5
-- Runtime: 76.4375 s per scenario
+- Runtime: 126.2 s mean / 81.0 s median per scenario
+- 95% bootstrap CI: P@5 [0.4, 0.5684], nDCG@10 [0.3833, 0.5374], content F1 [0.4779, 0.54], coverage [0.4035, 0.6842]
 
 | Stage | Metric | Value |
 | --- | --- | ---: |
-| Retrieval | P@5 | 0.475 |
-| Retrieval | Strong P@5 | 0.275 |
-| Retrieval | R@10 | 0.194 |
-| Retrieval | Strong R@10 | 0.412 |
-| Retrieval | nDCG@10 | 0.452 |
-| Retrieval | MRR | 0.875 |
+| Retrieval | P@5 | 0.484 |
+| Retrieval | Strong P@5 | 0.221 |
+| Retrieval | R@10 | 0.224 |
+| Retrieval | Strong R@10 | 0.516 |
+| Retrieval | nDCG@10 | 0.459 |
+| Retrieval | MRR | 0.882 |
 | Validation | Accept rate | 0.500 |
-| Selection | Precision | 0.475 |
-| Selection | Recall | 0.108 |
-| Selection | Strong recall | 0.300 |
-| Extraction | Exact F1 | 0.396 |
-| Extraction | Relaxed F1 | 0.517 |
-| Extraction | Content relaxed F1 | 0.550 |
-| Graph | Concept coverage | 0.667 |
+| Selection | Precision | 0.484 |
+| Selection | Recall | 0.122 |
+| Selection | Strong recall | 0.360 |
+| Extraction | Exact F1 | 0.325 |
+| Extraction | Relaxed F1 | 0.473 |
+| Extraction | Content relaxed F1 | 0.508 |
+| Graph | Concept coverage | 0.544 |
 | QA | Success rate | 1.000 |
 
 | Scenario | P@5 | Strong P@5 | R@10 | nDCG@10 | Selected | Rel. recall | Strong recall | Concept coverage | QA errors |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | e2e_01 | 0.20 | 0.20 | 0.02 | 0.17 | 5 | 0.02 | 0.17 | 1.00 | 0 |
-| e2e_02 | 0.80 | 0.60 | 0.50 | 0.81 | 5 | 0.33 | 0.75 | 1.00 | 0 |
-| e2e_03 | 0.40 | 0.00 | 0.07 | 0.23 | 5 | 0.03 | 0.00 | 0.33 | 0 |
-| e2e_04 | 0.60 | 0.20 | 0.23 | 0.54 | 5 | 0.14 | 0.33 | 1.00 | 0 |
-| e2e_05 | 0.20 | 0.20 | 0.25 | 0.45 | 5 | 0.08 | 0.25 | 0.67 | 0 |
-| e2e_06 | 0.60 | 0.20 | 0.19 | 0.45 | 5 | 0.12 | 0.20 | 0.33 | 0 |
-| e2e_07 | 0.40 | 0.20 | 0.19 | 0.51 | 5 | 0.08 | 0.20 | 0.67 | 0 |
-| e2e_08 | 0.60 | 0.60 | 0.11 | 0.46 | 5 | 0.06 | 0.50 | 0.33 | 0 |
+| e2e_02 | 0.60 | 0.60 | 0.11 | 0.46 | 5 | 0.06 | 0.50 | 0.33 | 0 |
+| e2e_03 | 0.80 | 0.40 | 0.22 | 0.40 | 5 | 0.15 | 0.40 | 0.67 | 0 |
+| e2e_04 | 0.40 | 0.20 | 0.19 | 0.51 | 5 | 0.08 | 0.20 | 0.67 | 0 |
+| e2e_05 | 0.80 | 0.60 | 0.50 | 0.81 | 5 | 0.33 | 0.75 | 1.00 | 0 |
+| e2e_06 | 0.20 | 0.20 | 0.25 | 0.45 | 5 | 0.08 | 0.25 | 0.67 | 0 |
+| e2e_07 | 0.40 | 0.20 | 0.36 | 0.30 | 5 | 0.18 | 0.25 | 0.33 | 0 |
+| e2e_08 | 0.40 | 0.00 | 0.07 | 0.23 | 5 | 0.03 | 0.00 | 0.33 | 0 |
+| e2e_09 | 0.60 | 0.20 | 0.23 | 0.54 | 5 | 0.14 | 0.33 | 1.00 | 0 |
+| e2e_10 | 0.40 | 0.00 | 0.08 | 0.23 | 5 | 0.05 | 0.00 | 0.67 | 0 |
+| e2e_11 | 0.60 | 0.20 | 0.13 | 0.58 | 5 | 0.08 | 0.50 | 0.33 | 0 |
+| e2e_12 | 0.60 | 0.00 | 0.11 | 0.28 | 5 | 0.08 | 0.00 | 0.33 | 0 |
+| e2e_13 | 0.40 | 0.00 | 0.16 | 0.40 | 5 | 0.06 | 0.00 | 0.67 | 0 |
+| e2e_14 | 0.40 | 0.20 | 0.26 | 0.49 | 5 | 0.11 | 0.50 | 0.67 | 0 |
+| e2e_15 | 0.40 | 0.20 | 0.38 | 0.68 | 5 | 0.12 | 0.50 | 1.00 | 0 |
+| e2e_16 | 0.60 | 0.40 | 0.29 | 0.70 | 5 | 0.21 | 1.00 | 0.00 | 0 |
+| e2e_17 | 0.60 | 0.20 | 0.29 | 0.42 | 5 | 0.21 | 0.50 | 0.33 | 0 |
+| e2e_18 | 0.20 | 0.00 | 0.23 | 0.37 | 5 | 0.08 | 0.00 | 0.33 | 0 |
+| e2e_19 | 0.60 | 0.40 | 0.38 | 0.69 | 5 | 0.23 | 1.00 | 0.00 | 0 |

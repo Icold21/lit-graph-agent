@@ -85,55 +85,64 @@ averaged over scenarios.
 
 ## 4. Results
 
-Run: `qwen2.5:3b`, 8 topics × 5 papers, 40 papers total, 0 QA errors.
+Run: `qwen2.5:3b`, 19 topics × 5 papers, 95 papers total, 0 QA errors.
 
 | Stage | Metric | Value |
 | --- | --- | ---: |
-| Retrieval | P@5 | 0.475 |
-| Retrieval | Strong P@5 | 0.275 |
-| Retrieval | R@10 | 0.194 |
-| Retrieval | Strong R@10 | 0.412 |
-| Retrieval | nDCG@10 | 0.452 |
-| Retrieval | MRR | 0.875 |
+| Retrieval | P@5 | 0.484 |
+| Retrieval | Strong P@5 | 0.221 |
+| Retrieval | R@10 | 0.224 |
+| Retrieval | Strong R@10 | 0.516 |
+| Retrieval | nDCG@10 | 0.459 |
+| Retrieval | MRR | 0.882 |
 | Validation | Accept rate | 0.500 |
-| Selection | Precision | 0.475 |
-| Selection | Recall | 0.108 |
-| Selection | Strong recall | 0.300 |
-| Extraction | Exact F1 | 0.396 |
-| Extraction | Relaxed F1 | 0.517 |
-| Extraction | Content relaxed F1 | 0.550 |
-| Graph | Concept coverage | 0.667 |
+| Selection | Precision | 0.484 |
+| Selection | Recall | 0.122 |
+| Selection | Strong recall | 0.361 |
+| Extraction | Exact F1 | 0.325 |
+| Extraction | Relaxed F1 | 0.473 |
+| Extraction | Content relaxed F1 | 0.508 |
+| Graph | Concept coverage | 0.544 |
 | QA | Success rate | 1.000 |
-| Runtime | Seconds per topic | 76.4 |
+| Runtime | Mean / median seconds per topic | 126.2 / 81.0 |
+
+95% bootstrap CI over the 19 topics (5,000 resamples):
+
+| Metric | Point | 95% CI |
+| --- | ---: | --- |
+| P@5 | 0.484 | [0.400, 0.568] |
+| nDCG@10 | 0.459 | [0.383, 0.537] |
+| Content relaxed F1 | 0.508 | [0.478, 0.540] |
+| Graph coverage | 0.544 | [0.404, 0.684] |
 
 Candidate funnel:
 
 ```text
-retrieved 80 -> validated 40 -> selected 40 -> relevant selected 19
+retrieved 190 -> validated 95 -> selected 95 -> relevant selected 46
 ```
 
 ![LitGraph-E2E summary](results/e2e_qwen2.5-3b.png)
 
 ### What the numbers say
 
-1. **The first relevant paper is usually ranked first.** MRR 0.875 with P@5
-   0.475 means the retriever gets the topic early but the tail of the top-5 is
+1. **The first relevant paper is usually ranked first.** MRR 0.882 with P@5
+   0.484 means the retriever gets the topic early but the tail of the top-5 is
    noisy.
-2. **Strong precision is lower than broad precision.** 0.475 → 0.275: many
-   papers mention one topic concept but not two, so multi-concept coverage is
-   the weak spot.
-3. **The validator is a real filter.** It accepts 40 of 80 candidates (50%).
+2. **Strong precision is much lower than broad precision.** 0.484 → 0.221:
+   many papers mention one topic concept but not two, so multi-concept coverage
+   is the weak spot.
+3. **The validator is a real filter.** It accepts 95 of 190 candidates (50%).
    Without it, the selected set would contain more off-topic papers.
 4. **Selection does not add another filter.** It keeps all validated papers
    (5 per topic), so its precision equals retrieval P@5. The bottleneck is
    upstream retrieval, not the cutoff.
-5. **Extraction on selected papers is consistent with KP2.** Content relaxed F1
-   0.550 is close to the 0.512 of the 3B SciERC run; the pipeline does not lose
-   concept quality when it runs end to end.
-6. **Graph coverage is 0.667.** Two of three topic concepts become hubs on
+5. **Extraction is slightly lower than on the KP2 sample.** Content relaxed F1
+   0.508 against 0.550 on the earlier 8-topic run; the 19-topic set includes
+   more diverse and keyword-like topics, so this is the more realistic estimate.
+6. **Graph coverage is 0.544.** About 1.6 of 3 topic concepts become hubs on
    average; coverage is limited by which papers were selected, not by graph
    writing.
-7. **QA is stable.** All 8 runs finish with zero errors and zero warnings.
+7. **QA is stable.** All 19 runs finish with zero errors and zero warnings.
 
 ### Honest limitations
 
@@ -145,7 +154,7 @@ retrieved 80 -> validated 40 -> selected 40 -> relevant selected 19
   not evaluate citation-aware ranking or elbow cutoff.
 - Topics are built from SciERC concepts, so they are more keyword-like than a
   free-form user request.
-- The sample is 8 topics and one model (`qwen2.5:3b`), one run per topic.
+- The sample is 19 topics and one model (`qwen2.5:3b`), one run per topic.
 - Relation extraction is still not scored; the graph stage measures coverage
   and QA integrity, not typed scientific relations.
 
@@ -163,7 +172,7 @@ python benchmarks/e2e/build_scenarios.py \
   --data-dir ./raw_data \
   --output benchmarks/e2e/scenarios.json
 
-# 3. Run the full pipeline on 8 topics
+# 3. Run the full pipeline on 19 topics
 python benchmarks/e2e/run_e2e.py \
   --data-dir ./raw_data \
   --model qwen2.5:3b \
@@ -180,9 +189,9 @@ python benchmarks/e2e/run_e2e.py \
 python benchmarks/e2e/plot_e2e.py benchmarks/e2e/results/e2e_qwen2.5-3b.json
 ```
 
-A run takes about 76 seconds per topic on a local 3B model; the full benchmark
-takes about 10 minutes. Generated vaults go to `benchmarks/e2e/runs/` and are
-not committed.
+A run takes about 81 seconds per topic (median) on a local 3B model; the full
+19-topic benchmark takes roughly 25–40 minutes depending on model latency.
+Generated vaults go to `benchmarks/e2e/runs/` and are not committed.
 
 ---
 

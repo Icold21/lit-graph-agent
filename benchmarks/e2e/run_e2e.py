@@ -28,6 +28,7 @@ import json
 import logging
 import math
 import re
+import statistics
 import sys
 import time
 from collections import Counter
@@ -319,6 +320,44 @@ def run_scenario(
     return result
 
 
+def bootstrap_summary(results: Sequence[Dict[str, Any]], samples: int = 5000, seed: int = 42) -> Dict[str, Any]:
+    """Percentile bootstrap over topics for the headline E2E metrics."""
+    import random
+
+    rng = random.Random(seed)
+    keys = ["p@5", "ndcg@10"]
+    values: Dict[str, List[float]] = {key: [] for key in keys}
+    content_f1: List[float] = []
+    coverage: List[float] = []
+    runtimes: List[float] = []
+
+    for _ in range(samples):
+        draw = [results[rng.randrange(len(results))] for _ in results]
+        for key in keys:
+            values[key].append(sum(item["retrieval"][key] for item in draw) / len(draw))
+        tp = sum(item["extraction"]["content_relaxed"]["tp"] for item in draw if item["extraction"])
+        predicted = sum(item["extraction"]["content_relaxed"]["predicted"] for item in draw if item["extraction"])
+        gold = sum(item["extraction"]["content_relaxed"]["gold"] for item in draw if item["extraction"])
+        content_f1.append(prf(tp, predicted, gold)["f1"])
+        coverage.append(sum(item["graph"]["coverage"] for item in draw) / len(draw))
+        runtimes.append(sum(item["runtime_s"] for item in draw) / len(draw))
+
+    def interval(series: List[float]) -> List[float]:
+        ordered = sorted(series)
+        return [
+            round(ordered[int(0.025 * len(ordered))], 4),
+            round(ordered[min(len(ordered) - 1, int(0.975 * len(ordered)))], 4),
+        ]
+
+    return {
+        "p@5": interval(values["p@5"]),
+        "ndcg@10": interval(values["ndcg@10"]),
+        "content_relaxed_f1": interval(content_f1),
+        "graph_coverage": interval(coverage),
+        "runtime_s": interval(runtimes),
+    }
+
+
 def aggregate(results: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     def mean(values: Sequence[float]) -> float:
         return round(sum(values) / len(values), 4) if values else 0.0
@@ -344,6 +383,8 @@ def aggregate(results: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
             "edges": mean([item["graph"]["edges"] for item in results]),
         },
         "runtime_s": mean([item["runtime_s"] for item in results]),
+        "runtime_median_s": round(statistics.median([item["runtime_s"] for item in results]), 1),
+        "bootstrap": bootstrap_summary(results),
         "success_rate": mean(
             [1.0 if item["papers"] > 0 and item["graph"]["qa_errors"] == 0 else 0.0 for item in results]
         ),
@@ -385,7 +426,11 @@ def write_markdown(results: Dict[str, Any], path: Path) -> None:
         f"- Model: `{results['benchmark']['model']}`",
         f"- Scenarios: {summary['scenarios']}",
         f"- Papers per topic: {results['benchmark']['papers_per_topic']}",
-        f"- Runtime: {summary['runtime_s']} s per scenario",
+        f"- Runtime: {summary['runtime_s']} s mean / {summary['runtime_median_s']} s median per scenario",
+        f"- 95% bootstrap CI: P@5 {summary['bootstrap']['p@5']}, "
+        f"nDCG@10 {summary['bootstrap']['ndcg@10']}, "
+        f"content F1 {summary['bootstrap']['content_relaxed_f1']}, "
+        f"coverage {summary['bootstrap']['graph_coverage']}",
         "",
         "| Stage | Metric | Value |",
         "| --- | --- | ---: |",

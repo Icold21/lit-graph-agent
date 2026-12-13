@@ -42,7 +42,7 @@ def test_committed_scenarios_are_well_formed():
 
     payload = json.loads(SCENARIOS.read_text(encoding="utf-8"))
     scenarios = payload["scenarios"]
-    assert len(scenarios) == 8
+    assert len(scenarios) == 19
     for scenario in scenarios:
         assert len(scenario["concepts"]) == 3
         assert scenario["seed_paper"] not in scenario["qrels"]

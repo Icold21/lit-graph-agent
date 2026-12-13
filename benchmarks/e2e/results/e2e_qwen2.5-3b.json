@@ -4,63 +4,86 @@
     "dataset": "SciERC (Luan et al., EMNLP 2018)",
     "model": "qwen2.5:3b",
     "papers_per_topic": 5,
-    "scenarios": 8,
+    "scenarios": 19,
     "seed_papers_excluded": true,
     "retrieval_backend": "local BM25 over SciERC abstracts",
     "ranking": "scientometric ranking disabled (no citation metadata); BM25 order preserved",
-    "timestamp": "2026-12-13T14:45:52.011415+00:00"
+    "timestamp": "2026-12-13T16:46:12.497699+00:00"
   },
   "aggregate": {
-    "scenarios": 8,
+    "scenarios": 19,
     "retrieval": {
-      "p@5": 0.475,
-      "strong_p@5": 0.275,
-      "r@10": 0.1944,
-      "strong_r@10": 0.4125,
-      "ndcg@10": 0.4524,
-      "mrr": 0.875
+      "p@5": 0.4842,
+      "strong_p@5": 0.2211,
+      "r@10": 0.2239,
+      "strong_r@10": 0.5158,
+      "ndcg@10": 0.4585,
+      "mrr": 0.8816
     },
     "selection": {
-      "precision": 0.475,
-      "recall": 0.1079,
-      "strong_recall": 0.3
+      "precision": 0.4842,
+      "recall": 0.1222,
+      "strong_recall": 0.3605
     },
     "validation": {
       "accept_rate": 0.5,
-      "valid_total": 40,
-      "candidates_total": 80
+      "valid_total": 95,
+      "candidates_total": 190
     },
     "graph": {
-      "coverage": 0.6667,
-      "concepts": 30.0,
-      "edges": 3.5
+      "coverage": 0.5439,
+      "concepts": 30.9474,
+      "edges": 3.2105
     },
-    "runtime_s": 76.4375,
+    "runtime_s": 126.2,
+    "runtime_median_s": 81.0,
+    "bootstrap": {
+      "p@5": [
+        0.4,
+        0.5684
+      ],
+      "ndcg@10": [
+        0.3833,
+        0.5374
+      ],
+      "content_relaxed_f1": [
+        0.4779,
+        0.54
+      ],
+      "graph_coverage": [
+        0.4035,
+        0.6842
+      ],
+      "runtime_s": [
+        80.0316,
+        183.3474
+      ]
+    },
     "success_rate": 1.0,
-    "papers_total": 40,
+    "papers_total": 95,
     "extraction_relaxed": {
-      "precision": 0.8802,
-      "recall": 0.366,
-      "f1": 0.517,
-      "tp": 213,
-      "predicted": 242,
-      "gold": 582
+      "precision": 0.8763,
+      "recall": 0.3237,
+      "f1": 0.4728,
+      "tp": 517,
+      "predicted": 590,
+      "gold": 1597
     },
     "extraction_exact": {
-      "precision": 0.6736,
-      "recall": 0.2801,
-      "f1": 0.3956,
-      "tp": 163,
-      "predicted": 242,
-      "gold": 582
+      "precision": 0.6017,
+      "recall": 0.2223,
+      "f1": 0.3246,
+      "tp": 355,
+      "predicted": 590,
+      "gold": 1597
     },
     "extraction_content_relaxed": {
-      "precision": 0.8719,
-      "recall": 0.4019,
-      "f1": 0.5502,
-      "tp": 211,
-      "predicted": 242,
-      "gold": 525
+      "precision": 0.8729,
+      "recall": 0.3584,
+      "f1": 0.5081,
+      "tp": 515,
+      "predicted": 590,
+      "gold": 1437
     }
   },
   "per_scenario": [
@@ -73,7 +96,7 @@
         "parsing",
         "parsers"
       ],
-      "runtime_s": 67.5,
+      "runtime_s": 81.0,
       "retrieval": {
         "p@5": 0.2,
         "strong_p@5": 0.2,
@@ -89,6 +112,12 @@
         "strong_recall": 0.1667,
         "hits": 1,
         "relevant_total": 47
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
       },
       "selected_ids": [
         "I05-2044",
@@ -111,47 +140,299 @@
       ],
       "extraction": {
         "exact": {
-          "precision": 0.7857,
+          "precision": 0.8148,
           "recall": 0.2785,
-          "f1": 0.4112,
+          "f1": 0.4151,
           "tp": 22,
-          "predicted": 28,
+          "predicted": 27,
           "gold": 79
         },
         "relaxed": {
-          "precision": 0.9286,
-          "recall": 0.3291,
-          "f1": 0.486,
-          "tp": 26,
-          "predicted": 28,
+          "precision": 1.0,
+          "recall": 0.3418,
+          "f1": 0.5094,
+          "tp": 27,
+          "predicted": 27,
           "gold": 79
         },
         "content_relaxed": {
-          "precision": 0.9286,
-          "recall": 0.3514,
-          "f1": 0.5098,
-          "tp": 26,
-          "predicted": 28,
+          "precision": 1.0,
+          "recall": 0.3649,
+          "f1": 0.5347,
+          "tp": 27,
+          "predicted": 27,
           "gold": 74
         }
       },
       "graph": {
-        "concepts": 28,
+        "concepts": 27,
         "edges": 0,
         "coverage": 1.0,
         "qa_errors": 0,
         "qa_warnings": 0
       },
-      "papers": 5,
+      "papers": 5
+    },
+    {
+      "id": "e2e_02",
+      "seed_paper": "P06-1088",
+      "topic": "Scientific literature on accuracy, parser, and parsing, including methods, evaluation, and applications.",
+      "concepts": [
+        "accuracy",
+        "parser",
+        "parsing"
+      ],
+      "runtime_s": 81.9,
+      "retrieval": {
+        "p@5": 0.6,
+        "strong_p@5": 0.6,
+        "r@10": 0.1064,
+        "strong_r@10": 0.5,
+        "ndcg@10": 0.4625,
+        "mrr": 0.5
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.6,
+        "recall": 0.0638,
+        "strong_recall": 0.5,
+        "hits": 3,
+        "relevant_total": 47
+      },
       "validation": {
         "candidates": 10,
         "valid": 5,
         "selected": 5,
         "accept_rate": 0.5
-      }
+      },
+      "selected_ids": [
+        "P06-1053",
+        "P06-2067",
+        "P05-1039",
+        "N03-1026",
+        "C90-1002"
+      ],
+      "ranked_ids": [
+        "P06-1053",
+        "P06-2067",
+        "P05-1039",
+        "N03-1026",
+        "C90-1002",
+        "I05-2044",
+        "P01-1007",
+        "C04-1024",
+        "A92-1026",
+        "P04-1030"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.6786,
+          "recall": 0.25,
+          "f1": 0.3654,
+          "tp": 19,
+          "predicted": 28,
+          "gold": 76
+        },
+        "relaxed": {
+          "precision": 0.9286,
+          "recall": 0.3421,
+          "f1": 0.5,
+          "tp": 26,
+          "predicted": 28,
+          "gold": 76
+        },
+        "content_relaxed": {
+          "precision": 0.9286,
+          "recall": 0.3768,
+          "f1": 0.5361,
+          "tp": 26,
+          "predicted": 28,
+          "gold": 69
+        }
+      },
+      "graph": {
+        "concepts": 28,
+        "edges": 5,
+        "coverage": 0.3333,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
     },
     {
-      "id": "e2e_02",
+      "id": "e2e_03",
+      "seed_paper": "J05-1003",
+      "topic": "Scientific literature on parser, parsing, and parse trees, including methods, evaluation, and applications.",
+      "concepts": [
+        "parser",
+        "parsing",
+        "parse trees"
+      ],
+      "runtime_s": 76.4,
+      "retrieval": {
+        "p@5": 0.8,
+        "strong_p@5": 0.4,
+        "r@10": 0.2222,
+        "strong_r@10": 0.4,
+        "ndcg@10": 0.4028,
+        "mrr": 0.5
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.8,
+        "recall": 0.1481,
+        "strong_recall": 0.4,
+        "hits": 4,
+        "relevant_total": 27
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
+      },
+      "selected_ids": [
+        "N03-1026",
+        "N06-1037",
+        "C04-1024",
+        "H05-1064",
+        "C90-1002"
+      ],
+      "ranked_ids": [
+        "N03-1026",
+        "N06-1037",
+        "C04-1024",
+        "H05-1064",
+        "C90-1002",
+        "P05-1010",
+        "C88-1066",
+        "P06-1053",
+        "P01-1007",
+        "E93-1023"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.5938,
+          "recall": 0.2639,
+          "f1": 0.3654,
+          "tp": 19,
+          "predicted": 32,
+          "gold": 72
+        },
+        "relaxed": {
+          "precision": 0.8125,
+          "recall": 0.3611,
+          "f1": 0.5,
+          "tp": 26,
+          "predicted": 32,
+          "gold": 72
+        },
+        "content_relaxed": {
+          "precision": 0.8125,
+          "recall": 0.4127,
+          "f1": 0.5474,
+          "tp": 26,
+          "predicted": 32,
+          "gold": 63
+        }
+      },
+      "graph": {
+        "concepts": 32,
+        "edges": 5,
+        "coverage": 0.6667,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
+    },
+    {
+      "id": "e2e_04",
+      "seed_paper": "C92-3165",
+      "topic": "Scientific literature on Parsing, parser, and unknown words, including methods, evaluation, and applications.",
+      "concepts": [
+        "Parsing",
+        "parser",
+        "unknown words"
+      ],
+      "runtime_s": 86.4,
+      "retrieval": {
+        "p@5": 0.4,
+        "strong_p@5": 0.2,
+        "r@10": 0.1923,
+        "strong_r@10": 0.4,
+        "ndcg@10": 0.508,
+        "mrr": 1.0
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.4,
+        "recall": 0.0769,
+        "strong_recall": 0.2,
+        "hits": 2,
+        "relevant_total": 26
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
+      },
+      "selected_ids": [
+        "A92-1027",
+        "A00-1024",
+        "P06-1053",
+        "N03-1033",
+        "N03-1026"
+      ],
+      "ranked_ids": [
+        "A92-1027",
+        "A00-1024",
+        "P06-1053",
+        "N03-1033",
+        "N03-1026",
+        "C90-1002",
+        "P01-1007",
+        "C04-1024",
+        "A92-1026",
+        "P04-1030"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.4444,
+          "recall": 0.1846,
+          "f1": 0.2609,
+          "tp": 12,
+          "predicted": 27,
+          "gold": 65
+        },
+        "relaxed": {
+          "precision": 0.7778,
+          "recall": 0.3231,
+          "f1": 0.4565,
+          "tp": 21,
+          "predicted": 27,
+          "gold": 65
+        },
+        "content_relaxed": {
+          "precision": 0.7778,
+          "recall": 0.35,
+          "f1": 0.4828,
+          "tp": 21,
+          "predicted": 27,
+          "gold": 60
+        }
+      },
+      "graph": {
+        "concepts": 27,
+        "edges": 3,
+        "coverage": 0.6667,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
+    },
+    {
+      "id": "e2e_05",
       "seed_paper": "W02-1404",
       "topic": "Scientific literature on parallel corpus, precision, and recall, including methods, evaluation, and applications.",
       "concepts": [
@@ -159,7 +440,7 @@
         "precision",
         "recall"
       ],
-      "runtime_s": 81.4,
+      "runtime_s": 88.8,
       "retrieval": {
         "p@5": 0.8,
         "strong_p@5": 0.6,
@@ -175,6 +456,12 @@
         "strong_recall": 0.75,
         "hits": 4,
         "relevant_total": 12
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
       },
       "selected_ids": [
         "P06-2001",
@@ -197,47 +484,213 @@
       ],
       "extraction": {
         "exact": {
-          "precision": 0.6875,
-          "recall": 0.3014,
-          "f1": 0.419,
-          "tp": 22,
-          "predicted": 32,
+          "precision": 0.6364,
+          "recall": 0.2877,
+          "f1": 0.3962,
+          "tp": 21,
+          "predicted": 33,
           "gold": 73
         },
         "relaxed": {
-          "precision": 0.875,
+          "precision": 0.8485,
           "recall": 0.3836,
-          "f1": 0.5333,
+          "f1": 0.5283,
           "tp": 28,
-          "predicted": 32,
+          "predicted": 33,
           "gold": 73
         },
         "content_relaxed": {
-          "precision": 0.875,
+          "precision": 0.8485,
           "recall": 0.4308,
-          "f1": 0.5773,
+          "f1": 0.5714,
           "tp": 28,
-          "predicted": 32,
+          "predicted": 33,
           "gold": 65
         }
       },
       "graph": {
-        "concepts": 31,
-        "edges": 5,
+        "concepts": 33,
+        "edges": 0,
         "coverage": 1.0,
         "qa_errors": 0,
         "qa_warnings": 0
       },
-      "papers": 5,
+      "papers": 5
+    },
+    {
+      "id": "e2e_06",
+      "seed_paper": "P06-2001",
+      "topic": "Scientific literature on machine learning techniques, precision, and recall, including methods, evaluation, and applications.",
+      "concepts": [
+        "machine learning techniques",
+        "precision",
+        "recall"
+      ],
+      "runtime_s": 81.9,
+      "retrieval": {
+        "p@5": 0.2,
+        "strong_p@5": 0.2,
+        "r@10": 0.25,
+        "strong_r@10": 0.5,
+        "ndcg@10": 0.452,
+        "mrr": 1.0
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.2,
+        "recall": 0.0833,
+        "strong_recall": 0.25,
+        "hits": 1,
+        "relevant_total": 12
+      },
       "validation": {
         "candidates": 10,
         "valid": 5,
         "selected": 5,
         "accept_rate": 0.5
-      }
+      },
+      "selected_ids": [
+        "P03-1030",
+        "N03-1004",
+        "H01-1042",
+        "W02-1403",
+        "I05-5003"
+      ],
+      "ranked_ids": [
+        "P03-1030",
+        "N03-1004",
+        "H01-1042",
+        "W02-1403",
+        "I05-5003",
+        "W02-1404",
+        "H92-1010",
+        "NIPS_2016_560_abs",
+        "ECCV_2016_204_abs",
+        "H05-1101"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.6944,
+          "recall": 0.3378,
+          "f1": 0.4545,
+          "tp": 25,
+          "predicted": 36,
+          "gold": 74
+        },
+        "relaxed": {
+          "precision": 0.9167,
+          "recall": 0.4459,
+          "f1": 0.6,
+          "tp": 33,
+          "predicted": 36,
+          "gold": 74
+        },
+        "content_relaxed": {
+          "precision": 0.8889,
+          "recall": 0.4923,
+          "f1": 0.6337,
+          "tp": 32,
+          "predicted": 36,
+          "gold": 65
+        }
+      },
+      "graph": {
+        "concepts": 36,
+        "edges": 5,
+        "coverage": 0.6667,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
     },
     {
-      "id": "e2e_03",
+      "id": "e2e_07",
+      "seed_paper": "P03-1030",
+      "topic": "Scientific literature on precision, recall, and part of speech tagging, including methods, evaluation, and applications.",
+      "concepts": [
+        "precision",
+        "recall",
+        "part of speech tagging"
+      ],
+      "runtime_s": 99.0,
+      "retrieval": {
+        "p@5": 0.4,
+        "strong_p@5": 0.2,
+        "r@10": 0.3636,
+        "strong_r@10": 0.5,
+        "ndcg@10": 0.297,
+        "mrr": 0.25
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.4,
+        "recall": 0.1818,
+        "strong_recall": 0.25,
+        "hits": 2,
+        "relevant_total": 11
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
+      },
+      "selected_ids": [
+        "N03-1033",
+        "N06-2038",
+        "P06-1088",
+        "P06-2001",
+        "C04-1080"
+      ],
+      "ranked_ids": [
+        "N03-1033",
+        "N06-2038",
+        "P06-1088",
+        "P06-2001",
+        "C04-1080",
+        "I05-5003",
+        "INTERSPEECH_2001_21_abs",
+        "W02-1403",
+        "W02-1404",
+        "E95-1021"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.6333,
+          "recall": 0.3115,
+          "f1": 0.4176,
+          "tp": 19,
+          "predicted": 30,
+          "gold": 61
+        },
+        "relaxed": {
+          "precision": 0.7667,
+          "recall": 0.377,
+          "f1": 0.5055,
+          "tp": 23,
+          "predicted": 30,
+          "gold": 61
+        },
+        "content_relaxed": {
+          "precision": 0.7667,
+          "recall": 0.4423,
+          "f1": 0.561,
+          "tp": 23,
+          "predicted": 30,
+          "gold": 52
+        }
+      },
+      "graph": {
+        "concepts": 30,
+        "edges": 5,
+        "coverage": 0.3333,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
+    },
+    {
+      "id": "e2e_08",
       "seed_paper": "ICCV_2003_161_abs",
       "topic": "Scientific literature on images, features, and accuracy, including methods, evaluation, and applications.",
       "concepts": [
@@ -245,7 +698,7 @@
         "features",
         "accuracy"
       ],
-      "runtime_s": 80.4,
+      "runtime_s": 81.1,
       "retrieval": {
         "p@5": 0.4,
         "strong_p@5": 0.0,
@@ -261,6 +714,12 @@
         "strong_recall": 0.0,
         "hits": 2,
         "relevant_total": 61
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
       },
       "selected_ids": [
         "I05-5003",
@@ -283,47 +742,41 @@
       ],
       "extraction": {
         "exact": {
-          "precision": 0.625,
-          "recall": 0.2105,
-          "f1": 0.315,
-          "tp": 20,
+          "precision": 0.5312,
+          "recall": 0.1789,
+          "f1": 0.2677,
+          "tp": 17,
           "predicted": 32,
           "gold": 95
         },
         "relaxed": {
-          "precision": 0.9062,
-          "recall": 0.3053,
-          "f1": 0.4567,
-          "tp": 29,
+          "precision": 0.8438,
+          "recall": 0.2842,
+          "f1": 0.4252,
+          "tp": 27,
           "predicted": 32,
           "gold": 95
         },
         "content_relaxed": {
-          "precision": 0.9062,
-          "recall": 0.3258,
-          "f1": 0.4793,
-          "tp": 29,
+          "precision": 0.8438,
+          "recall": 0.3034,
+          "f1": 0.4463,
+          "tp": 27,
           "predicted": 32,
           "gold": 89
         }
       },
       "graph": {
         "concepts": 32,
-        "edges": 5,
+        "edges": 6,
         "coverage": 0.3333,
         "qa_errors": 0,
         "qa_warnings": 0
       },
-      "papers": 5,
-      "validation": {
-        "candidates": 10,
-        "valid": 5,
-        "selected": 5,
-        "accept_rate": 0.5
-      }
+      "papers": 5
     },
     {
-      "id": "e2e_04",
+      "id": "e2e_09",
       "seed_paper": "H05-1005",
       "topic": "Scientific literature on machine translation, English, and machine translation systems, including methods, evaluation, and applications.",
       "concepts": [
@@ -331,7 +784,7 @@
         "English",
         "machine translation systems"
       ],
-      "runtime_s": 76.1,
+      "runtime_s": 65.1,
       "retrieval": {
         "p@5": 0.6,
         "strong_p@5": 0.2,
@@ -347,6 +800,12 @@
         "strong_recall": 0.3333,
         "hits": 3,
         "relevant_total": 22
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
       },
       "selected_ids": [
         "H01-1042",
@@ -395,362 +854,872 @@
       },
       "graph": {
         "concepts": 30,
-        "edges": 5,
+        "edges": 6,
         "coverage": 1.0,
         "qa_errors": 0,
         "qa_warnings": 0
       },
-      "papers": 5,
-      "validation": {
-        "candidates": 10,
-        "valid": 5,
-        "selected": 5,
-        "accept_rate": 0.5
-      }
+      "papers": 5
     },
     {
-      "id": "e2e_05",
-      "seed_paper": "P06-2001",
-      "topic": "Scientific literature on machine learning techniques, precision, and recall, including methods, evaluation, and applications.",
+      "id": "e2e_10",
+      "seed_paper": "CVPR_2015_300_abs",
+      "topic": "Scientific literature on image, features, and videos, including methods, evaluation, and applications.",
       "concepts": [
-        "machine learning techniques",
-        "precision",
-        "recall"
+        "image",
+        "features",
+        "videos"
       ],
-      "runtime_s": 74.0,
-      "retrieval": {
-        "p@5": 0.2,
-        "strong_p@5": 0.2,
-        "r@10": 0.25,
-        "strong_r@10": 0.5,
-        "ndcg@10": 0.452,
-        "mrr": 1.0
-      },
-      "selection": {
-        "selected": 5,
-        "precision": 0.2,
-        "recall": 0.0833,
-        "strong_recall": 0.25,
-        "hits": 1,
-        "relevant_total": 12
-      },
-      "selected_ids": [
-        "P03-1030",
-        "N03-1004",
-        "H01-1042",
-        "W02-1403",
-        "I05-5003"
-      ],
-      "ranked_ids": [
-        "P03-1030",
-        "N03-1004",
-        "H01-1042",
-        "W02-1403",
-        "I05-5003",
-        "W02-1404",
-        "H92-1010",
-        "NIPS_2016_560_abs",
-        "ECCV_2016_204_abs",
-        "H05-1101"
-      ],
-      "extraction": {
-        "exact": {
-          "precision": 0.7353,
-          "recall": 0.3378,
-          "f1": 0.463,
-          "tp": 25,
-          "predicted": 34,
-          "gold": 74
-        },
-        "relaxed": {
-          "precision": 0.9118,
-          "recall": 0.4189,
-          "f1": 0.5741,
-          "tp": 31,
-          "predicted": 34,
-          "gold": 74
-        },
-        "content_relaxed": {
-          "precision": 0.8824,
-          "recall": 0.4615,
-          "f1": 0.6061,
-          "tp": 30,
-          "predicted": 34,
-          "gold": 65
-        }
-      },
-      "graph": {
-        "concepts": 34,
-        "edges": 0,
-        "coverage": 0.6667,
-        "qa_errors": 0,
-        "qa_warnings": 0
-      },
-      "papers": 5,
-      "validation": {
-        "candidates": 10,
-        "valid": 5,
-        "selected": 5,
-        "accept_rate": 0.5
-      }
-    },
-    {
-      "id": "e2e_06",
-      "seed_paper": "J05-1003",
-      "topic": "Scientific literature on parser, parsing, and F-measure, including methods, evaluation, and applications.",
-      "concepts": [
-        "parser",
-        "parsing",
-        "F-measure"
-      ],
-      "runtime_s": 85.1,
-      "retrieval": {
-        "p@5": 0.6,
-        "strong_p@5": 0.2,
-        "r@10": 0.1923,
-        "strong_r@10": 0.4,
-        "ndcg@10": 0.4509,
-        "mrr": 1.0
-      },
-      "selection": {
-        "selected": 5,
-        "precision": 0.6,
-        "recall": 0.1154,
-        "strong_recall": 0.2,
-        "hits": 3,
-        "relevant_total": 26
-      },
-      "selected_ids": [
-        "P05-1039",
-        "H05-1064",
-        "P06-1053",
-        "C04-1102",
-        "N03-1026"
-      ],
-      "ranked_ids": [
-        "P05-1039",
-        "H05-1064",
-        "P06-1053",
-        "C04-1102",
-        "N03-1026",
-        "C90-1002",
-        "P01-1007",
-        "C04-1024",
-        "E06-1031",
-        "C04-1036"
-      ],
-      "extraction": {
-        "exact": {
-          "precision": 0.75,
-          "recall": 0.3182,
-          "f1": 0.4468,
-          "tp": 21,
-          "predicted": 28,
-          "gold": 66
-        },
-        "relaxed": {
-          "precision": 0.8571,
-          "recall": 0.3636,
-          "f1": 0.5106,
-          "tp": 24,
-          "predicted": 28,
-          "gold": 66
-        },
-        "content_relaxed": {
-          "precision": 0.8571,
-          "recall": 0.4211,
-          "f1": 0.5647,
-          "tp": 24,
-          "predicted": 28,
-          "gold": 57
-        }
-      },
-      "graph": {
-        "concepts": 28,
-        "edges": 3,
-        "coverage": 0.3333,
-        "qa_errors": 0,
-        "qa_warnings": 0
-      },
-      "papers": 5,
-      "validation": {
-        "candidates": 10,
-        "valid": 5,
-        "selected": 5,
-        "accept_rate": 0.5
-      }
-    },
-    {
-      "id": "e2e_07",
-      "seed_paper": "C92-3165",
-      "topic": "Scientific literature on parsing, parser, and unknown words, including methods, evaluation, and applications.",
-      "concepts": [
-        "parsing",
-        "parser",
-        "unknown words"
-      ],
-      "runtime_s": 76.4,
+      "runtime_s": 76.7,
       "retrieval": {
         "p@5": 0.4,
-        "strong_p@5": 0.2,
-        "r@10": 0.1923,
-        "strong_r@10": 0.4,
-        "ndcg@10": 0.508,
+        "strong_p@5": 0.0,
+        "r@10": 0.0769,
+        "strong_r@10": 0.0,
+        "ndcg@10": 0.2307,
         "mrr": 1.0
       },
       "selection": {
         "selected": 5,
         "precision": 0.4,
-        "recall": 0.0769,
-        "strong_recall": 0.2,
+        "recall": 0.0513,
+        "strong_recall": 0.0,
         "hits": 2,
-        "relevant_total": 26
+        "relevant_total": 39
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
       },
       "selected_ids": [
-        "A92-1027",
-        "A00-1024",
-        "P06-1053",
-        "N03-1033",
-        "N03-1026"
+        "CVPR_2007_18_abs",
+        "INTERSPEECH_2001_21_abs",
+        "ECCV_2006_13_abs",
+        "ECCV_2012_40_abs",
+        "ICCV_2015_393_abs"
       ],
       "ranked_ids": [
-        "A92-1027",
-        "A00-1024",
-        "P06-1053",
-        "N03-1033",
-        "N03-1026",
-        "C90-1002",
-        "P01-1007",
-        "C04-1024",
-        "A92-1026",
-        "P04-1030"
+        "CVPR_2007_18_abs",
+        "INTERSPEECH_2001_21_abs",
+        "ECCV_2006_13_abs",
+        "ECCV_2012_40_abs",
+        "ICCV_2015_393_abs",
+        "CVPR_2011_293_abs",
+        "CVPR_2016_15_abs",
+        "N06-1037",
+        "I05-5003",
+        "CVPR_2006_21_abs"
       ],
       "extraction": {
         "exact": {
-          "precision": 0.4828,
-          "recall": 0.2154,
-          "f1": 0.2979,
+          "precision": 0.4667,
+          "recall": 0.1308,
+          "f1": 0.2044,
           "tp": 14,
-          "predicted": 29,
-          "gold": 65
+          "predicted": 30,
+          "gold": 107
         },
         "relaxed": {
-          "precision": 0.8276,
-          "recall": 0.3692,
-          "f1": 0.5106,
-          "tp": 24,
-          "predicted": 29,
-          "gold": 65
+          "precision": 0.8667,
+          "recall": 0.243,
+          "f1": 0.3796,
+          "tp": 26,
+          "predicted": 30,
+          "gold": 107
         },
         "content_relaxed": {
-          "precision": 0.8276,
-          "recall": 0.4,
-          "f1": 0.5393,
-          "tp": 24,
-          "predicted": 29,
-          "gold": 60
+          "precision": 0.8667,
+          "recall": 0.2737,
+          "f1": 0.416,
+          "tp": 26,
+          "predicted": 30,
+          "gold": 95
         }
       },
       "graph": {
-        "concepts": 29,
+        "concepts": 30,
         "edges": 4,
         "coverage": 0.6667,
         "qa_errors": 0,
         "qa_warnings": 0
       },
-      "papers": 5,
-      "validation": {
-        "candidates": 10,
-        "valid": 5,
-        "selected": 5,
-        "accept_rate": 0.5
-      }
+      "papers": 5
     },
     {
-      "id": "e2e_08",
-      "seed_paper": "P06-1088",
-      "topic": "Scientific literature on accuracy, parser, and parsing, including methods, evaluation, and applications.",
+      "id": "e2e_11",
+      "seed_paper": "NIPS_2001_10_abs",
+      "topic": "Scientific literature on classifiers, features, and detection, including methods, evaluation, and applications.",
       "concepts": [
-        "accuracy",
-        "parser",
-        "parsing"
+        "classifiers",
+        "features",
+        "detection"
       ],
-      "runtime_s": 70.6,
+      "runtime_s": 75.7,
       "retrieval": {
         "p@5": 0.6,
-        "strong_p@5": 0.6,
-        "r@10": 0.1064,
+        "strong_p@5": 0.2,
+        "r@10": 0.1316,
         "strong_r@10": 0.5,
-        "ndcg@10": 0.4625,
-        "mrr": 0.5
+        "ndcg@10": 0.5849,
+        "mrr": 1.0
       },
       "selection": {
         "selected": 5,
         "precision": 0.6,
-        "recall": 0.0638,
+        "recall": 0.0789,
         "strong_recall": 0.5,
         "hits": 3,
-        "relevant_total": 47
+        "relevant_total": 38
       },
-      "selected_ids": [
-        "P06-1053",
-        "P06-2067",
-        "P05-1039",
-        "N03-1026",
-        "C90-1002"
-      ],
-      "ranked_ids": [
-        "P06-1053",
-        "P06-2067",
-        "P05-1039",
-        "N03-1026",
-        "C90-1002",
-        "I05-2044",
-        "P01-1007",
-        "C04-1024",
-        "A92-1026",
-        "P04-1030"
-      ],
-      "extraction": {
-        "exact": {
-          "precision": 0.75,
-          "recall": 0.2763,
-          "f1": 0.4038,
-          "tp": 21,
-          "predicted": 28,
-          "gold": 76
-        },
-        "relaxed": {
-          "precision": 0.9286,
-          "recall": 0.3421,
-          "f1": 0.5,
-          "tp": 26,
-          "predicted": 28,
-          "gold": 76
-        },
-        "content_relaxed": {
-          "precision": 0.9286,
-          "recall": 0.3768,
-          "f1": 0.5361,
-          "tp": 26,
-          "predicted": 28,
-          "gold": 69
-        }
-      },
-      "graph": {
-        "concepts": 28,
-        "edges": 6,
-        "coverage": 0.3333,
-        "qa_errors": 0,
-        "qa_warnings": 0
-      },
-      "papers": 5,
       "validation": {
         "candidates": 10,
         "valid": 5,
         "selected": 5,
         "accept_rate": 0.5
-      }
+      },
+      "selected_ids": [
+        "I05-5003",
+        "ICASSP_2016_3_abs",
+        "ECCV_2012_40_abs",
+        "E06-1022",
+        "P03-1030"
+      ],
+      "ranked_ids": [
+        "I05-5003",
+        "ICASSP_2016_3_abs",
+        "ECCV_2012_40_abs",
+        "E06-1022",
+        "P03-1030",
+        "INTERSPEECH_2001_21_abs",
+        "INTERSPEECH_2015_16_abs",
+        "AAAI_2008_255_abs",
+        "P05-1056",
+        "ECCV_2006_13_abs"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.697,
+          "recall": 0.2527,
+          "f1": 0.371,
+          "tp": 23,
+          "predicted": 33,
+          "gold": 91
+        },
+        "relaxed": {
+          "precision": 0.9091,
+          "recall": 0.3297,
+          "f1": 0.4839,
+          "tp": 30,
+          "predicted": 33,
+          "gold": 91
+        },
+        "content_relaxed": {
+          "precision": 0.9091,
+          "recall": 0.3571,
+          "f1": 0.5128,
+          "tp": 30,
+          "predicted": 33,
+          "gold": 84
+        }
+      },
+      "graph": {
+        "concepts": 33,
+        "edges": 0,
+        "coverage": 0.3333,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
+    },
+    {
+      "id": "e2e_12",
+      "seed_paper": "I05-5003",
+      "topic": "Scientific literature on classifiers, classification method, and features, including methods, evaluation, and applications.",
+      "concepts": [
+        "classifiers",
+        "classification method",
+        "features"
+      ],
+      "runtime_s": 75.7,
+      "retrieval": {
+        "p@5": 0.6,
+        "strong_p@5": 0.0,
+        "r@10": 0.1111,
+        "strong_r@10": 0.0,
+        "ndcg@10": 0.2844,
+        "mrr": 1.0
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.6,
+        "recall": 0.0833,
+        "strong_recall": 0.0,
+        "hits": 3,
+        "relevant_total": 36
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
+      },
+      "selected_ids": [
+        "INTERSPEECH_2006_28_abs",
+        "CVPR_2009_21_abs",
+        "N03-1001",
+        "E06-1022",
+        "CVPR_2007_18_abs"
+      ],
+      "ranked_ids": [
+        "INTERSPEECH_2006_28_abs",
+        "CVPR_2009_21_abs",
+        "N03-1001",
+        "E06-1022",
+        "CVPR_2007_18_abs",
+        "INTERSPEECH_2001_21_abs",
+        "AAAI_2008_255_abs",
+        "IJCAI_2010_5_abs",
+        "N06-1037",
+        "ICML_2016_11_abs"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.4516,
+          "recall": 0.1795,
+          "f1": 0.2569,
+          "tp": 14,
+          "predicted": 31,
+          "gold": 78
+        },
+        "relaxed": {
+          "precision": 0.8387,
+          "recall": 0.3333,
+          "f1": 0.4771,
+          "tp": 26,
+          "predicted": 31,
+          "gold": 78
+        },
+        "content_relaxed": {
+          "precision": 0.8387,
+          "recall": 0.3611,
+          "f1": 0.5049,
+          "tp": 26,
+          "predicted": 31,
+          "gold": 72
+        }
+      },
+      "graph": {
+        "concepts": 31,
+        "edges": 9,
+        "coverage": 0.3333,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
+    },
+    {
+      "id": "e2e_13",
+      "seed_paper": "CVPR_2010_10_abs",
+      "topic": "Scientific literature on classifier, image, and classification, including methods, evaluation, and applications.",
+      "concepts": [
+        "classifier",
+        "image",
+        "classification"
+      ],
+      "runtime_s": 76.5,
+      "retrieval": {
+        "p@5": 0.4,
+        "strong_p@5": 0.0,
+        "r@10": 0.1613,
+        "strong_r@10": 0.5,
+        "ndcg@10": 0.3977,
+        "mrr": 1.0
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.4,
+        "recall": 0.0645,
+        "strong_recall": 0.0,
+        "hits": 2,
+        "relevant_total": 31
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
+      },
+      "selected_ids": [
+        "INTERSPEECH_2015_16_abs",
+        "CVPR_2009_21_abs",
+        "I05-5003",
+        "CVPR_2007_18_abs",
+        "NIPS_2015_21_abs"
+      ],
+      "ranked_ids": [
+        "INTERSPEECH_2015_16_abs",
+        "CVPR_2009_21_abs",
+        "I05-5003",
+        "CVPR_2007_18_abs",
+        "NIPS_2015_21_abs",
+        "ECCV_2006_13_abs",
+        "INTERSPEECH_2006_28_abs",
+        "CVPR_2008_103_abs",
+        "ICCV_2015_393_abs",
+        "N03-1001"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.5938,
+          "recall": 0.2043,
+          "f1": 0.304,
+          "tp": 19,
+          "predicted": 32,
+          "gold": 93
+        },
+        "relaxed": {
+          "precision": 0.9688,
+          "recall": 0.3333,
+          "f1": 0.496,
+          "tp": 31,
+          "predicted": 32,
+          "gold": 93
+        },
+        "content_relaxed": {
+          "precision": 0.9688,
+          "recall": 0.369,
+          "f1": 0.5345,
+          "tp": 31,
+          "predicted": 32,
+          "gold": 84
+        }
+      },
+      "graph": {
+        "concepts": 32,
+        "edges": 3,
+        "coverage": 0.6667,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
+    },
+    {
+      "id": "e2e_14",
+      "seed_paper": "INTERSPEECH_2006_28_abs",
+      "topic": "Scientific literature on classification, classifiers, and classification accuracy, including methods, evaluation, and applications.",
+      "concepts": [
+        "classification",
+        "classifiers",
+        "classification accuracy"
+      ],
+      "runtime_s": 74.6,
+      "retrieval": {
+        "p@5": 0.4,
+        "strong_p@5": 0.2,
+        "r@10": 0.2632,
+        "strong_r@10": 0.5,
+        "ndcg@10": 0.4937,
+        "mrr": 1.0
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.4,
+        "recall": 0.1053,
+        "strong_recall": 0.5,
+        "hits": 2,
+        "relevant_total": 19
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
+      },
+      "selected_ids": [
+        "I05-5003",
+        "N03-1001",
+        "CVPR_2009_21_abs",
+        "CVPR_2007_21_abs",
+        "IJCAI_2010_5_abs"
+      ],
+      "ranked_ids": [
+        "I05-5003",
+        "N03-1001",
+        "CVPR_2009_21_abs",
+        "CVPR_2007_21_abs",
+        "IJCAI_2010_5_abs",
+        "C04-1112",
+        "N06-2038",
+        "INTERSPEECH_2015_16_abs",
+        "CVPR_2007_18_abs",
+        "NIPS_2003_10_abs"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.6061,
+          "recall": 0.2564,
+          "f1": 0.3604,
+          "tp": 20,
+          "predicted": 33,
+          "gold": 78
+        },
+        "relaxed": {
+          "precision": 0.8485,
+          "recall": 0.359,
+          "f1": 0.5045,
+          "tp": 28,
+          "predicted": 33,
+          "gold": 78
+        },
+        "content_relaxed": {
+          "precision": 0.8485,
+          "recall": 0.4242,
+          "f1": 0.5657,
+          "tp": 28,
+          "predicted": 33,
+          "gold": 66
+        }
+      },
+      "graph": {
+        "concepts": 33,
+        "edges": 0,
+        "coverage": 0.6667,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
+    },
+    {
+      "id": "e2e_15",
+      "seed_paper": "H01-1042",
+      "topic": "Scientific literature on machine translation (MT) systems, machine translation systems, and machine translation, including methods, evaluation, and applications.",
+      "concepts": [
+        "machine translation (MT) systems",
+        "machine translation systems",
+        "machine translation"
+      ],
+      "runtime_s": 71.4,
+      "retrieval": {
+        "p@5": 0.4,
+        "strong_p@5": 0.2,
+        "r@10": 0.375,
+        "strong_r@10": 1.0,
+        "ndcg@10": 0.6775,
+        "mrr": 1.0
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.4,
+        "recall": 0.125,
+        "strong_recall": 0.5,
+        "hits": 2,
+        "relevant_total": 16
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
+      },
+      "selected_ids": [
+        "C92-2115",
+        "P05-1048",
+        "P05-1067",
+        "H05-2007",
+        "I05-2048"
+      ],
+      "ranked_ids": [
+        "C92-2115",
+        "P05-1048",
+        "P05-1067",
+        "H05-2007",
+        "I05-2048",
+        "I05-2014",
+        "C08-1128",
+        "P05-3025",
+        "H05-1101",
+        "H05-1005"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.7,
+          "recall": 0.3134,
+          "f1": 0.433,
+          "tp": 21,
+          "predicted": 30,
+          "gold": 67
+        },
+        "relaxed": {
+          "precision": 0.8667,
+          "recall": 0.3881,
+          "f1": 0.5361,
+          "tp": 26,
+          "predicted": 30,
+          "gold": 67
+        },
+        "content_relaxed": {
+          "precision": 0.8667,
+          "recall": 0.4561,
+          "f1": 0.5977,
+          "tp": 26,
+          "predicted": 30,
+          "gold": 57
+        }
+      },
+      "graph": {
+        "concepts": 29,
+        "edges": 5,
+        "coverage": 1.0,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
+    },
+    {
+      "id": "e2e_16",
+      "seed_paper": "ECCV_2006_13_abs",
+      "topic": "Scientific literature on illumination, robustness, and recognition rate, including methods, evaluation, and applications.",
+      "concepts": [
+        "illumination",
+        "robustness",
+        "recognition rate"
+      ],
+      "runtime_s": 80.9,
+      "retrieval": {
+        "p@5": 0.6,
+        "strong_p@5": 0.4,
+        "r@10": 0.2857,
+        "strong_r@10": 1.0,
+        "ndcg@10": 0.6959,
+        "mrr": 1.0
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.6,
+        "recall": 0.2143,
+        "strong_recall": 1.0,
+        "hits": 3,
+        "relevant_total": 14
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
+      },
+      "selected_ids": [
+        "ICCV_2005_47_abs",
+        "ICASSP_2016_3_abs",
+        "CVPR_2005_10_abs",
+        "ICASSP_1997_706_abs",
+        "INTERSPEECH_2001_21_abs"
+      ],
+      "ranked_ids": [
+        "ICCV_2005_47_abs",
+        "ICASSP_2016_3_abs",
+        "CVPR_2005_10_abs",
+        "ICASSP_1997_706_abs",
+        "INTERSPEECH_2001_21_abs",
+        "INTERSPEECH_2015_16_abs",
+        "C92-1055",
+        "I08-1027",
+        "CVPR_1998_10_abs",
+        "INTERSPEECH_2015_9_abs"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.6875,
+          "recall": 0.1849,
+          "f1": 0.2914,
+          "tp": 22,
+          "predicted": 32,
+          "gold": 119
+        },
+        "relaxed": {
+          "precision": 0.9688,
+          "recall": 0.2605,
+          "f1": 0.4106,
+          "tp": 31,
+          "predicted": 32,
+          "gold": 119
+        },
+        "content_relaxed": {
+          "precision": 0.9688,
+          "recall": 0.2768,
+          "f1": 0.4306,
+          "tp": 31,
+          "predicted": 32,
+          "gold": 112
+        }
+      },
+      "graph": {
+        "concepts": 32,
+        "edges": 0,
+        "coverage": 0.0,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
+    },
+    {
+      "id": "e2e_17",
+      "seed_paper": "A94-1037",
+      "topic": "Scientific literature on languages, English, and Turkish, including methods, evaluation, and applications.",
+      "concepts": [
+        "languages",
+        "English",
+        "Turkish"
+      ],
+      "runtime_s": 455.1,
+      "retrieval": {
+        "p@5": 0.6,
+        "strong_p@5": 0.2,
+        "r@10": 0.2857,
+        "strong_r@10": 0.5,
+        "ndcg@10": 0.4211,
+        "mrr": 1.0
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.6,
+        "recall": 0.2143,
+        "strong_recall": 0.5,
+        "hits": 3,
+        "relevant_total": 14
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
+      },
+      "selected_ids": [
+        "C04-1022",
+        "C04-1103",
+        "C90-3072",
+        "E93-1066",
+        "ECCV_2006_13_abs"
+      ],
+      "ranked_ids": [
+        "C04-1022",
+        "C04-1103",
+        "C90-3072",
+        "E93-1066",
+        "ECCV_2006_13_abs",
+        "P05-2013",
+        "A97-1020",
+        "A97-1021",
+        "INTERSPEECH_2001_21_abs",
+        "P01-1007"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.5333,
+          "recall": 0.1778,
+          "f1": 0.2667,
+          "tp": 16,
+          "predicted": 30,
+          "gold": 90
+        },
+        "relaxed": {
+          "precision": 0.8,
+          "recall": 0.2667,
+          "f1": 0.4,
+          "tp": 24,
+          "predicted": 30,
+          "gold": 90
+        },
+        "content_relaxed": {
+          "precision": 0.8,
+          "recall": 0.3117,
+          "f1": 0.4486,
+          "tp": 24,
+          "predicted": 30,
+          "gold": 77
+        }
+      },
+      "graph": {
+        "concepts": 30,
+        "edges": 3,
+        "coverage": 0.3333,
+        "qa_errors": 0,
+        "qa_warnings": 1
+      },
+      "papers": 5
+    },
+    {
+      "id": "e2e_18",
+      "seed_paper": "CVPR_2008_259_abs",
+      "topic": "Scientific literature on feature space, recognition, and classification, including methods, evaluation, and applications.",
+      "concepts": [
+        "feature space",
+        "recognition",
+        "classification"
+      ],
+      "runtime_s": 335.9,
+      "retrieval": {
+        "p@5": 0.2,
+        "strong_p@5": 0.0,
+        "r@10": 0.2308,
+        "strong_r@10": 1.0,
+        "ndcg@10": 0.3673,
+        "mrr": 1.0
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.2,
+        "recall": 0.0769,
+        "strong_recall": 0.0,
+        "hits": 1,
+        "relevant_total": 13
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
+      },
+      "selected_ids": [
+        "CVPR_2007_18_abs",
+        "ECCV_2006_13_abs",
+        "I05-5003",
+        "C04-1036",
+        "ECCV_2012_40_abs"
+      ],
+      "ranked_ids": [
+        "CVPR_2007_18_abs",
+        "ECCV_2006_13_abs",
+        "I05-5003",
+        "C04-1036",
+        "ECCV_2012_40_abs",
+        "INTERSPEECH_2001_21_abs",
+        "NIPS_2003_10_abs",
+        "CVPR_2009_21_abs",
+        "INTERSPEECH_2014_31_abs",
+        "ICASSP_2016_4_abs"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.625,
+          "recall": 0.1905,
+          "f1": 0.292,
+          "tp": 20,
+          "predicted": 32,
+          "gold": 105
+        },
+        "relaxed": {
+          "precision": 0.9375,
+          "recall": 0.2857,
+          "f1": 0.438,
+          "tp": 30,
+          "predicted": 32,
+          "gold": 105
+        },
+        "content_relaxed": {
+          "precision": 0.9375,
+          "recall": 0.3191,
+          "f1": 0.4762,
+          "tp": 30,
+          "predicted": 32,
+          "gold": 94
+        }
+      },
+      "graph": {
+        "concepts": 32,
+        "edges": 0,
+        "coverage": 0.3333,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
+    },
+    {
+      "id": "e2e_19",
+      "seed_paper": "CVPR_2005_10_abs",
+      "topic": "Scientific literature on viewpoint, robustness, and recognition rate, including methods, evaluation, and applications.",
+      "concepts": [
+        "viewpoint",
+        "robustness",
+        "recognition rate"
+      ],
+      "runtime_s": 333.7,
+      "retrieval": {
+        "p@5": 0.6,
+        "strong_p@5": 0.4,
+        "r@10": 0.3846,
+        "strong_r@10": 1.0,
+        "ndcg@10": 0.6895,
+        "mrr": 1.0
+      },
+      "selection": {
+        "selected": 5,
+        "precision": 0.6,
+        "recall": 0.2308,
+        "strong_recall": 1.0,
+        "hits": 3,
+        "relevant_total": 13
+      },
+      "validation": {
+        "candidates": 10,
+        "valid": 5,
+        "selected": 5,
+        "accept_rate": 0.5
+      },
+      "selected_ids": [
+        "ECCV_2006_13_abs",
+        "I08-1027",
+        "ICASSP_2016_3_abs",
+        "ICCV_2005_47_abs",
+        "ICASSP_1997_706_abs"
+      ],
+      "ranked_ids": [
+        "ECCV_2006_13_abs",
+        "I08-1027",
+        "ICASSP_2016_3_abs",
+        "ICCV_2005_47_abs",
+        "ICASSP_1997_706_abs",
+        "INTERSPEECH_2001_21_abs",
+        "INTERSPEECH_2015_16_abs",
+        "C92-1055",
+        "CVPR_2009_10_abs",
+        "CVPR_1998_10_abs"
+      ],
+      "extraction": {
+        "exact": {
+          "precision": 0.4516,
+          "recall": 0.1167,
+          "f1": 0.1854,
+          "tp": 14,
+          "predicted": 31,
+          "gold": 120
+        },
+        "relaxed": {
+          "precision": 0.9355,
+          "recall": 0.2417,
+          "f1": 0.3841,
+          "tp": 29,
+          "predicted": 31,
+          "gold": 120
+        },
+        "content_relaxed": {
+          "precision": 0.9355,
+          "recall": 0.2566,
+          "f1": 0.4028,
+          "tp": 29,
+          "predicted": 31,
+          "gold": 113
+        }
+      },
+      "graph": {
+        "concepts": 31,
+        "edges": 2,
+        "coverage": 0.0,
+        "qa_errors": 0,
+        "qa_warnings": 0
+      },
+      "papers": 5
     }
   ]
 }

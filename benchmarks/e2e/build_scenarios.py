@@ -33,13 +33,24 @@ from benchmarks.scierc_benchmark import parse_ann, normalize, unique_texts  # no
 
 SEEDS = [
     ("P06-2067", ["accuracy", "parsing", "parsers"]),
+    ("P06-1088", ["accuracy", "parser", "parsing"]),
+    ("J05-1003", ["parser", "parsing", "parse trees"]),
+    ("C92-3165", ["Parsing", "parser", "unknown words"]),
     ("W02-1404", ["parallel corpus", "precision", "recall"]),
+    ("P06-2001", ["machine learning techniques", "precision", "recall"]),
+    ("P03-1030", ["precision", "recall", "part of speech tagging"]),
     ("ICCV_2003_161_abs", ["images", "features", "accuracy"]),
     ("H05-1005", ["machine translation", "English", "machine translation systems"]),
-    ("P06-2001", ["machine learning techniques", "precision", "recall"]),
-    ("J05-1003", ["parser", "parsing", "F-measure"]),
-    ("C92-3165", ["parsing", "parser", "unknown words"]),
-    ("P06-1088", ["accuracy", "parser", "parsing"]),
+    ("CVPR_2015_300_abs", ["image", "features", "videos"]),
+    ("NIPS_2001_10_abs", ["classifiers", "features", "detection"]),
+    ("I05-5003", ["classifiers", "classification method", "features"]),
+    ("CVPR_2010_10_abs", ["classifier", "image", "classification"]),
+    ("INTERSPEECH_2006_28_abs", ["classification", "classifiers", "classification accuracy"]),
+    ("H01-1042", ["machine translation (MT) systems", "machine translation systems", "machine translation"]),
+    ("ECCV_2006_13_abs", ["illumination", "robustness", "recognition rate"]),
+    ("A94-1037", ["languages", "English", "Turkish"]),
+    ("CVPR_2008_259_abs", ["feature space", "recognition", "classification"]),
+    ("CVPR_2005_10_abs", ["viewpoint", "robustness", "recognition rate"]),
 ]
 
 
