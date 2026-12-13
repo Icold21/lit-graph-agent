@@ -122,3 +122,56 @@ def test_create_refuses_to_overwrite_existing_base(mock_llm, fake_search_engine,
     manager = LiteratureManager(tmp_path, agent=agent)
     assert manager.create_base("dup", "Topic", "Recent", max_papers=1) is not None
     assert manager.create_base("dup", "Other", "Recent", max_papers=1) is None
+
+
+def test_create_removes_an_empty_vault(mock_llm, fake_search_engine, tmp_path):
+    agent = LiteratureAgent(llm=mock_llm, search_engine=fake_search_engine)
+    manager = LiteratureManager(tmp_path, agent=agent)
+    fake_search_engine.set_candidates([])
+
+    assert manager.create_base("empty", "Topic", "Recent", max_papers=2) is None
+    assert not (tmp_path / "empty").exists()
+    assert "No papers" in manager.last_error
+
+
+def test_update_keeps_the_original_topic(mock_llm, fake_search_engine, tmp_path):
+    agent = LiteratureAgent(llm=mock_llm, search_engine=fake_search_engine)
+    manager = LiteratureManager(tmp_path, agent=agent)
+    created = manager.create_base("topic_stable", "Original topic", "Recent", max_papers=1)
+    assert created is not None
+
+    fake_search_engine.set_candidates(
+        [
+            {
+                "id": "new_1",
+                "title": "New Paper One",
+                "authors": ["Alice Smith"],
+                "year": 2025,
+                "venue": "NeurIPS",
+                "abstract": "Circuits and induction heads.",
+                "citation_count": 42,
+                "influential_citation_count": 5,
+            }
+        ]
+    )
+    first = manager.update_base("topic_stable", "first directive", max_new_papers=1)
+    assert first is not None
+    assert first.topic == "Original topic"
+
+    fake_search_engine.set_candidates(
+        [
+            {
+                "id": "new_2",
+                "title": "New Paper Two",
+                "authors": ["Bob Jones"],
+                "year": 2025,
+                "venue": "ICML",
+                "abstract": "Sparse autoencoders.",
+                "citation_count": 21,
+                "influential_citation_count": 3,
+            }
+        ]
+    )
+    second = manager.update_base("topic_stable", "second directive", max_new_papers=1)
+    assert second is not None
+    assert second.topic == "Original topic"
