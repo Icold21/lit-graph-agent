@@ -83,3 +83,50 @@ def test_score_reports_concept_and_edge_metrics():
     assert summary["concepts_all_exact"]["precision"] == round(2 / 3, 4)
     assert summary["concepts_all_exact"]["recall"] == 1.0
     assert summary["edges_all_exact"]["f1"] == summary["concepts_all_exact"]["f1"]
+
+
+def test_relaxed_matching_is_one_to_one():
+    tp, missing, extra, _, _ = match_sets(
+        ["system", "WSD system"],
+        ["system"],
+        relaxed=True,
+    )
+    assert tp == 1
+    assert extra == []
+    assert len(missing) == 1
+
+
+def test_content_only_drops_generic_gold_but_not_predictions():
+    papers = [
+        GoldPaper(
+            paper_id="p1",
+            abstract="text",
+            entities=[
+                ("Method", "word sense disambiguation"),
+                ("Generic", "method"),
+            ],
+        )
+    ]
+    summary = score(papers, {"p1": ["word sense disambiguation", "method"]})
+
+    assert summary["concepts_all_exact"]["tp"] == 2
+    assert summary["concepts_content_exact"]["tp"] == 1
+    assert summary["concepts_content_exact"]["gold"] == 1
+    assert summary["concepts_content_exact"]["precision"] == 0.5
+
+
+def test_prf_handles_empty_sets():
+    from benchmarks.scierc_benchmark import prf
+
+    empty = prf(0, 0, 0)
+    assert empty == {"precision": 0.0, "recall": 0.0, "f1": 0.0, "tp": 0, "predicted": 0, "gold": 0}
+
+    no_gold = prf(0, 3, 0)
+    assert no_gold["recall"] == 0.0
+    assert no_gold["f1"] == 0.0
+
+
+def test_committed_metrics_recompute_from_fixture():
+    from benchmarks.verify_metrics import main
+
+    assert main([]) == 0

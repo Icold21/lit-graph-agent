@@ -1,0 +1,1340 @@
+{
+  "source": "SciERC (Luan et al., EMNLP 2018)",
+  "license": "Research use; see https://nlp.cs.washington.edu/sciIE/",
+  "seed": 42,
+  "limit": 20,
+  "papers": [
+    {
+      "paper_id": "A97-1028",
+      "abstract": "In this paper we present a  statistical profile  of the  Named Entity task , a specific  information extraction task  for which  corpora  in several  languages  are available. Using the  results  of the  statistical analysis , we propose an  algorithm  for  lower bound estimation  for  Named Entity corpora  and discuss the significance of the  cross-lingual comparisons  provided by the  analysis .",
+      "entities": [
+        [
+          "Generic",
+          "statistical profile"
+        ],
+        [
+          "Task",
+          "Named Entity task"
+        ],
+        [
+          "Task",
+          "information extraction task"
+        ],
+        [
+          "Method",
+          "statistical analysis"
+        ],
+        [
+          "Generic",
+          "algorithm"
+        ],
+        [
+          "Method",
+          "lower bound estimation"
+        ],
+        [
+          "Material",
+          "Named Entity corpora"
+        ],
+        [
+          "Generic",
+          "analysis"
+        ]
+      ]
+    },
+    {
+      "paper_id": "A97-1052",
+      "abstract": "We describe a novel technique and implemented system for constructing a  subcategorization dictionary  from  textual corpora . Each  dictionary entry  encodes the  relative frequency of occurrence  of a comprehensive set of  subcategorization classes  for  English . An initial experiment, on a sample of 14  verbs  which exhibit  multiple complementation patterns , demonstrates that the technique achieves  accuracy  comparable to previous approaches, which are all limited to a highly restricted set of  subcategorization classes . We also demonstrate that a  subcategorization dictionary  built with the system improves the  accuracy  of a  parser  by an appreciable amount",
+      "entities": [
+        [
+          "Generic",
+          "system"
+        ],
+        [
+          "OtherScientificTerm",
+          "subcategorization dictionary"
+        ],
+        [
+          "Material",
+          "textual corpora"
+        ],
+        [
+          "OtherScientificTerm",
+          "relative frequency of occurrence"
+        ],
+        [
+          "OtherScientificTerm",
+          "subcategorization dictionary"
+        ],
+        [
+          "Generic",
+          "system"
+        ],
+        [
+          "Metric",
+          "accuracy"
+        ],
+        [
+          "Method",
+          "parser"
+        ]
+      ]
+    },
+    {
+      "paper_id": "AAAI_1993_70_abs",
+      "abstract": "The Rete and Treat algorithms are considered the most efficient implementation techniques for Forward Chaining rule systems. These algorithms support a language of limited expressive power. Assertions are not allowed to contain variables, making universal quantification impossible to express except as a rule. In this paper we show how to support full unification in these algorithms. We also show that: Supporting full unification is costly; Full unification is not used frequently; A combination of compile time and run time checks can determine when full unification is not needed. We present data to show that the cost of supporting full unification can be reduced in proportion to the degree that it isn't employed and that for many practical systems this cost is negligible.",
+      "entities": [
+        [
+          "Method",
+          "Rete and Treat algorithms"
+        ],
+        [
+          "Method",
+          "implementation techniques"
+        ],
+        [
+          "Task",
+          "Forward Chaining rule systems"
+        ],
+        [
+          "Generic",
+          "algorithms"
+        ],
+        [
+          "Method",
+          "language of limited expressive power"
+        ],
+        [
+          "OtherScientificTerm",
+          "Assertions"
+        ],
+        [
+          "OtherScientificTerm",
+          "variables"
+        ],
+        [
+          "OtherScientificTerm",
+          "universal quantification"
+        ],
+        [
+          "OtherScientificTerm",
+          "rule"
+        ],
+        [
+          "Task",
+          "full unification"
+        ],
+        [
+          "Generic",
+          "algorithms"
+        ],
+        [
+          "Task",
+          "full unification"
+        ],
+        [
+          "Task",
+          "Full unification"
+        ],
+        [
+          "Metric",
+          "compile time"
+        ],
+        [
+          "Metric",
+          "run time"
+        ],
+        [
+          "Task",
+          "full unification"
+        ],
+        [
+          "Task",
+          "full unification"
+        ],
+        [
+          "Generic",
+          "it"
+        ]
+      ]
+    },
+    {
+      "paper_id": "C04-1192",
+      "abstract": "The paper presents a method for  word sense disambiguation  based on  parallel corpora . The method exploits recent advances in  word alignment  and  word clustering  based on  automatic extraction  of  translation equivalents  and being supported by available aligned  wordnets  for the  languages  in the  corpus . The  wordnets  are aligned to the  Princeton Wordnet , according to the principles established by  EuroWordNet . The evaluation of the  WSD system , implementing the method described herein showed very encouraging results. The same system used in a validation mode, can be used to check and spot  alignment errors  in  multilingually aligned wordnets  as  BalkaNet  and  EuroWordNet .",
+      "entities": [
+        [
+          "Generic",
+          "method"
+        ],
+        [
+          "Task",
+          "word sense disambiguation"
+        ],
+        [
+          "Material",
+          "parallel corpora"
+        ],
+        [
+          "Generic",
+          "method"
+        ],
+        [
+          "Task",
+          "word alignment"
+        ],
+        [
+          "Task",
+          "word clustering"
+        ],
+        [
+          "Task",
+          "automatic extraction  of  translation equivalents"
+        ],
+        [
+          "Material",
+          "aligned  wordnets"
+        ],
+        [
+          "Material",
+          "wordnets"
+        ],
+        [
+          "Material",
+          "Princeton Wordnet"
+        ],
+        [
+          "Material",
+          "EuroWordNet"
+        ],
+        [
+          "Method",
+          "WSD system"
+        ],
+        [
+          "Generic",
+          "method"
+        ],
+        [
+          "Generic",
+          "system"
+        ],
+        [
+          "OtherScientificTerm",
+          "alignment errors  in  multilingually aligned wordnets"
+        ],
+        [
+          "Material",
+          "multilingually aligned wordnets"
+        ],
+        [
+          "Material",
+          "BalkaNet"
+        ],
+        [
+          "Material",
+          "EuroWordNet"
+        ]
+      ]
+    },
+    {
+      "paper_id": "C08-2010",
+      "abstract": "Language resource quality  is crucial in  NLP . Many of the resources used are derived from data created by human beings out of an  NLP  context, especially regarding  MT  and  reference translations . Indeed,  automatic evaluations  need  high-quality data  that allow the comparison of both  automatic and human translations . The validation of these resources is widely recommended before being used. This paper describes the impact of using  different-quality references  on  evaluation . Surprisingly enough, similar scores are obtained in many cases regardless of the quality. Thus, the limitations of the  automatic metrics  used within  MT  are also discussed in this regard.",
+      "entities": [
+        [
+          "Metric",
+          "Language resource quality"
+        ],
+        [
+          "Task",
+          "NLP"
+        ],
+        [
+          "Task",
+          "NLP"
+        ],
+        [
+          "Task",
+          "MT"
+        ],
+        [
+          "Task",
+          "reference translations"
+        ],
+        [
+          "Task",
+          "automatic evaluations"
+        ],
+        [
+          "Material",
+          "high-quality data"
+        ],
+        [
+          "Generic",
+          "resources"
+        ],
+        [
+          "OtherScientificTerm",
+          "different-quality references"
+        ],
+        [
+          "Generic",
+          "evaluation"
+        ],
+        [
+          "Metric",
+          "automatic metrics"
+        ],
+        [
+          "Task",
+          "MT"
+        ]
+      ]
+    },
+    {
+      "paper_id": "C86-1021",
+      "abstract": "The  interlingual approach to MT  has been repeatedly advocated by researchers originally interested in  natural language understanding  who take  machine translation  to be one possible application. However, not only the  ambiguity  but also the vagueness which every  natural language  inevitably has leads this approach into essential difficulties. In contrast, our project, the  Mu-project , adopts the  transfer approach  as the basic framework of  MT . This paper describes the detailed construction of the  transfer phase  of our system from  Japanese  to  English , and gives some examples of problems which seem difficult to treat in the  interlingual approach . The basic design principles of the  transfer phase  of our system have already been mentioned in (1) (2). Some of the principles which are relevant to the topic of this paper are: (a)  Multiple Layer of Grammars  (b)  Multiple Layer Presentation  (c)  Lexicon Driven Processing  (d)  Form-Oriented Dictionary Description . This paper also shows how these principles are realized in the current system.",
+      "entities": [
+        [
+          "Method",
+          "interlingual approach"
+        ],
+        [
+          "Generic",
+          "MT"
+        ],
+        [
+          "Task",
+          "natural language understanding"
+        ],
+        [
+          "Task",
+          "machine translation"
+        ],
+        [
+          "Method",
+          "Mu-project"
+        ],
+        [
+          "Method",
+          "transfer approach"
+        ],
+        [
+          "Task",
+          "MT"
+        ],
+        [
+          "Generic",
+          "transfer phase"
+        ],
+        [
+          "Generic",
+          "system"
+        ],
+        [
+          "Material",
+          "Japanese"
+        ],
+        [
+          "Material",
+          "English"
+        ],
+        [
+          "Method",
+          "interlingual approach"
+        ],
+        [
+          "Generic",
+          "transfer phase"
+        ],
+        [
+          "Generic",
+          "system"
+        ],
+        [
+          "Generic",
+          "principles"
+        ],
+        [
+          "Method",
+          "Multiple Layer of Grammars"
+        ],
+        [
+          "Method",
+          "Multiple Layer Presentation"
+        ],
+        [
+          "Method",
+          "Lexicon Driven Processing"
+        ],
+        [
+          "Method",
+          "Form-Oriented Dictionary Description"
+        ],
+        [
+          "Generic",
+          "principles"
+        ],
+        [
+          "Generic",
+          "system"
+        ]
+      ]
+    },
+    {
+      "paper_id": "C88-1044",
+      "abstract": "This paper presents necessary and sufficient conditions for the use of  demonstrative expressions  in  English  and discusses implications for current  discourse processing algorithms  . We examine a broad range of  texts  to show how the distribution of  demonstrative forms and functions  is  genre dependent  . This research is part of a larger study of  anaphoric expressions  , the results of which will be incorporated into a  natural language generation system  .",
+      "entities": [
+        [
+          "OtherScientificTerm",
+          "demonstrative expressions"
+        ],
+        [
+          "Material",
+          "English"
+        ],
+        [
+          "Generic",
+          "implications"
+        ],
+        [
+          "Method",
+          "discourse processing algorithms"
+        ],
+        [
+          "OtherScientificTerm",
+          "demonstrative forms and functions"
+        ],
+        [
+          "OtherScientificTerm",
+          "anaphoric expressions"
+        ],
+        [
+          "Method",
+          "natural language generation system"
+        ]
+      ]
+    },
+    {
+      "paper_id": "C90-3046",
+      "abstract": "This paper proposes that  sentence analysis  should be treated as  defeasible reasoning  , and presents such a treatment for  Japanese sentence analyses  using an  argumentation system  by Konolige, which is a  formalization  of  defeasible reasoning  , that includes  arguments  and  defeat rules  that capture  defeasibility  .",
+      "entities": [
+        [
+          "Task",
+          "sentence analysis"
+        ],
+        [
+          "Method",
+          "defeasible reasoning"
+        ],
+        [
+          "Generic",
+          "treatment"
+        ],
+        [
+          "Task",
+          "Japanese sentence analyses"
+        ],
+        [
+          "Method",
+          "argumentation system"
+        ],
+        [
+          "Method",
+          "formalization  of  defeasible reasoning"
+        ],
+        [
+          "Method",
+          "defeasible reasoning"
+        ],
+        [
+          "OtherScientificTerm",
+          "arguments"
+        ],
+        [
+          "OtherScientificTerm",
+          "defeat rules"
+        ],
+        [
+          "OtherScientificTerm",
+          "defeasibility"
+        ]
+      ]
+    },
+    {
+      "paper_id": "CVPR_2007_10_abs",
+      "abstract": "Traditional linear Fukunaga-Koontz Transform (FKT) [1] is a powerful discriminative subspaces building approach. Previous work has successfully extended FKT to be able to deal with small-sample-size. In this paper, we extend traditional linear FKT to enable it to work in multi-class problem and also in higher dimensional (kernel) subspaces and therefore provide enhanced discrimination ability. We verify the effectiveness of the proposed Kernel Fukunaga-Koontz Transform by demonstrating its effectiveness in face recognition applications; however the proposed non-linear generalization can be applied to any other domain specific problems.",
+      "entities": [
+        [
+          "Method",
+          "linear Fukunaga-Koontz Transform (FKT)"
+        ],
+        [
+          "Method",
+          "discriminative subspaces building approach"
+        ],
+        [
+          "Method",
+          "FKT"
+        ],
+        [
+          "OtherScientificTerm",
+          "small-sample-size"
+        ],
+        [
+          "Method",
+          "linear FKT"
+        ],
+        [
+          "Generic",
+          "it"
+        ],
+        [
+          "Task",
+          "multi-class problem"
+        ],
+        [
+          "OtherScientificTerm",
+          "higher dimensional (kernel) subspaces"
+        ],
+        [
+          "OtherScientificTerm",
+          "discrimination ability"
+        ],
+        [
+          "Method",
+          "Kernel Fukunaga-Koontz Transform"
+        ],
+        [
+          "Task",
+          "face recognition applications"
+        ],
+        [
+          "Method",
+          "non-linear generalization"
+        ],
+        [
+          "Task",
+          "domain specific problems"
+        ]
+      ]
+    },
+    {
+      "paper_id": "CVPR_2007_21_abs",
+      "abstract": "This paper describes our work on classification of outdoor scenes. First, images are partitioned into regions using one-class classification and patch-based clustering algorithms where one-class classifiers model the regions with relatively uniform color and texture properties, and clustering of patches aims to detect structures in the remaining regions. Next, the resulting regions are clustered to obtain a codebook of region types, and two models are constructed for scene representation: a \" bag of individual regions \" representation where each region is regarded separately , and a \" bag of region pairs \" representation where regions with particular spatial relationships are considered together. Given these representations, scene classification is done using Bayesian classifiers. We also propose a novel region selection algorithm that identifies region types that are frequently found in a particular class of scenes but rarely exist in other classes, and also consistently occur together in the same class of scenes. Experiments on the LabelMe data set showed that the proposed models significantly out-perform a baseline global feature-based approach.",
+      "entities": [
+        [
+          "Task",
+          "classification of outdoor scenes"
+        ],
+        [
+          "Method",
+          "one-class classification"
+        ],
+        [
+          "Method",
+          "patch-based clustering algorithms"
+        ],
+        [
+          "Method",
+          "one-class classifiers"
+        ],
+        [
+          "OtherScientificTerm",
+          "uniform color and texture properties"
+        ],
+        [
+          "Method",
+          "clustering of patches"
+        ],
+        [
+          "OtherScientificTerm",
+          "codebook of region types"
+        ],
+        [
+          "Generic",
+          "models"
+        ],
+        [
+          "Method",
+          "scene representation"
+        ],
+        [
+          "OtherScientificTerm",
+          "spatial relationships"
+        ],
+        [
+          "Task",
+          "scene classification"
+        ],
+        [
+          "Method",
+          "Bayesian classifiers"
+        ],
+        [
+          "Method",
+          "region selection algorithm"
+        ],
+        [
+          "Material",
+          "LabelMe data set"
+        ],
+        [
+          "Generic",
+          "models"
+        ],
+        [
+          "Method",
+          "baseline global feature-based approach"
+        ]
+      ]
+    },
+    {
+      "paper_id": "CVPR_2010_10_abs",
+      "abstract": "We present a new approach for building an efficient and robust classifier for the two class problem, that localizes objects that may appear in the image under different orien-tations. In contrast to other works that address this problem using multiple classifiers, each one specialized for a specific orientation, we propose a simple two-step approach with an estimation stage and a classification stage. The estimator yields an initial set of potential object poses that are then validated by the classifier. This methodology allows reducing the time complexity of the algorithm while classification results remain high. The classifier we use in both stages is based on a boosted combination of Random Ferns over local histograms of oriented gradients (HOGs), which we compute during a pre-processing step. Both the use of supervised learning and working on the gradient space makes our approach robust while being efficient at run-time. We show these properties by thorough testing on standard databases and on a new database made of motorbikes under planar rotations, and with challenging conditions such as cluttered backgrounds, changing illumination conditions and partial occlusions.",
+      "entities": [
+        [
+          "Generic",
+          "approach"
+        ],
+        [
+          "Method",
+          "classifier"
+        ],
+        [
+          "Task",
+          "class problem"
+        ],
+        [
+          "Material",
+          "image"
+        ],
+        [
+          "OtherScientificTerm",
+          "orien-tations"
+        ],
+        [
+          "Generic",
+          "problem"
+        ],
+        [
+          "Method",
+          "classifiers"
+        ],
+        [
+          "Generic",
+          "approach"
+        ],
+        [
+          "Method",
+          "estimation stage"
+        ],
+        [
+          "Method",
+          "classification stage"
+        ],
+        [
+          "Method",
+          "estimator"
+        ],
+        [
+          "OtherScientificTerm",
+          "object poses"
+        ],
+        [
+          "Method",
+          "classifier"
+        ],
+        [
+          "Metric",
+          "time complexity"
+        ],
+        [
+          "Generic",
+          "algorithm"
+        ],
+        [
+          "Task",
+          "classification"
+        ],
+        [
+          "Method",
+          "classifier"
+        ],
+        [
+          "Method",
+          "boosted combination of Random Ferns"
+        ],
+        [
+          "OtherScientificTerm",
+          "local histograms of oriented gradients (HOGs)"
+        ],
+        [
+          "Method",
+          "pre-processing step"
+        ],
+        [
+          "Method",
+          "supervised learning"
+        ],
+        [
+          "OtherScientificTerm",
+          "gradient space"
+        ],
+        [
+          "Generic",
+          "approach"
+        ],
+        [
+          "Generic",
+          "database"
+        ],
+        [
+          "Material",
+          "motorbikes under planar rotations"
+        ],
+        [
+          "Generic",
+          "conditions"
+        ],
+        [
+          "OtherScientificTerm",
+          "cluttered backgrounds"
+        ],
+        [
+          "OtherScientificTerm",
+          "changing illumination conditions"
+        ],
+        [
+          "OtherScientificTerm",
+          "partial occlusions"
+        ]
+      ]
+    },
+    {
+      "paper_id": "CVPR_2013_10_abs",
+      "abstract": "We present a novel algorithm for estimating the broad 3D geometric structure of outdoor video scenes. Leveraging spatio-temporal video segmentation, we decompose a dynamic scene captured by a video into geometric classes, based on predictions made by region-classifiers that are trained on appearance and motion features. By examining the homogeneity of the prediction, we combine predictions across multiple segmentation hierarchy levels alleviating the need to determine the granularity a priori. We built a novel, extensive dataset on geometric context of video to evaluate our method, consisting of over 100 ground-truth annotated outdoor videos with over 20,000 frames. To further scale beyond this dataset, we propose a semi-supervised learning framework to expand the pool of labeled data with high confidence predictions obtained from unlabeled data. Our system produces an accurate prediction of geometric context of video achieving 96% accuracy across main geometric classes.",
+      "entities": [
+        [
+          "Generic",
+          "algorithm"
+        ],
+        [
+          "Task",
+          "3D geometric structure of outdoor video scenes"
+        ],
+        [
+          "Method",
+          "spatio-temporal video segmentation"
+        ],
+        [
+          "OtherScientificTerm",
+          "dynamic scene"
+        ],
+        [
+          "OtherScientificTerm",
+          "geometric classes"
+        ],
+        [
+          "Method",
+          "region-classifiers"
+        ],
+        [
+          "OtherScientificTerm",
+          "appearance and motion features"
+        ],
+        [
+          "OtherScientificTerm",
+          "segmentation hierarchy levels"
+        ],
+        [
+          "OtherScientificTerm",
+          "granularity a priori"
+        ],
+        [
+          "Generic",
+          "dataset"
+        ],
+        [
+          "OtherScientificTerm",
+          "geometric context of video"
+        ],
+        [
+          "Generic",
+          "method"
+        ],
+        [
+          "OtherScientificTerm",
+          "annotated outdoor videos"
+        ],
+        [
+          "Generic",
+          "dataset"
+        ],
+        [
+          "Method",
+          "semi-supervised learning framework"
+        ],
+        [
+          "Material",
+          "labeled data"
+        ],
+        [
+          "OtherScientificTerm",
+          "high confidence predictions"
+        ],
+        [
+          "OtherScientificTerm",
+          "unlabeled data"
+        ],
+        [
+          "Generic",
+          "system"
+        ],
+        [
+          "OtherScientificTerm",
+          "geometric context of video"
+        ],
+        [
+          "Metric",
+          "accuracy"
+        ]
+      ]
+    },
+    {
+      "paper_id": "H05-1115",
+      "abstract": "We consider the problem of  question-focused sentence retrieval  from complex  news articles  describing  multi-event stories published over time .  Annotators  generated a list of  questions  central to understanding each  story  in our  corpus . Because of the dynamic nature of the  stories , many  questions  are time-sensitive (e.g. \"How many victims have been found?\").  Judges  found  sentences  providing an  answer  to each  question . To address the  sentence retrieval problem , we apply a  stochastic, graph-based method  for comparing the relative importance of the  textual units , which was previously used successfully for  generic summarization . Currently, we present a topic-sensitive version of our  method  and hypothesize that it can outperform a competitive  baseline , which compares the  similarity  of each  sentence  to the input  question  via  IDF-weighted word overlap . In our experiments, the  method  achieves a  TRDR score  that is significantly higher than that of the  baseline .",
+      "entities": [
+        [
+          "Task",
+          "question-focused sentence retrieval"
+        ],
+        [
+          "Material",
+          "news articles"
+        ],
+        [
+          "Material",
+          "multi-event stories"
+        ],
+        [
+          "Task",
+          "sentence retrieval problem"
+        ],
+        [
+          "Method",
+          "stochastic, graph-based method"
+        ],
+        [
+          "Task",
+          "generic summarization"
+        ],
+        [
+          "Generic",
+          "method"
+        ],
+        [
+          "Generic",
+          "it"
+        ],
+        [
+          "Generic",
+          "baseline"
+        ],
+        [
+          "OtherScientificTerm",
+          "IDF-weighted word overlap"
+        ],
+        [
+          "Generic",
+          "method"
+        ],
+        [
+          "Metric",
+          "TRDR score"
+        ],
+        [
+          "Generic",
+          "baseline"
+        ]
+      ]
+    },
+    {
+      "paper_id": "ICCV_2013_36_abs",
+      "abstract": "There is an increased interest in the efficient creation of city models, be it virtual or as-built. We present a method for synthesizing complex, photo-realistic facade images, from a single example. After parsing the example image into its semantic components, a tiling for it is generated. Novel tilings can then be created, yielding facade textures with different dimensions or with occluded parts inpainted. A genetic algorithm guides the novel facades as well as inpainted parts to be consistent with the example, both in terms of their overall structure and their detailed textures. Promising results for multiple standard datasets – in particular for the different building styles they contain – demonstrate the potential of the method.",
+      "entities": [
+        [
+          "Task",
+          "creation of city models"
+        ],
+        [
+          "Generic",
+          "method"
+        ],
+        [
+          "Task",
+          "synthesizing complex, photo-realistic facade images"
+        ],
+        [
+          "Method",
+          "semantic components"
+        ],
+        [
+          "OtherScientificTerm",
+          "tiling"
+        ],
+        [
+          "OtherScientificTerm",
+          "tilings"
+        ],
+        [
+          "OtherScientificTerm",
+          "facade textures"
+        ],
+        [
+          "OtherScientificTerm",
+          "occluded parts inpainted"
+        ],
+        [
+          "Generic",
+          "genetic algorithm"
+        ],
+        [
+          "OtherScientificTerm",
+          "facades"
+        ],
+        [
+          "OtherScientificTerm",
+          "inpainted parts"
+        ],
+        [
+          "Generic",
+          "multiple standard datasets"
+        ],
+        [
+          "Generic",
+          "method"
+        ]
+      ]
+    },
+    {
+      "paper_id": "IJCAI_2010_4_abs",
+      "abstract": "In Bayesian machine learning, conjugate priors are popular, mostly due to mathematical convenience. In this paper, we show that there are deeper reasons for choosing a conjugate prior. Specifically, we formulate the conjugate prior in the form of Bregman divergence and show that it is the inherent geometry of conjugate priors that makes them appropriate and intuitive. This geometric interpretation allows one to view the hyperparameters of conjugate priors as the effective sample points, thus providing additional intuition. We use this geometric understanding of conjugate priors to derive the hyperparameters and expression of the prior used to couple the generative and discriminative components of a hybrid model for semi-supervised learning.",
+      "entities": [
+        [
+          "Task",
+          "Bayesian machine learning"
+        ],
+        [
+          "OtherScientificTerm",
+          "conjugate priors"
+        ],
+        [
+          "OtherScientificTerm",
+          "conjugate prior"
+        ],
+        [
+          "OtherScientificTerm",
+          "conjugate prior"
+        ],
+        [
+          "OtherScientificTerm",
+          "Bregman divergence"
+        ],
+        [
+          "OtherScientificTerm",
+          "conjugate priors"
+        ],
+        [
+          "OtherScientificTerm",
+          "conjugate priors"
+        ],
+        [
+          "OtherScientificTerm",
+          "geometric understanding of conjugate priors"
+        ],
+        [
+          "OtherScientificTerm",
+          "conjugate priors"
+        ],
+        [
+          "Generic",
+          "hyperparameters"
+        ],
+        [
+          "Generic",
+          "prior"
+        ],
+        [
+          "Method",
+          "generative and discriminative components"
+        ],
+        [
+          "Method",
+          "hybrid model"
+        ],
+        [
+          "Task",
+          "semi-supervised learning"
+        ]
+      ]
+    },
+    {
+      "paper_id": "INTERSPEECH_2008_28_abs",
+      "abstract": "A critical step in encoding sound for neuronal processing occurs when the analog pressure wave is coded into discrete nerve-action potentials. Recent pool models of the inner hair cell synapse do not reproduce the dead time period after an intense stimulus, so we used visual inspection and automatic speech recognition (ASR) to investigate an offset adaptation (OA) model proposed by Zhang et al. [1]. OA improved phase locking in the auditory nerve (AN) and raised ASR accuracy for features derived from AN fibers (ANFs). We also found that OA is crucial for auditory processing by onset neurons (ONs) in the next neuronal stage, the auditory brainstem. Multi-layer perceptrons (MLPs) performed much better than standard Gaussian mixture models (GMMs) for both our ANF-based and ON-based auditory features. Similar results were previously obtained with MSG (Modulation-filtered Spec-troGram) auditory features[2]. Thus we believe researchers working with novel features should consider trying MLPs.",
+      "entities": [
+        [
+          "Task",
+          "encoding sound"
+        ],
+        [
+          "Task",
+          "neuronal processing"
+        ],
+        [
+          "OtherScientificTerm",
+          "analog pressure wave"
+        ],
+        [
+          "OtherScientificTerm",
+          "discrete nerve-action potentials"
+        ],
+        [
+          "Method",
+          "pool models"
+        ],
+        [
+          "OtherScientificTerm",
+          "inner hair cell synapse"
+        ],
+        [
+          "Method",
+          "visual inspection"
+        ],
+        [
+          "Method",
+          "automatic speech recognition (ASR)"
+        ],
+        [
+          "Method",
+          "offset adaptation (OA) model"
+        ],
+        [
+          "Method",
+          "OA"
+        ],
+        [
+          "Task",
+          "phase locking in the auditory nerve (AN)"
+        ],
+        [
+          "Metric",
+          "ASR accuracy"
+        ],
+        [
+          "OtherScientificTerm",
+          "features"
+        ],
+        [
+          "OtherScientificTerm",
+          "AN fibers (ANFs)"
+        ],
+        [
+          "Method",
+          "OA"
+        ],
+        [
+          "Task",
+          "auditory processing"
+        ],
+        [
+          "OtherScientificTerm",
+          "onset neurons (ONs)"
+        ],
+        [
+          "OtherScientificTerm",
+          "auditory brainstem"
+        ],
+        [
+          "Method",
+          "Multi-layer perceptrons (MLPs)"
+        ],
+        [
+          "Method",
+          "Gaussian mixture models (GMMs)"
+        ],
+        [
+          "OtherScientificTerm",
+          "ANF-based and ON-based auditory features"
+        ],
+        [
+          "OtherScientificTerm",
+          "MSG (Modulation-filtered Spec-troGram) auditory features"
+        ],
+        [
+          "OtherScientificTerm",
+          "features"
+        ],
+        [
+          "Method",
+          "MLPs"
+        ]
+      ]
+    },
+    {
+      "paper_id": "J88-3002",
+      "abstract": "For  intelligent interactive systems  to communicate with  humans  in a natural manner, they must have knowledge about the  system users  . This paper explores the role of  user modeling  in such  systems  . It begins with a characterization of what a  user model  is and how it can be used. The types of information that a  user model  may be required to keep about a  user  are then identified and discussed.  User models  themselves can vary greatly depending on the requirements of the situation and the implementation, so several dimensions along which they can be classified are presented. Since acquiring the knowledge for a  user model  is a fundamental problem in  user modeling  , a section is devoted to this topic. Next, the benefits and costs of implementing a  user modeling component  for a system are weighed in light of several aspects of the  interaction requirements  that may be imposed by the system. Finally, the current state of research in  user modeling  is summarized, and future research topics that must be addressed in order to achieve powerful, general  user modeling systems  are assessed.",
+      "entities": [
+        [
+          "Method",
+          "intelligent interactive systems"
+        ],
+        [
+          "Generic",
+          "they"
+        ],
+        [
+          "Task",
+          "user modeling"
+        ],
+        [
+          "Method",
+          "systems"
+        ],
+        [
+          "Method",
+          "user model"
+        ],
+        [
+          "Generic",
+          "it"
+        ],
+        [
+          "Method",
+          "user model"
+        ],
+        [
+          "Method",
+          "User models"
+        ],
+        [
+          "Generic",
+          "they"
+        ],
+        [
+          "Method",
+          "user model"
+        ],
+        [
+          "Task",
+          "user modeling"
+        ],
+        [
+          "Method",
+          "user modeling component"
+        ],
+        [
+          "Generic",
+          "system"
+        ],
+        [
+          "Generic",
+          "system"
+        ],
+        [
+          "Task",
+          "user modeling"
+        ],
+        [
+          "Method",
+          "user modeling systems"
+        ]
+      ]
+    },
+    {
+      "paper_id": "N04-2005",
+      "abstract": "The  translation  of  English text  into  American Sign Language (ASL) animation  tests the limits of  traditional MT architectural designs . A new  semantic representation  is proposed that uses  virtual reality 3D scene modeling software  to produce  spatially complex ASL phenomena  called \" classifier predicates .\" The model acts as an  interlingua  within a new  multi-pathway MT architecture design  that also incorporates  transfer  and  direct approaches  into a single system.",
+      "entities": [
+        [
+          "Task",
+          "translation  of  English text  into  American Sign Language (ASL) animation"
+        ],
+        [
+          "Method",
+          "MT architectural designs"
+        ],
+        [
+          "Method",
+          "semantic representation"
+        ],
+        [
+          "Method",
+          "virtual reality 3D scene modeling software"
+        ],
+        [
+          "OtherScientificTerm",
+          "spatially complex ASL phenomena"
+        ],
+        [
+          "OtherScientificTerm",
+          "classifier predicates"
+        ],
+        [
+          "Generic",
+          "model"
+        ],
+        [
+          "OtherScientificTerm",
+          "interlingua"
+        ],
+        [
+          "Method",
+          "multi-pathway MT architecture design"
+        ],
+        [
+          "OtherScientificTerm",
+          "transfer"
+        ],
+        [
+          "Generic",
+          "direct approaches"
+        ],
+        [
+          "Generic",
+          "system"
+        ]
+      ]
+    },
+    {
+      "paper_id": "N06-1007",
+      "abstract": "The study addresses the problem of  automatic acquisition  of  entailment relations  between  verbs . While this task has much in common with  paraphrases acquisition  which aims to discover  semantic equivalence  between  verbs , the main challenge of  entailment acquisition  is to capture  asymmetric, or directional, relations . Motivated by the intuition that it often underlies the  local structure  of  coherent text , we develop a method that discovers  verb entailment  using evidence about  discourse relations  between  clauses  available in a  parsed corpus . In comparison with earlier work, the proposed method covers a much wider range of  verb entailment types  and learns the  mapping  between  verbs  with highly varied  argument structures .",
+      "entities": [
+        [
+          "Task",
+          "automatic acquisition  of  entailment relations"
+        ],
+        [
+          "Generic",
+          "task"
+        ],
+        [
+          "Task",
+          "paraphrases acquisition"
+        ],
+        [
+          "OtherScientificTerm",
+          "semantic equivalence"
+        ],
+        [
+          "Task",
+          "entailment acquisition"
+        ],
+        [
+          "OtherScientificTerm",
+          "asymmetric, or directional, relations"
+        ],
+        [
+          "OtherScientificTerm",
+          "local structure  of  coherent text"
+        ],
+        [
+          "Generic",
+          "method"
+        ],
+        [
+          "Task",
+          "verb entailment"
+        ],
+        [
+          "OtherScientificTerm",
+          "discourse relations"
+        ],
+        [
+          "Material",
+          "parsed corpus"
+        ],
+        [
+          "Generic",
+          "method"
+        ],
+        [
+          "OtherScientificTerm",
+          "verb entailment types"
+        ],
+        [
+          "Task",
+          "mapping  between  verbs"
+        ],
+        [
+          "OtherScientificTerm",
+          "highly varied  argument structures"
+        ]
+      ]
+    },
+    {
+      "paper_id": "P06-1052",
+      "abstract": "We present an efficient algorithm for the  redundancy elimination problem  : Given an  underspecified semantic representation (USR)  of a  scope ambiguity  , compute an  USR  with fewer mutually  equivalent readings  . The algorithm operates on  underspecified chart representations  which are derived from  dominance graphs  ; it can be applied to the  USRs  computed by  large-scale grammars  . We evaluate the algorithm on a  corpus  , and show that it reduces the degree of  ambiguity  significantly while taking negligible runtime.",
+      "entities": [
+        [
+          "Generic",
+          "algorithm"
+        ],
+        [
+          "Task",
+          "redundancy elimination problem"
+        ],
+        [
+          "Method",
+          "underspecified semantic representation (USR)"
+        ],
+        [
+          "OtherScientificTerm",
+          "scope ambiguity"
+        ],
+        [
+          "Method",
+          "USR"
+        ],
+        [
+          "Material",
+          "equivalent readings"
+        ],
+        [
+          "Generic",
+          "algorithm"
+        ],
+        [
+          "Method",
+          "underspecified chart representations"
+        ],
+        [
+          "OtherScientificTerm",
+          "dominance graphs"
+        ],
+        [
+          "Generic",
+          "it"
+        ],
+        [
+          "Method",
+          "USRs"
+        ],
+        [
+          "Method",
+          "large-scale grammars"
+        ],
+        [
+          "Generic",
+          "algorithm"
+        ],
+        [
+          "Generic",
+          "it"
+        ],
+        [
+          "OtherScientificTerm",
+          "degree of  ambiguity"
+        ]
+      ]
+    }
+  ]
+}
