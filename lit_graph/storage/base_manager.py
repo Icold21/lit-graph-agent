@@ -23,6 +23,7 @@ class LiteratureManager:
         self.agent = agent
         self.active_bases: Dict[str, LiteratureBaseState] = {}
         self.vaults: Dict[str, ObsidianVaultManager] = {}
+        self.last_error = ""
 
     def _require_agent(self) -> "LiteratureAgent":
         if self.agent is None:
@@ -71,6 +72,7 @@ class LiteratureManager:
         base_id = self._validate_base_id(base_id)
         vault = self._vault_for(base_id)
         if vault.state_path.exists():
+            self.last_error = f"Base {base_id!r} already exists. Use --update to extend it."
             logger.error(
                 "Base %r already exists at %s. Use --update to extend it.",
                 base_id,
@@ -87,6 +89,14 @@ class LiteratureManager:
             max_papers=max_papers,
             deep_scan=deep_scan,
         )
+        if not state.papers:
+            self.last_error = (
+                f"No papers passed validation for {base_id!r}; the empty vault was removed."
+            )
+            logger.error("No papers passed validation for %r; removing the empty vault", base_id)
+            shutil.rmtree(self.root_dir / base_id, ignore_errors=True)
+            self.vaults.pop(base_id, None)
+            return None
         self.active_bases[base_id] = state
         self.vaults[base_id] = vault
         vault.save_state(state)
