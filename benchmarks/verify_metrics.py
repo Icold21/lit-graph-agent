@@ -1,10 +1,13 @@
-"""Recompute committed SciERC metrics from the fixture and raw predictions.
+"""Recompute committed SciERC and LitGraph-E2E metrics without an LLM.
 
 The benchmark itself calls an LLM, so re-running it is slow and stochastic.
 This script verifies the *scoring* half independently: it loads the frozen
 20-abstract SciERC fixture, replays the predictions stored in a result file and
 recomputes every reported metric with :func:`benchmarks.scierc_benchmark.score`.
-A mismatch means either the result file or the scorer changed.
+For LitGraph-E2E it recomputes retrieval and selection from the stored
+``ranked_ids`` / ``selected_ids`` and frozen qrels, re-pools extraction counts,
+and checks aggregate and bootstrap values. A mismatch means either a result
+file or the scorer changed.
 
 Usage::
 
@@ -19,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import statistics
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Sequence, Tuple
@@ -166,6 +170,7 @@ def verify_e2e(
     """
     from benchmarks.e2e.run_e2e import (  # noqa: PLC0415
         bootstrap_summary,
+        prf,
         retrieval_metrics,
         selected_metrics,
     )
@@ -187,6 +192,11 @@ def verify_e2e(
         if scenario is None:
             problems.append(f"{item['id']}: missing scenario definition")
             continue
+        if item["papers"] != len(item["selected_ids"]):
+            problems.append(
+                f"{item['id']}.papers: declared={item['papers']} "
+                f"selected_ids={len(item['selected_ids'])}"
+            )
         expected_retrieval = retrieval_metrics(item["ranked_ids"], scenario["qrels"])
         for key, value in expected_retrieval.items():
             if not _close(item["retrieval"][key], value):
@@ -247,7 +257,7 @@ def verify_e2e(
 
     runtimes = [item["runtime_s"] for item in per_scenario]
     runtime_mean = mean(runtimes)
-    runtime_median = round(sorted(runtimes)[len(runtimes) // 2], 1)
+    runtime_median = round(statistics.median(runtimes), 1)
     if not _close(committed["runtime_s"], runtime_mean):
         problems.append(
             f"aggregate.runtime_s: committed={committed['runtime_s']} recomputed={runtime_mean}"
@@ -287,9 +297,13 @@ def verify_e2e(
             if item["extraction"]:
                 for field in pooled:
                     pooled[field] += int(item["extraction"][key][field])
-        for field, value in pooled.items():
-            if committed[name][field] != value:
-                problems.append(f"aggregate.{name}.{field}: committed={committed[name][field]} recomputed={value}")
+        expected = prf(pooled["tp"], pooled["predicted"], pooled["gold"])
+        for field in ("precision", "recall", "f1", "tp", "predicted", "gold"):
+            if not _close(committed[name][field], expected[field]):
+                problems.append(
+                    f"aggregate.{name}.{field}: committed={committed[name][field]} "
+                    f"recomputed={expected[field]}"
+                )
 
     if bootstrap_samples == 5000:
         recomputed_bootstrap = bootstrap_summary(per_scenario, samples=bootstrap_samples, seed=42)

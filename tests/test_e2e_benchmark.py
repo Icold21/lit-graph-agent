@@ -50,7 +50,9 @@ def test_committed_scenarios_are_well_formed():
         assert set(scenario["qrels"].values()) <= {1, 2}
 
 
-def test_committed_aggregate_recomputes_without_llm():
+def test_committed_aggregate_recomputes_without_llm(tmp_path):
+    import json
+
     from benchmarks.verify_metrics import (
         DEFAULT_E2E_RESULTS,
         DEFAULT_E2E_SCENARIOS,
@@ -59,3 +61,9 @@ def test_committed_aggregate_recomputes_without_llm():
 
     problems = verify_e2e(DEFAULT_E2E_RESULTS, DEFAULT_E2E_SCENARIOS)
     assert problems == []
+
+    payload = json.loads(DEFAULT_E2E_RESULTS.read_text(encoding="utf-8"))
+    payload["aggregate"]["extraction_content_relaxed"]["f1"] = 0.999
+    mutated = tmp_path / "mutated.json"
+    mutated.write_text(json.dumps(payload), encoding="utf-8")
+    assert verify_e2e(mutated, DEFAULT_E2E_SCENARIOS)

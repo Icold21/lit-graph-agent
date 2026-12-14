@@ -179,9 +179,8 @@ python benchmarks/e2e/run_e2e.py \
   --papers 5 \
   --output benchmarks/e2e/results/e2e_qwen2.5-3b.json
 
-# 4. Recompute metrics from an existing result (no LLM calls)
+# 4. Recompute metrics from an existing result (no LLM calls, no raw data)
 python benchmarks/e2e/run_e2e.py \
-  --data-dir ./raw_data \
   --output benchmarks/e2e/results/e2e_qwen2.5-3b.json \
   --rescore
 
@@ -192,6 +191,11 @@ python benchmarks/e2e/plot_e2e.py benchmarks/e2e/results/e2e_qwen2.5-3b.json
 A run takes about 81 seconds per topic (median) on a local 3B model; the full
 19-topic benchmark takes roughly 25–40 minutes depending on model latency.
 Generated vaults go to `benchmarks/e2e/runs/` and are not committed.
+
+Use `--resume` to continue an interrupted run. Completed topics are loaded from
+`runs/<scenario>/result.json`, in-progress topics reuse LLM responses from the
+disk cache (`.litgraph_cache/llm/`), and a cached topic produced with a
+different `--papers` value is rerun instead of mixed into the new result.
 
 ---
 

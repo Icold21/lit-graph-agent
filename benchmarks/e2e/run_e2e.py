@@ -466,7 +466,7 @@ def write_markdown(results: Dict[str, Any], path: Path) -> None:
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, required=True)
+    parser.add_argument("--data-dir", type=Path, default=None)
     parser.add_argument("--scenarios", type=Path, default=Path(__file__).with_name("scenarios.json"))
     parser.add_argument("--model", default=settings.llm_model)
     parser.add_argument("--base-url", default=settings.llm_base_url)
@@ -516,6 +516,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Rescored {args.output}")
         return 0
 
+    if args.data_dir is None:
+        print("--data-dir is required unless --rescore is used", file=sys.stderr)
+        return 2
     corpus = load_corpus(args.data_dir)
     llm = UniversalLLMProvider(
         api_key=settings.llm_api_key,
@@ -531,10 +534,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     for scenario in scenarios:
         run_dir = args.runs_dir / scenario["id"]
         result_path = run_dir / "result.json"
+        result = None
         if args.resume and result_path.exists():
-            result = json.loads(result_path.read_text(encoding="utf-8"))
-            print(f"{scenario['id']}: cached")
-        else:
+            cached = json.loads(result_path.read_text(encoding="utf-8"))
+            if cached.get("papers") == args.papers:
+                result = cached
+                print(f"{scenario['id']}: cached")
+            else:
+                print(
+                    f"{scenario['id']}: cached with {cached.get('papers')} papers, "
+                    f"expected {args.papers}; rerunning"
+                )
+        if result is None:
             print(f"{scenario['id']}: running ...", flush=True)
             result = run_scenario(scenario, corpus, llm, run_dir, args.papers)
             result_path.parent.mkdir(parents=True, exist_ok=True)
