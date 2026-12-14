@@ -103,36 +103,38 @@ def new_slide(prs, blank):
 # --------------------------------------------------------------------- slides
 def slide_title(prs, blank):
     slide = new_slide(prs, blank)
-    ui.pill(slide, 0.75, 0.45, 4.95, 0.38, "3 · КОНТРОЛЬНАЯ ТОЧКА", PALE_TEAL, TEAL, 10.5)
-    ui.textbox(slide, 0.75, 1.05, 7.2, 0.85, "LitGraphAgent", 56, INK, True, font=FONT_BOLD)
-    ui.textbox(
-        slide, 0.78, 2.02, 6.6, 1.15,
+    ui.pill(slide, 0.78, 0.62, 4.95, 0.40, "3 · КОНТРОЛЬНАЯ ТОЧКА", PALE_TEAL, TEAL, 11)
+    typeset(slide, 0.75, 1.28, 11.8, 1.15, "LitGraphAgent", 74, INK, True, font=FONT_BOLD)
+    typeset(
+        slide, 0.78, 2.78, 11.2, 1.15,
         "Тема и требования → проверенные источники\n→ граф концептов → библиография",
-        18, INK, line_spacing=1.12,
+        25, INK, line_spacing=1.12,
     )
     tags = [("Python 3.10+", TEAL, PALE_TEAL), ("MIT", SOFT, CARD_ALT),
             ("Obsidian", PURPLE, PALE_PURPLE), ("LangGraph", BLUE, PALE_BLUE)]
     x = 0.78
     for text, color, pale in tags:
-        width = 0.5 + len(text) * 0.115
-        ui.pill(slide, x, 3.30, width, 0.36, text, pale, color, 14)
-        x += width + 0.10
+        width = 0.56 + len(text) * 0.118
+        ui.pill(slide, x, 4.28, width, 0.42, text, pale, color, 15)
+        x += width + 0.12
 
-    ui.shadow_card(slide, 0.78, 4.02, 6.35, 0.52, fill=CARD, line=BORDER, radius=0.16)
-    typeset(slide, 1.0, 4.14, 5.9, 0.3, REPO, 15, INK, True)
-    ui.textbox(slide, 0.78, 4.82, 6.6, 0.3, "Команда AI-RIldium · КП3 · 15 декабря 2026", 14, SOFT, True)
-    ui.textbox(slide, 0.78, 5.18, 6.6, 0.3, "4 минуты доклада · 1 минута вопросов", 14, SOFT)
+    line = slide.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, Inches(0.78), Inches(5.55), Inches(11.77), Inches(0.025)
+    )
+    line.fill.solid()
+    line.fill.fore_color.rgb = BORDER
+    line.line.fill.background()
+    ui.no_shadow(line)
 
-    stats = [("57", "концептов в реальном vault", TEAL, PALE_TEAL),
-             ("118", "связей из [[wikilinks]]", PURPLE, PALE_PURPLE),
-             ("0", "ошибок QA", GREEN, CARD_ALT)]
-    for index, (value, label, accent, pale) in enumerate(stats):
-        y = 1.55 + index * 1.42
-        ui.shadow_card(slide, 8.55, y, 4.02, 1.18, fill=pale, line=accent, radius=0.12)
-        ui.textbox(slide, 8.78, y + 0.12, 1.2, 0.55, value, 30, accent, True, font=FONT_BOLD)
-        ui.textbox(slide, 9.85, y + 0.28, 2.55, 0.7, label, 14, MUTED, line_spacing=1.0)
+    columns = [
+        (0.78, 5.2, "РЕПОЗИТОРИЙ", "github.com/Icold21/lit-graph-agent"),
+        (6.30, 3.45, "КОМАНДА", "AI-RIldium · КП3\n15 декабря 2026"),
+        (10.15, 2.5, "РЕГЛАМЕНТ", "4 минуты доклада\n+ 1 минута вопросов"),
+    ]
+    for x, width, label, value in columns:
+        typeset(slide, x, 5.80, width, 0.25, label, 11.5, SOFT, True)
+        typeset(slide, x, 6.10, width, 0.62, value, 14.5, INK, True, line_spacing=1.05)
 
-    ui.textbox(slide, 8.55, 5.85, 4.05, 0.7, "Не чат-ответ,\nа локальная база знаний.", 18, INK, True, line_spacing=1.05)
     ui.footer(slide, 1, FOOT)
     ui.notes(slide, "0:00–0:15. LitGraphAgent превращает тему в готовый Obsidian-граф: источники, концепты, связи и библиографию. Всё локально, в Markdown.")
     return slide
