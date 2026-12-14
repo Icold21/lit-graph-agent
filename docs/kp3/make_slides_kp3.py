@@ -127,9 +127,8 @@ def slide_title(prs, blank):
     ui.no_shadow(line)
 
     columns = [
-        (0.78, 5.2, "РЕПОЗИТОРИЙ", "github.com/Icold21/lit-graph-agent"),
-        (6.30, 3.45, "КОМАНДА", "AI-RIldium · КП3\n15 декабря 2026"),
-        (10.15, 2.5, "РЕГЛАМЕНТ", "4 минуты доклада\n+ 1 минута вопросов"),
+        (0.78, 6.5, "РЕПОЗИТОРИЙ", "github.com/Icold21/lit-graph-agent"),
+        (7.55, 4.9, "КОМАНДА", "AI-RIldium · КП3 · 15 декабря 2026"),
     ]
     for x, width, label, value in columns:
         typeset(slide, x, 5.80, width, 0.25, label, 11.5, SOFT, True)
