@@ -487,8 +487,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     settings.enable_elbow_cutoff = False
     settings.search_router_enabled = False
-    settings.max_search_candidates = 12
-    settings.candidate_eval_limit = 10
+    settings.max_search_candidates = 12 if args.papers <= 5 else args.papers * 3
+    settings.candidate_eval_limit = 10 if args.papers <= 5 else args.papers * 2
+    settings.llm_cache_enabled = True
     settings.min_concept_papers = 1
     settings.max_concepts_per_paper = 8
     settings.llm_timeout = 600.0
