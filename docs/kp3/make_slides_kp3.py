@@ -451,15 +451,15 @@ def slide_team(prs, blank):
         ui.textbox(slide, x + 0.20, y + 0.82, 3.35, 0.72, contribution, 14, MUTED, line_spacing=1.0)
 
     ui.shadow_card(slide, 8.75, 3.32, 3.75, 1.62, fill=PALE_TEAL, line=GREEN, radius=0.12)
-    ui.textbox(slide, 8.95, 3.44, 3.3, 0.5, "9 / 10", 30, GREEN, True, font=FONT_BOLD)
-    ui.textbox(slide, 8.95, 4.02, 3.35, 0.80, "E2E на 19 темах,\n80 тестов · 0 ошибок QA", 14, MUTED, line_spacing=1.0)
+    ui.textbox(slide, 8.95, 3.44, 3.3, 0.45, "Проверено", 22, GREEN, True, font=FONT_BOLD)
+    ui.textbox(slide, 8.95, 4.00, 3.35, 0.80, "19 тем E2E\n80 тестов · 0 ошибок QA", 14, MUTED, line_spacing=1.0)
 
     ui.shadow_card(slide, 0.75, 5.22, 11.83, 0.90, fill=CARD_ALT, line=BORDER, radius=0.10)
     ui.textbox(slide, 1.0, 5.42, 11.3, 0.5,
                "Сильное: прототип, полный E2E, воспроизводимость. В backlog: живой API и multi-seed.",
                18, INK, True)
     ui.footer(slide, 9, FOOT)
-    ui.notes(slide, "3:35–3:55. Пять ролей, у каждого свой модуль и проверяемые артефакты. Самооценка 9: прототип, полный E2E на 19 темах и воспроизводимость; живой API и multi-seed остаются в backlog.")
+    ui.notes(slide, "3:35–3:55. Пять ролей, у каждого свой модуль и проверяемые артефакты. Проверено: E2E на 19 темах, 80 тестов, 0 ошибок QA; живой API и multi-seed — в backlog.")
     return slide
 
 

@@ -25,7 +25,7 @@
 | Тестовые данные | [`benchmarks/fixtures/scierc20.json`](../../benchmarks/fixtures/scierc20.json) |
 | Код тестирования метрик | [`benchmarks/verify_metrics.py`](../../benchmarks/verify_metrics.py), [`tests/test_benchmark.py`](../../tests/test_benchmark.py) |
 | Индивидуальный вклад | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) |
-| Презентация | [`kp3_presentation.pptx`](kp3_presentation.pptx), [`KP3_SLIDES.md`](KP3_SLIDES.md) |
+| Презентация | [`kp3_presentation.pptx`](kp3_presentation.pptx), [`kp3_presentation.pdf`](kp3_presentation.pdf), [`KP3_SLIDES.md`](KP3_SLIDES.md) |
 
 ---
 
@@ -33,11 +33,12 @@
 
 | Файл | Назначение |
 | --- | --- |
-| `KP3_REPORT.md` | Итоговый отчёт: дорожная карта, факт, архитектура, метрики, риски, вклад, самооценка |
+| `KP3_REPORT.md` | Итоговый отчёт: дорожная карта, факт, архитектура, метрики, риски, вклад, ограничения |
 | `KP3_REPORT.pdf` | Тот же отчёт в PDF (21 страница) |
 | `KP3_REPORT.docx` | Редактируемая версия |
 | `KP3_SLIDES.md` | Структура презентации и текст выступления на 4 минуты |
 | `kp3_presentation.pptx` | Презентация на 10 слайдов |
+| `kp3_presentation.pdf` | Та же презентация в PDF |
 | `make_slides_kp3.py` | Генератор презентации |
 | `RUNBOOK.md` | Установка, настройка, запуск, воспроизведение метрик, troubleshooting |
 | `DEMO.md` | Сценарий демонстрации и чек-лист скриншотов |
