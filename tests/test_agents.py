@@ -1,6 +1,7 @@
 ﻿from lit_graph.agent.core import LiteratureAgent
 from lit_graph.agent.roles import TEAM_ORDER, TEAM_ROLES
 from lit_graph.agent.workflow import LiteratureWorkflow
+from lit_graph.config import settings
 from lit_graph.storage.base_manager import LiteratureManager
 
 
@@ -48,7 +49,8 @@ def test_langgraph_exposes_every_pipeline_node(mock_llm, fake_search_engine, tmp
     assert compiled.checkpointer is not None
 
 
-def test_full_pipeline_uses_every_agent(mock_llm, fake_search_engine, tmp_path):
+def test_full_pipeline_uses_every_agent(mock_llm, fake_search_engine, tmp_path, monkeypatch):
+    monkeypatch.setattr(settings, "min_papers_per_run", 3)
     agent = LiteratureAgent(llm=mock_llm, search_engine=fake_search_engine)
     state, vault = agent.initialize_base(
         base_id="pipeline",
