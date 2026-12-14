@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets"
 EVIDENCE = HERE / "evidence"
 RESULTS = ROOT / "benchmarks" / "results"
+E2E_RESULTS = ROOT / "benchmarks" / "e2e" / "results"
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -124,7 +125,7 @@ def draw_architecture() -> Path:
     bottom = [
         ("LangGraph", ["explicit nodes · edges", "MemorySaver per run"], BLUE),
         ("Obsidian vault", ["Sources/ + Concepts/", "_Overview · .bib"], TEAL),
-        ("Quality loop", ["79 tests · CI 3.10–3.13", "SciERC + independent verifier"], RED),
+        ("Quality loop", ["80 tests · CI 3.10–3.13", "SciERC + independent verifier"], RED),
     ]
     for index, (name, lines, color) in enumerate(bottom):
         box(
@@ -152,7 +153,7 @@ def draw_roadmap() -> Path:
     stages = [
         ("6 Oct", "MVP", "search + filtering + Obsidian notes", "full vault: sources, concepts, bibliography, synthesis", "DONE", GREEN),
         ("5 Nov", "Modular search", "engine catalog, LLM routing, first metrics", "3 engines + SearchRouter; SciERC v1 = 0.349 exact", "DONE", GREEN),
-        ("25 Nov", "Test & stabilize", "ranking calibration, incremental updates", "79 tests, CI matrix, QA agent, safe --update; ranking heuristic", "DONE · caveat", AMBER),
+        ("25 Nov", "Test & stabilize", "ranking calibration, incremental updates", "80 tests, CI matrix, QA agent, safe --update; ranking heuristic", "DONE · caveat", AMBER),
         ("15 Dec", "Final release", "final metrics, demo, documentation", "frozen fixture, CI verifier, LitGraph-E2E, report, deck", "DONE · caveat", AMBER),
     ]
 
@@ -267,6 +268,57 @@ def draw_quality_slide() -> Path:
     return output
 
 
+def draw_e2e_slide() -> Path:
+    """Stage-level E2E chart sized 1:1 for the deck (8.0 x 3.85 in)."""
+    payload = json.loads((E2E_RESULTS / "e2e_qwen2.5-3b.json").read_text(encoding="utf-8"))
+    summary = payload["aggregate"]
+
+    labels = [
+        "Retrieval P@5",
+        "Strong P@5",
+        "Retrieval nDCG@10",
+        "Extraction content F1",
+        "Graph coverage",
+        "QA success",
+    ]
+    values = [
+        summary["retrieval"]["p@5"],
+        summary["retrieval"]["strong_p@5"],
+        summary["retrieval"]["ndcg@10"],
+        summary["extraction_content_relaxed"]["f1"],
+        summary["graph"]["coverage"],
+        summary["success_rate"],
+    ]
+    colors = [BLUE, BLUE, BLUE, VIOLET, AMBER, GREEN]
+
+    fig, ax = plt.subplots(figsize=(8.0, 3.85), dpi=220)
+    fig.patch.set_facecolor(PAPER)
+    ax.set_facecolor(PAPER)
+    y = list(range(len(labels)))[::-1]
+    ax.barh(y, values, color=colors, height=0.60)
+    for index, value in zip(y, values):
+        ax.text(value + 0.018, index, f"{value:.3f}", va="center", fontsize=12.5,
+                fontweight="bold", color=INK)
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=12)
+    ax.set_xlim(0, 1.10)
+    ax.set_xlabel("score", fontsize=11.5)
+    ax.tick_params(axis="x", labelsize=11)
+    ax.set_title(
+        f"LitGraph-E2E · {summary['scenarios']} тем · 5 статей на тему",
+        fontsize=13, fontweight="bold", loc="left",
+    )
+    ax.grid(axis="x", color="#e2e8f0")
+    ax.set_axisbelow(True)
+    for spine in ("top", "right"):
+        ax.spines[spine].set_visible(False)
+    fig.tight_layout(pad=0.4)
+    output = ASSETS / "e2e_slide.png"
+    fig.savefig(output, facecolor=PAPER)
+    plt.close(fig)
+    return output
+
+
 def _paired_ci(new_rows, old_rows, key, samples=5000) -> Tuple[float, float]:
     from benchmarks.verify_metrics import paired_difference_ci
 
@@ -331,6 +383,11 @@ def render_terminal(
 def _verify_excerpt() -> str:
     """Real verifier output, trimmed to the rows that fit on a slide."""
     lines = (EVIDENCE / "verify.txt").read_text(encoding="utf-8").splitlines()
+    e2e_lines = [
+        line.rstrip()
+        for line in lines
+        if line.startswith(("E2E topics:", "E2E retrieval", "E2E extraction", "E2E bootstrap"))
+    ]
     out = [
         "$ python benchmarks/verify_metrics.py --bootstrap 5000",
         "Papers: 20 · fixture: benchmarks/fixtures/scierc20.json",
@@ -348,6 +405,8 @@ def _verify_excerpt() -> str:
             out.extend(["", stripped])
             continue
         if stripped.startswith("PASS:"):
+            if e2e_lines:
+                out.extend(["", *e2e_lines])
             out.extend(["", stripped])
             continue
         if section and stripped.startswith("concepts_content_relaxed"):
@@ -546,6 +605,7 @@ def main() -> int:
     print(f"Wrote {draw_roadmap()}")
     print(f"Wrote {draw_quality()}")
     print(f"Wrote {draw_quality_slide()}")
+    print(f"Wrote {draw_e2e_slide()}")
     graph = draw_graph_hero()
     if graph:
         print(f"Wrote {graph}")

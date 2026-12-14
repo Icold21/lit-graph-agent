@@ -70,7 +70,7 @@ litgraph --check --id transformer_circuits
 Ожидаемо:
 
 ```text
-79 passed
+80 passed
 All checks passed!
 PASS: every committed metric matches an independent recomputation.
 0 errors, 0 warnings
@@ -115,7 +115,7 @@ PASS: every committed metric matches an independent recomputation.
 ## 6. Ключевые числа
 
 ```text
-79 тестов · CI 3.10–3.13 · 0 ошибок QA
+80 тестов · CI 3.10–3.13 · 0 ошибок QA
 8 источников · 57 концептов · 68 заметок · 118 связей
 SciERC: 20 абстрактов · seed 42 · qwen3.5:4b · 0 падений
 F1: 0.422 exact · 0.583 relaxed · 0.629 content relaxed

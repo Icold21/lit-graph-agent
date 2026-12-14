@@ -1,4 +1,6 @@
-﻿Fixture:  D:\PersonalProjects\lit_graph_agent\benchmarks\fixtures\scierc20.json
+﻿C:\Users\Icold\AppData\Local\Programs\Python\Python311\Lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Fixture:  D:\PersonalProjects\lit_graph_agent\benchmarks\fixtures\scierc20.json
 Results:  D:\PersonalProjects\lit_graph_agent\benchmarks\results\scierc_qwen3.5-4b-prompt8.json
 Papers:   20
 
@@ -19,12 +21,11 @@ edges_all_relaxed                0.5825      0.5825   0.0000  OK
   edges_all_exact              0.422  [0.352, 0.495]
   edges_all_relaxed            0.583  [0.516, 0.651]
 
-Paired difference vs scierc_qwen3.5-4b.json (95% bootstrap CI):
-  concepts_all_exact           +0.074  [+0.002, +0.137]
-  concepts_all_relaxed         +0.081  [+0.031, +0.130]
-  concepts_content_exact       +0.073  [-0.009, +0.146]
-  concepts_content_relaxed     +0.079  [+0.028, +0.130]
-  edges_all_exact              +0.074  [+0.002, +0.137]
-  edges_all_relaxed            +0.081  [+0.031, +0.130]
+E2E results:  D:\PersonalProjects\lit_graph_agent\benchmarks\e2e\results\e2e_qwen2.5-3b.json
+E2E scenarios: D:\PersonalProjects\lit_graph_agent\benchmarks\e2e\scenarios.json
+E2E topics:   19
+E2E retrieval and selection: recomputed from ranked/selected ids + qrels.
+E2E extraction: re-pooled from committed per-paper counts.
+E2E bootstrap: 5000 resamples, seed=42, compared with committed CIs.
 
 PASS: every committed metric matches an independent recomputation.

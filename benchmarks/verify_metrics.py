@@ -31,6 +31,8 @@ from benchmarks.scierc_benchmark import GoldPaper, score  # noqa: E402
 
 DEFAULT_FIXTURE = PROJECT_ROOT / "benchmarks" / "fixtures" / "scierc20.json"
 DEFAULT_RESULTS = PROJECT_ROOT / "benchmarks" / "results" / "scierc_qwen3.5-4b-prompt8.json"
+DEFAULT_E2E_RESULTS = PROJECT_ROOT / "benchmarks" / "e2e" / "results" / "e2e_qwen2.5-3b.json"
+DEFAULT_E2E_SCENARIOS = PROJECT_ROOT / "benchmarks" / "e2e" / "scenarios.json"
 
 METRICS = (
     "concepts_all_exact",
@@ -147,6 +149,169 @@ def paired_difference_ci(
     return low, high
 
 
+def _close(left: float, right: float, tolerance: float = 1e-3) -> bool:
+    return abs(left - right) <= tolerance
+
+
+def verify_e2e(
+    results_path: Path,
+    scenarios_path: Path,
+    bootstrap_samples: int = 0,
+) -> List[str]:
+    """Recompute LitGraph-E2E metrics from committed per-scenario ids and qrels.
+
+    Retrieval and selection are recomputed from ``ranked_ids`` / ``selected_ids``
+    and the frozen qrels. Extraction is re-pooled from the stored per-paper
+    counts. No LLM is called.
+    """
+    from benchmarks.e2e.run_e2e import (  # noqa: PLC0415
+        bootstrap_summary,
+        retrieval_metrics,
+        selected_metrics,
+    )
+
+    payload = json.loads(results_path.read_text(encoding="utf-8"))
+    scenarios_payload = json.loads(scenarios_path.read_text(encoding="utf-8"))
+    scenarios = {item["id"]: item for item in scenarios_payload["scenarios"]}
+    per_scenario = payload["per_scenario"]
+    committed = payload["aggregate"]
+    problems: List[str] = []
+
+    if committed["scenarios"] != len(per_scenario):
+        problems.append(
+            f"scenarios: aggregate={committed['scenarios']} per_scenario={len(per_scenario)}"
+        )
+
+    for item in per_scenario:
+        scenario = scenarios.get(item["id"])
+        if scenario is None:
+            problems.append(f"{item['id']}: missing scenario definition")
+            continue
+        expected_retrieval = retrieval_metrics(item["ranked_ids"], scenario["qrels"])
+        for key, value in expected_retrieval.items():
+            if not _close(item["retrieval"][key], value):
+                problems.append(
+                    f"{item['id']}.retrieval.{key}: committed={item['retrieval'][key]} "
+                    f"recomputed={value}"
+                )
+        expected_selection = selected_metrics(item["selected_ids"], scenario["qrels"])
+        for key, value in expected_selection.items():
+            if not _close(item["selection"][key], value):
+                problems.append(
+                    f"{item['id']}.selection.{key}: committed={item['selection'][key]} "
+                    f"recomputed={value}"
+                )
+
+    def mean(values: Sequence[float]) -> float:
+        return round(sum(values) / len(values), 4) if values else 0.0
+
+    retrieval_keys = ["p@5", "strong_p@5", "r@10", "strong_r@10", "ndcg@10", "mrr"]
+    selection_keys = ["precision", "recall", "strong_recall"]
+    for key in retrieval_keys:
+        value = mean([item["retrieval"][key] for item in per_scenario])
+        if not _close(committed["retrieval"][key], value):
+            problems.append(
+                f"aggregate.retrieval.{key}: committed={committed['retrieval'][key]} "
+                f"recomputed={value}"
+            )
+    for key in selection_keys:
+        value = mean([item["selection"][key] for item in per_scenario])
+        if not _close(committed["selection"][key], value):
+            problems.append(
+                f"aggregate.selection.{key}: committed={committed['selection'][key]} "
+                f"recomputed={value}"
+            )
+
+    validation = {
+        "accept_rate": mean([item["validation"]["accept_rate"] for item in per_scenario]),
+        "valid_total": sum(item["validation"]["valid"] for item in per_scenario),
+        "candidates_total": sum(item["validation"]["candidates"] for item in per_scenario),
+    }
+    for key, value in validation.items():
+        if not _close(committed["validation"][key], value):
+            problems.append(
+                f"aggregate.validation.{key}: committed={committed['validation'][key]} "
+                f"recomputed={value}"
+            )
+
+    graph = {
+        "coverage": mean([item["graph"]["coverage"] for item in per_scenario]),
+        "concepts": mean([item["graph"]["concepts"] for item in per_scenario]),
+        "edges": mean([item["graph"]["edges"] for item in per_scenario]),
+    }
+    for key, value in graph.items():
+        if not _close(committed["graph"][key], value):
+            problems.append(
+                f"aggregate.graph.{key}: committed={committed['graph'][key]} recomputed={value}"
+            )
+
+    runtimes = [item["runtime_s"] for item in per_scenario]
+    runtime_mean = mean(runtimes)
+    runtime_median = round(sorted(runtimes)[len(runtimes) // 2], 1)
+    if not _close(committed["runtime_s"], runtime_mean):
+        problems.append(
+            f"aggregate.runtime_s: committed={committed['runtime_s']} recomputed={runtime_mean}"
+        )
+    if not _close(committed["runtime_median_s"], runtime_median, 0.05):
+        problems.append(
+            "aggregate.runtime_median_s: "
+            f"committed={committed['runtime_median_s']} recomputed={runtime_median}"
+        )
+
+    success_rate = mean(
+        [
+            1.0 if item["papers"] > 0 and item["graph"]["qa_errors"] == 0 else 0.0
+            for item in per_scenario
+        ]
+    )
+    if not _close(committed["success_rate"], success_rate):
+        problems.append(
+            f"aggregate.success_rate: committed={committed['success_rate']} "
+            f"recomputed={success_rate}"
+        )
+
+    papers_total = sum(item["papers"] for item in per_scenario)
+    if committed["papers_total"] != papers_total:
+        problems.append(
+            f"aggregate.papers_total: committed={committed['papers_total']} "
+            f"recomputed={papers_total}"
+        )
+
+    for name, key in (
+        ("extraction_exact", "exact"),
+        ("extraction_relaxed", "relaxed"),
+        ("extraction_content_relaxed", "content_relaxed"),
+    ):
+        pooled = {"tp": 0, "predicted": 0, "gold": 0}
+        for item in per_scenario:
+            if item["extraction"]:
+                for field in pooled:
+                    pooled[field] += int(item["extraction"][key][field])
+        for field, value in pooled.items():
+            if committed[name][field] != value:
+                problems.append(f"aggregate.{name}.{field}: committed={committed[name][field]} recomputed={value}")
+
+    if bootstrap_samples == 5000:
+        recomputed_bootstrap = bootstrap_summary(per_scenario, samples=bootstrap_samples, seed=42)
+        for key in ("p@5", "ndcg@10", "content_relaxed_f1", "graph_coverage", "runtime_s"):
+            low, high = committed["bootstrap"][key]
+            new_low, new_high = recomputed_bootstrap[key]
+            if not (_close(low, new_low, 1e-3) and _close(high, new_high, 1e-3)):
+                problems.append(
+                    f"aggregate.bootstrap.{key}: committed=[{low}, {high}] "
+                    f"recomputed=[{new_low}, {new_high}]"
+                )
+
+    print(f"E2E results:  {results_path}")
+    print(f"E2E scenarios: {scenarios_path}")
+    print(f"E2E topics:   {len(per_scenario)}")
+    print("E2E retrieval and selection: recomputed from ranked/selected ids + qrels.")
+    print("E2E extraction: re-pooled from committed per-paper counts.")
+    if bootstrap_samples == 5000:
+        print("E2E bootstrap: 5000 resamples, seed=42, compared with committed CIs.")
+    return problems
+
+
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixture", type=Path, default=DEFAULT_FIXTURE)
@@ -154,6 +319,10 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--compare", type=Path, help="Older result file for a paired F1 difference")
     parser.add_argument("--bootstrap", type=int, default=0, help="Bootstrap resamples for 95%% CI")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--e2e", type=Path, default=DEFAULT_E2E_RESULTS,
+                        help="LitGraph-E2E result file to verify (default: committed 19-topic run)")
+    parser.add_argument("--e2e-scenarios", type=Path, default=DEFAULT_E2E_SCENARIOS,
+                        help="Frozen E2E scenarios with qrels")
     return parser.parse_args(argv)
 
 
@@ -199,10 +368,19 @@ def main(argv: Sequence[str] | None = None) -> int:
             low, high = paired_difference_ci(rows, old_rows, key, args.bootstrap or 5000, args.seed)
             print(f"  {key:28} {diff:+.3f}  [{low:+.3f}, {high:+.3f}]")
 
+    e2e_problems: List[str] = []
+    if args.e2e.exists():
+        print("")
+        e2e_problems = verify_e2e(args.e2e, args.e2e_scenarios, args.bootstrap)
+    else:
+        print("")
+        print(f"SKIP E2E: {args.e2e} not found")
+
     print("")
-    if problems:
-        print(f"FAIL: {len(problems)} mismatched field(s)")
-        for problem in problems[:20]:
+    if problems or e2e_problems:
+        total = len(problems) + len(e2e_problems)
+        print(f"FAIL: {total} mismatched field(s)")
+        for problem in (problems + e2e_problems)[:20]:
             print(f"  {problem}")
         return 1
     print("PASS: every committed metric matches an independent recomputation.")

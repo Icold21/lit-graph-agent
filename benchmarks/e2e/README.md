@@ -38,7 +38,7 @@ lost.
 ## 2. Data and relevance labels
 
 - **Corpus:** 500 SciERC abstracts with gold entity annotations.
-- **Topics:** 8 scenarios, each described by three SciERC concepts.
+- **Topics:** 19 scenarios, each described by three SciERC concepts.
 - **Seed exclusion:** the abstract the concepts were taken from is removed from
   the corpus, so the query cannot be answered by returning the seed itself.
 - **Qrels:** derived from gold annotations, not from the system:

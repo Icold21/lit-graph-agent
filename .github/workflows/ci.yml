@@ -38,3 +38,7 @@ jobs:
       - name: Run Pytest Suite
         run: |
           pytest -v
+
+      - name: Verify committed metrics
+        run: |
+          python benchmarks/verify_metrics.py --bootstrap 5000

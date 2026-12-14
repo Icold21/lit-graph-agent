@@ -48,3 +48,14 @@ def test_committed_scenarios_are_well_formed():
         assert scenario["seed_paper"] not in scenario["qrels"]
         assert scenario["qrels"]
         assert set(scenario["qrels"].values()) <= {1, 2}
+
+
+def test_committed_aggregate_recomputes_without_llm():
+    from benchmarks.verify_metrics import (
+        DEFAULT_E2E_RESULTS,
+        DEFAULT_E2E_SCENARIOS,
+        verify_e2e,
+    )
+
+    problems = verify_e2e(DEFAULT_E2E_RESULTS, DEFAULT_E2E_SCENARIOS)
+    assert problems == []

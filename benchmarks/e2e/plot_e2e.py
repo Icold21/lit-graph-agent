@@ -50,7 +50,12 @@ def main() -> int:
     ax1.set_xticklabels(labels, fontsize=9)
     ax1.set_ylim(0, 1.08)
     ax1.set_ylabel("score", fontsize=10)
-    ax1.set_title("Stage-level metrics (8 topics, 5 papers each)", fontsize=12, fontweight="bold", loc="left")
+    ax1.set_title(
+        f"Stage-level metrics ({summary['scenarios']} topics, 5 papers each)",
+        fontsize=12,
+        fontweight="bold",
+        loc="left",
+    )
     ax1.grid(axis="y", color="#e2e8f0")
     ax1.set_axisbelow(True)
     for spine in ("top", "right"):

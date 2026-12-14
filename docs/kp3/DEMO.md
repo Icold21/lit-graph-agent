@@ -104,7 +104,7 @@ litgraph --check --id transformer_circuits
 
 - `docs/kp2/assets/obsidian_graph_example.png` — реальный граф;
 - `docs/kp3/assets/terminal_qa.png` — QA без ошибок;
-- `docs/kp3/assets/terminal_tests.png` — 79 тестов;
+- `docs/kp3/assets/terminal_tests.png` — 80 тестов;
 - `docs/kp3/assets/terminal_verify.png` — независимый пересчёт;
 - `docs/kp3/assets/quality_kp3.png` — метрики с CI.
 

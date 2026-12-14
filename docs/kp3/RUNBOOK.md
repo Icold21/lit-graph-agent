@@ -243,7 +243,7 @@ python benchmarks/verify_metrics.py --bootstrap 5000
 Ожидаемо:
 
 ```text
-79 passed
+80 passed
 All checks passed!
 PASS: every committed metric matches an independent recomputation.
 ```
@@ -268,9 +268,23 @@ python benchmarks/verify_metrics.py --bootstrap 5000 \
 Скрипт берёт:
 
 - `benchmarks/fixtures/scierc20.json` — 20 абстрактов и gold-разметку;
-- `benchmarks/results/scierc_qwen3.5-4b-prompt8.json` — предсказания модели.
+- `benchmarks/results/scierc_qwen3.5-4b-prompt8.json` — предсказания модели;
+- `benchmarks/e2e/results/e2e_qwen2.5-3b.json` — 19 тем полного E2E;
+- `benchmarks/e2e/scenarios.json` — замороженные темы и qrels.
 
-И заново считает все метрики. Если число не совпало — exit code 1.
+И заново считает SciERC, а для E2E пересчитывает retrieval и selection по
+`ranked_ids` / `selected_ids` и qrels, extraction — по сохранённым counts.
+Если число не совпало — exit code 1.
+
+Полный E2E-прогон (нужна Ollama и SciERC raw data):
+
+```bash
+python benchmarks/e2e/run_e2e.py \
+  --data-dir ./raw_data \
+  --model qwen2.5:3b \
+  --papers 5 \
+  --output benchmarks/e2e/results/e2e_qwen2.5-3b.json
+```
 
 ### Полный прогон (нужна модель)
 
@@ -342,7 +356,7 @@ python benchmarks/plot_results.py \
 - [ ] `litgraph --version` работает.
 - [ ] `litgraph --team` показывает 5 ролей.
 - [ ] `litgraph --tools` показывает 3 движка.
-- [ ] `pytest -q` — 79 passed.
+- [ ] `pytest -q` — 80 passed.
 - [ ] `ruff check lit_graph tests benchmarks` — без ошибок.
 - [ ] `python benchmarks/verify_metrics.py` — PASS.
 - [ ] `litgraph --check --id transformer_circuits` — 0 errors.
