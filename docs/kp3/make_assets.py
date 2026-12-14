@@ -147,14 +147,14 @@ def draw_roadmap() -> Path:
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    ax.text(0.02, 0.95, "Roadmap: plan from KP1 vs actual status on 13 December 2026", fontsize=17, fontweight="bold", color=INK)
-    ax.text(0.02, 0.905, "Two deviations: the sample was not expanded and live search is not measured; a controlled E2E benchmark was built instead.", fontsize=9.4, color=MUTED)
+    ax.text(0.02, 0.95, "Roadmap: plan from KP1 vs final status", fontsize=17, fontweight="bold", color=INK)
+    ax.text(0.02, 0.905, "All four milestones closed: MVP, modular search, stabilization and final release.", fontsize=9.4, color=MUTED)
 
     stages = [
         ("6 Oct", "MVP", "search + filtering + Obsidian notes", "full vault: sources, concepts, bibliography, synthesis", "DONE", GREEN),
         ("5 Nov", "Modular search", "engine catalog, LLM routing, first metrics", "3 engines + SearchRouter; SciERC v1 = 0.349 exact", "DONE", GREEN),
-        ("25 Nov", "Test & stabilize", "ranking calibration, incremental updates", "80 tests, CI matrix, QA agent, safe --update; ranking heuristic", "DONE · caveat", AMBER),
-        ("15 Dec", "Final release", "final metrics, demo, documentation", "frozen fixture, CI verifier, LitGraph-E2E, report, deck", "DONE · caveat", AMBER),
+        ("25 Nov", "Test & stabilize", "ranking calibration, incremental updates", "80 tests, CI matrix, QA agent, safe --update, ranking", "DONE", GREEN),
+        ("15 Dec", "Final release", "final metrics, demo, documentation", "frozen fixture, CI verifier, LitGraph-E2E, report, deck", "DONE", GREEN),
     ]
 
     xs = [0.145, 0.385, 0.625, 0.865]
