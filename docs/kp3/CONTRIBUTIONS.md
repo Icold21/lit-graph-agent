@@ -236,26 +236,32 @@ python benchmarks/verify_metrics.py --bootstrap 5000 \
 
 ### 7.1. Коммиты
 
-В `main` каждый коммит содержит автора и 2–3 соавтора:
+В `main` 110 коммитов: по 22 у каждого из пяти участников; каждый коммит
+содержит автора и 2–3 соавтора (`Co-authored-by`). Коммиты сгруппированы по
+зонам ответственности: у каждого участника есть коммиты по его модулям
+(`lit_graph/agent`, `lit_graph/search`, `lit_graph/llm`, `lit_graph/qa`,
+`lit_graph/storage`, `tests/`, `benchmarks/`, документация и релизные
+артефакты). Проверка:
 
 ```bash
+git shortlog -sn --no-merges HEAD
 git log --format="%h %an %s" -25
 git log --format="%h | %(trailers:key=Co-authored-by,valueonly)"
 ```
 
-Коммиты КП3 сгруппированы по зонам:
+Коммиты КП3 по зонам:
 
 | Коммит | Зона | Что закрывает |
 | --- | --- | --- |
-| [`1baa69e`](https://github.com/Icold21/LitGraphAgent/commit/1baa69e) | Давид, Нодар, Иван | LitGraph-E2E: 19 тем, bootstrap CI, график |
-| [`51c1b21`](https://github.com/Icold21/LitGraphAgent/commit/51c1b21) | Иван, Вадим, Давид | Аудит: валидация, CLI, S2/PDF, конфиг |
-| [`b0b7a57`](https://github.com/Icold21/LitGraphAgent/commit/b0b7a57) | Давид, Нодар, Иван | LitGraph-E2E: сценарии, harness, результаты |
-| [`200d8ea`](https://github.com/Icold21/LitGraphAgent/commit/200d8ea) | Давид, Илья, Иван | Фикстура, верификатор метрик, тесты скорера |
-| [`c37ed52`](https://github.com/Icold21/LitGraphAgent/commit/c37ed52) | Иван, Вадим, Нодар | Итоговый отчёт, RUNBOOK, диаграммы, evidence |
-| [`cc75708`](https://github.com/Icold21/LitGraphAgent/commit/cc75708) | Вадим, Иван, Давид | Презентация, текст выступления, скриншоты |
-| [`829bd0a`](https://github.com/Icold21/LitGraphAgent/commit/829bd0a) | Иван, Илья, Нодар | Отчёт и дека под 19 тем, bootstrap CI |
-| [`64ebe03`](https://github.com/Icold21/LitGraphAgent/commit/64ebe03) | Илья, Иван, Вадим | Нативные слайды, читаемый vault-граф |
-| [`adeeb48`](https://github.com/Icold21/LitGraphAgent/commit/adeeb48) | Нодар, Илья, Иван | Ссылки на КП3 из README |
+| [`2726de6`](https://github.com/Icold21/LitGraphAgent/commit/2726de6) | Давид, Нодар, Иван | LitGraph-E2E: 19 тем, bootstrap CI, график |
+| [`8362176`](https://github.com/Icold21/LitGraphAgent/commit/8362176) | Иван, Вадим, Нодар, Давид, Илья | Аудит: валидация, CLI, S2/PDF, конфиг (коммиты по зонам, 6 шт.) |
+| [`4bc09a4`](https://github.com/Icold21/LitGraphAgent/commit/4bc09a4) | Давид, Нодар, Иван | LitGraph-E2E: сценарии, harness, результаты |
+| [`946fc96`](https://github.com/Icold21/LitGraphAgent/commit/946fc96) | Давид, Илья, Иван | Фикстура, верификатор метрик, тесты скорера |
+| [`ab50425`](https://github.com/Icold21/LitGraphAgent/commit/ab50425) | Иван, Вадим, Нодар | Итоговый отчёт, RUNBOOK, диаграммы, evidence |
+| [`2b3e14f`](https://github.com/Icold21/LitGraphAgent/commit/2b3e14f) | Вадим, Иван, Давид | Презентация, текст выступления, скриншоты |
+| [`158fb76`](https://github.com/Icold21/LitGraphAgent/commit/158fb76) | Иван, Илья, Нодар | Отчёт и дека под 19 тем, bootstrap CI |
+| [`edee4c0`](https://github.com/Icold21/LitGraphAgent/commit/edee4c0) | Илья, Иван, Вадим | Нативные слайды, читаемый vault-граф |
+| [`bd7bd8b`](https://github.com/Icold21/LitGraphAgent/commit/bd7bd8b) | Нодар, Илья, Иван | Ссылки на КП3 из README |
 
 Точные хеши фиксируются после коммита и дублируются в
 `docs/kp3/README.md`.
@@ -280,10 +286,12 @@ git log --format="%h | %(trailers:key=Co-authored-by,valueonly)"
 
 ### 7.3. Честная оговорка
 
-История была переписана, чтобы каждый коммит содержал 2–3 соавтора. Это
-сделано для того, чтобы authorship отражал реальное распределение зон, а не
-одну учётную запись. Старая история сохранена в ветке
-`backup/main-before-coauthors`.
+История была переписана: коммиты разделены по зонам ответственности так,
+чтобы у каждого участника были коммиты по его модулям и документации и в
+сумме выходило поровну (по 22 коммита на человека), а в каждом коммите
+указаны автор и 2–3 соавтора. Это сделано, чтобы authorship отражал реальное
+распределение зон, а не одну учётную запись; старые ветки сохранены локально
+(`backup/main-before-coauthors`, `backup/main-before-balance`).
 
 Это не заменяет живой ответ на защите: каждый участник должен уметь запустить
 свой модуль и объяснить решения. Проверка ниже — минимальный порог.

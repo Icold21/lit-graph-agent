@@ -96,10 +96,10 @@
 
 | Участник | Коммит | Артефакты |
 | --- | --- | --- |
-| Вадим Лялькин | [`87d881c`](https://github.com/Icold21/LitGraphAgent/commit/87d881c) | `docs/GRAPH_MODEL.md` |
-| Нодар Чигладзе | [`423e880`](https://github.com/Icold21/LitGraphAgent/commit/423e880) | `docs/RETRIEVAL.md`, `docs/kp2/DEMO.md` |
-| Давид Чигладзе | [`2b7536e`](https://github.com/Icold21/LitGraphAgent/commit/2b7536e) | SciERC `qwen3.5:4b`, `plot_results.py`, `benchmarks/README.md` |
-| Илья Синко | [`752232a`](https://github.com/Icold21/LitGraphAgent/commit/752232a) | `docs/LLM_LAYER.md` |
+| Вадим Лялькин | [`39e1a46`](https://github.com/Icold21/LitGraphAgent/commit/39e1a46) | `docs/GRAPH_MODEL.md` |
+| Нодар Чигладзе | [`c1704da`](https://github.com/Icold21/LitGraphAgent/commit/c1704da) | `docs/RETRIEVAL.md`, `docs/kp2/DEMO.md` |
+| Давид Чигладзе | [`4516c70`](https://github.com/Icold21/LitGraphAgent/commit/4516c70) | SciERC `qwen3.5:4b`, `plot_results.py`, `benchmarks/README.md` |
+| Илья Синко | [`5448f63`](https://github.com/Icold21/LitGraphAgent/commit/5448f63) | `docs/LLM_LAYER.md` |
 
 Это документальные коммиты по зонам ответственности. Они подтверждают
 владение темой, но не заменяют коммиты в код: до КП3 каждый участник должен
