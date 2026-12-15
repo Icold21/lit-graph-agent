@@ -1,10 +1,11 @@
 ﻿param(
     [string]$StartFile = "",
-    [string]$DoneFile = ""
+    [string]$DoneFile = "",
+    [string]$Title = "LitGraphAgentDemo"
 )
 
 $ErrorActionPreference = "Continue"
-$Host.UI.RawUI.WindowTitle = "LitGraphAgentDemo"
+$Host.UI.RawUI.WindowTitle = $Title
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
 $OutputEncoding = [System.Text.UTF8Encoding]::new()
 

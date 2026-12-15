@@ -10,6 +10,8 @@ Run from the repository root::
 
 from __future__ import annotations
 
+import ctypes
+import os
 import subprocess
 import tempfile
 import time
@@ -20,6 +22,33 @@ import imageio_ffmpeg
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE / "video" / "kp3_demo_live.mp4"
 SCRIPT = HERE / "demo_live.ps1"
+WINDOW_TITLE = "LitGraphAgentDemo"
+
+
+def focus_window(title: str, timeout: float = 15.0) -> int:
+    """Bring the demo console window to the foreground so gdigrab sees it."""
+    user32 = ctypes.windll.user32
+    deadline = time.time() + timeout
+    hwnd = 0
+    while time.time() < deadline:
+        hwnd = user32.FindWindowW(None, title)
+        if hwnd:
+            break
+        time.sleep(0.1)
+    if not hwnd:
+        raise SystemExit(f"Demo window {title!r} did not appear")
+    time.sleep(0.6)  # let Windows Terminal finish its initial layout
+    rect = (ctypes.c_long * 4)()
+    for _ in range(8):
+        user32.ShowWindow(hwnd, 3)  # SW_MAXIMIZE
+        user32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 0x0003)  # topmost
+        user32.SetForegroundWindow(hwnd)
+        time.sleep(0.35)
+        user32.GetWindowRect(hwnd, rect)
+        if rect[2] - rect[0] >= 1900 and rect[3] - rect[1] >= 1000:
+            break
+    time.sleep(0.4)
+    return hwnd
 
 
 def wait_for(path: Path, timeout: float = 180.0) -> bool:
@@ -38,6 +67,25 @@ def main() -> int:
     done_file = tmp / "done.flag"
     raw = tmp / "raw.mp4"
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    title = f"{WINDOW_TITLE}_{os.getpid()}"
+    # Close leftover demo terminals from earlier runs so they cannot steal
+    # the foreground or confuse the window lookup.
+    user32 = ctypes.windll.user32
+    old = []
+
+    @ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+    def collect(h, _):
+        if user32.IsWindowVisible(h):
+            buf = ctypes.create_unicode_buffer(256)
+            user32.GetWindowTextW(h, buf, 256)
+            if buf.value.startswith(WINDOW_TITLE):
+                old.append(h)
+        return True
+
+    user32.EnumWindows(collect, 0)
+    for h in old:
+        user32.PostMessageW(h, 0x0010, 0, 0)  # WM_CLOSE
+    time.sleep(0.3)
 
     command = [
         "powershell.exe",
@@ -48,13 +96,17 @@ def main() -> int:
         "Bypass",
         "-File",
         str(SCRIPT),
+        "-Title",
+        title,
         "-StartFile",
         str(start_file),
         "-DoneFile",
         str(done_file),
     ]
-    shell = subprocess.Popen(command)
-    time.sleep(1.5)
+    # CREATE_NEW_CONSOLE gives the demo its own visible Windows Terminal tab
+    # even when this script itself is started from a hidden console.
+    shell = subprocess.Popen(command, creationflags=0x00000010)
+    focus_window(title)
 
     recorder = subprocess.Popen(
         [

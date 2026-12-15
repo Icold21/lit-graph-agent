@@ -88,9 +88,9 @@ def add_cover(doc: Document) -> None:
     paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
     paragraph.paragraph_format.space_after = Pt(0)
     run = paragraph.add_run(
-        "Команда AI-RIldium  |  13 декабря 2026\n"
+        "Команда №9 AI-RIdium  |  15 декабря 2026\n"
         "github.com/Icold21/LitGraphAgent  |  MIT License\n"
-        "Защита: 15 декабря 2026 · 4 минуты + 1 минута вопросов"
+        "Защита: 15 декабря 2026 · 5 минут доклада + 1 минута вопросов"
     )
     run.font.size = Pt(10)
     run.font.color.rgb = hb.INK
@@ -127,7 +127,7 @@ def build() -> tuple[Path, Path]:
     hb.parse_markdown(doc, REPORT, first_h1=True)
 
     doc.core_properties.title = "LitGraphAgent — итоговый отчёт КП3"
-    doc.core_properties.author = "AI-RIldium"
+    doc.core_properties.author = "AI-RIdium"
     doc.core_properties.subject = "Дорожная карта, архитектура, метрики и вклад участников"
     doc.save(DOCX)
 

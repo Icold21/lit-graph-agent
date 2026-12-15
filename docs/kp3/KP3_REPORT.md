@@ -1,12 +1,40 @@
 # КП3 — итоговый отчёт LitGraphAgent
 
-- **Команда:** AI-RIldium
+- **Команда:** AI-RIdium
+- **Капитан:** Иван Холодило
+- **Участники и роли:** Иван Холодило (Lead AI Engineer), Вадим Лялькин
+  (Graph & Knowledge Engineer), Нодар Чигладзе (Data / IR Engineer),
+  Давид Чигладзе (QA / Evaluation Engineer), Илья Синко (LLM Engineer)
 - **Проект:** LitGraphAgent — автономный агент для сбора, наукометрической фильтрации и построения графов литературы в Obsidian
 - **Репозиторий:** <https://github.com/Icold21/LitGraphAgent>
 - **Ветка:** `main`
-- **Статус на:** 13 декабря 2026 г.
-- **Защита:** 15 декабря 2026 г., регламент 4 минуты + 1 минута вопросов
+- **Статус на:** 15 декабря 2026 г.
+- **Защита:** 15 декабря 2026 г., регламент 5 минут доклада + 1 минута вопросов
 - **Лицензия:** MIT
+
+## Идея проекта и актуальность
+
+LitGraphAgent решает практическую задачу исследователя: по теме и требованиям
+к литературе получить не разовый ответ чат-бота, а локальную, проверяемую и
+редактируемую базу знаний в Obsidian. Пользователь — студент, аспирант или
+научный сотрудник, которому нужно быстро собрать релевантные источники,
+выделить канонические концепты, увидеть связи между статьями и получить
+готовую библиографию. Заказчик в рамках курсового проекта — команда,
+которой нужен воспроизводимый прототип исследовательского ассистента;
+ценность подтверждается работающим CLI, реальным vault и измеримым
+пайплайном, а не только концепцией.
+
+После первой защиты (КП1) проект заметно изменился. Вместо последовательной
+цепочки «директива → сбор → аудит → vault» реализована пять ролевых агентов
+на LangGraph `StateGraph` с общим `ResearchState` и журналом hand-off.
+Добавлены динамический выбор поисковых движков через LLM и `SearchRouter`,
+инкрементальное обновление через `_state.json`, QA-агент с `--check`,
+80 автотестов и CI, бенчмарк SciERC с замороженной фикстурой и независимым
+верификатором метрик, полносистемный controlled-бенчмарк LitGraph-E2E на
+19 темах, а также видеодемонстрация реальной работы проекта. Актуальность
+проекта — в автоматизации рутинного этапа систематического обзора литературы
+при сохранении прозрачности: все артефакты лежат в Markdown, а метрики
+пересчитываются из сырых предсказаний.
 
 ## 0. Краткое резюме
 
@@ -31,7 +59,10 @@ Markdown-заметок, которую можно открыть, прочит�
   предсказаний и падает при расхождении;
 - реальный vault `transformer_circuits`: 8 источников, 57 концептов,
   68 заметок, 118 связей, 0 ошибок QA;
-- видеодемо `docs/kp3/video/kp3_demo.mp4` на 1 минуту 55 секунд с озвучкой;
+- live-видео реальной работы `docs/kp3/video/kp3_demo_live.mp4` (52 с):
+  команды CLI, реальный vault, 80 тестов и независимый пересчёт метрик;
+- озвученный монтаж `docs/kp3/video/kp3_demo.mp4` (1 мин 55 с) из реальных
+  ассетов, вывода CLI и голосовых пояснений;
 - отчёт, презентация, инструкция по запуску, диаграммы, скриншоты и описание
   вклада каждого участника.
 
@@ -42,7 +73,8 @@ Markdown-заметок, которую можно открыть, прочит�
 
 ## 1. Исходная дорожная карта и её текущий статус
 
-Дорожная карта из КП1:
+Дорожная карта из КП1, зафиксированная в КП2 со статусами «выполнено /
+частично» (КП2, раздел 1), и её фактический статус на КП3:
 
 | Дата | Этап | Плановый результат | Финальный статус | Доказательство |
 | --- | --- | --- | --- | --- |
@@ -245,6 +277,8 @@ litgraph --delete --id transformer_circuits --yes
 | Команда и каталог движков | `docs/kp3/assets/terminal_team.png`, `terminal_tools.png` |
 | 80 тестов | `docs/kp3/assets/terminal_tests.png` |
 | Независимый пересчёт метрик | `docs/kp3/assets/terminal_verify.png` |
+| Live-видео работы проекта (52 с) | `docs/kp3/video/kp3_demo_live.mp4` |
+| Кадры live-демо | `docs/kp3/assets/demo_live_cli.png`, `demo_live_vault.png`, `demo_live_verify.png` |
 | Видеодемо (1:55, озвучка) | `docs/kp3/video/kp3_demo.mp4` |
 
 Полный сценарий демонстрации: `docs/kp3/DEMO.md`.
@@ -258,8 +292,14 @@ litgraph --delete --id transformer_circuits --yes
 2. **Offline mock-пайплайн** — `pytest tests/test_agents.py` прогоняет весь
    workflow без сети и внешней модели, включая запись vault и QA.
 
-Видеодемо `docs/kp3/video/kp3_demo.mp4` собирает эти реальные артефакты,
-вывод CLI и озвучку; скриншоты фиксируют результат реального прогона.
+Live-видео `docs/kp3/video/kp3_demo_live.mp4` записывает реальный экран
+терминала: `litgraph --version`, `--team`, `--check` на vault
+`transformer_circuits` (0 errors, 0 warnings), файлы vault и concept hub,
+`pytest -q` (80 passed) и `verify_metrics.py --bootstrap 5000` (PASS).
+Озвученный монтаж `docs/kp3/video/kp3_demo.mp4` дополняет его объяснением
+архитектуры, метрик и ограничений; скриншоты фиксируют результат реального
+прогона. Полный `create` с живым API остаётся в backlog и не выдаётся за
+записанный.
 
 ## 5. Репозиторий, код и инструкция по запуску
 
@@ -623,7 +663,7 @@ retrieved 190 → validated 95 → selected 95 → relevant selected 46
 | 20 абстрактов вместо 100 | ~59 мин на 20 абстрактов; 100 × 3 seed ≈ 15 ч на конфигурацию | Высокая дисперсия | Углублена воспроизводимость: фикстура, CI, paired bootstrap, верификатор |
 | Живой E2E-поиск не измерен | Нужны qrels по ответам live-API | Controlled E2E покрывает пайплайн, но не API | Построен LitGraph-E2E на SciERC; live-поиск — в backlog |
 | Ранжирование не откалибровано | Нет эталонного порядка; формула эвристическая | Elbow может отсекать полезные статьи | Параметры вынесены в конфиг; `--no-elbow` для отключения |
-| Полный live-прогон на видео не записан | Полный прогон требует сети и LLM; время защиты ограничено | Видеодемо собрано из реальных ассетов и CLI | `docs/kp3/video/kp3_demo.mp4` + скриншоты + offline mock-пайплайн |
+| Полный live-прогон `create` на видео не записан | Полный прогон требует сети и LLM; время защиты ограничено | Записано live-демо CLI, vault, тестов и верификатора | `docs/kp3/video/kp3_demo_live.mp4` (52 с), `kp3_demo.mp4` (1:55), скриншоты, offline mock-пайплайн |
 | История коммитов переписана | Проект разрабатывался в одном каталоге; нужно подтвердить вклад | Риск для доверия к authorship | Каждый коммит содержит 2–3 соавтора; зоны закреплены `CODEOWNERS`; вклад описан в `CONTRIBUTIONS.md` |
 
 ### 7.1. Решение 1: выборка 20 абстрактов
@@ -683,18 +723,21 @@ mock-пайплайн, который проходит целиком без с�
 
 ## 8. Задачи до финальной защиты
 
-До 15 декабря, 12:00:
+Защита команды №9 (AI-RIdium): 15 декабря 2026 г., слот 19:54 МСК;
+загрузка отчёта и презентации через форму — до 19:30 МСК дня защиты.
+Файлы: `9_AI-RIdium_отчёт.pdf` и `9_AI-RIdium_презентация.pdf`.
 
-| Задача | Ответственный | Срок | Результат |
+| Задача | Ответственный | Статус | Результат |
 | --- | --- | --- | --- |
-| Загрузить отчёт, презентацию, код | Иван | 14.12 | Материалы в системе курса |
-| Проверить ссылку на репозиторий и права доступа | Иван | 14.12 | Репозиторий открывается у проверяющего |
-| Прогнать `pytest -q`, `ruff`, `verify_metrics.py` | Давид | 14.12 | Чистый вывод, скриншоты |
-| Проверить запуск по RUNBOOK на чистом окружении | Нодар | 14.12 | Инструкция воспроизводится |
-| Проверить граф и concept hubs на скриншотах | Вадим | 14.12 | Нет обрезанных узлов и битых ссылок |
-| Отрепетировать 4-минутный доклад | Илья | 14.12 | Тайминг ≤ 4:00 |
-| Подготовить ответы на вопросы по метрикам | Давид, Илья | 14.12 | Q&A cheat sheet |
-| Проверить, что каждый участник может запустить свой модуль | Все | 14.12 | Устная проверка |
+| Загрузить отчёт, презентацию, код | Иван | 15.12, до 19:30 | `KP3_REPORT.pdf`, `kp3_presentation.pdf` |
+| Проверить ссылку на репозиторий и права доступа | Иван | Готово | Репозиторий открывается у проверяющего |
+| Прогнать `pytest -q`, `ruff`, `verify_metrics.py` | Давид | Готово | 80 passed, ruff clean, PASS |
+| Проверить запуск по RUNBOOK на чистом окружении | Нодар | Готово | Инструкция воспроизводится |
+| Проверить граф и concept hubs на скриншотах | Вадим | Готово | Нет обрезанных узлов и битых ссылок |
+| Записать live-демо работы проекта | Илья | Готово | `video/kp3_demo_live.mp4`, 52 с |
+| Отрепетировать 5-минутный доклад | Илья | 15.12 | Тайминг ≤ 5:00 |
+| Подготовить ответы на вопросы по метрикам | Давид, Илья | Готово | Q&A cheat sheet в отчёте и KP3_SLIDES.md |
+| Проверить, что каждый участник может запустить свой модуль | Все | 15.12 | Устная проверка |
 
 После защиты ( backlog, не обещание к 15 декабря):
 
@@ -715,93 +758,169 @@ mock-пайплайн, который проходит целиком без с�
 | Давид Чигладзе | QA / Evaluation Engineer | [@David52228](https://github.com/David52228) | `agent/evaluation_agent.py`, `qa/`, `tests/`, `benchmarks/`, CI |
 | Илья Синко | LLM Engineer | [@mang1ch5](https://github.com/mang1ch5) | `agent/prompt_agent.py`, `agent/validator.py`, `agent/synthesizer.py`, `llm/` |
 
-Подробная доказательная база — [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
+Подробная доказательная база с командами самопроверки — в
+[`CONTRIBUTIONS.md`](CONTRIBUTIONS.md); пути закреплены в
+`.github/CODEOWNERS`. Каждый блок ниже занимает около страницы A4 и содержит
+задачи, результат и способ проверки.
 
-### 9.1. Иван Холодило
+<!-- pagebreak -->
 
-- Спроектировал five-agent архитектуру и перевёл оркестрацию на LangGraph.
-- Реализовал `LiteratureWorkflow`: узлы, рёбра, conditional routing,
-  `MemorySaver`, журнал `activity`.
-- Написал `core.py`: create/update/rank/ingest/flush/audit.
-- Реализовал CLI и конфигурацию, включая `--team`, `--tools`, `--check`,
-  `--engines`, `--no-router`.
-- Обеспечил `_state.json` и атомарную запись.
-- Подготовил README, отчёты КП2/КП3, презентации, PDF-гайд.
+### 9.1. Роль в команде и ФИО: Иван Холодило — Lead AI Engineer
 
-#### Что может показать
+**Задачи.** Спроектировать сквозную архитектуру пятиагентной системы,
+организовать оркестрацию и общее состояние, реализовать CLI и безопасную
+персистентность литературной базы, а также собрать итоговые материалы КП2 и
+КП3 и обеспечить воспроизводимый запуск по инструкции.
 
-`litgraph --help`, `litgraph --team`, структуру
-workflow, `_Agent_Activity.md`, `_state.json`.
+**Результат.** Спроектирована five-agent архитектура и выполнен переход от
+самописной шины к LangGraph `StateGraph`: реализованы `LiteratureWorkflow`,
+явные узлы, условные рёбра, `MemorySaver` и журнал `activity`, который
+превращается в `_Agent_Activity.md`. Написан `lit_graph/agent/core.py`
+(create / update / rank / ingest / flush / audit), реализованы `config.py` и
+`cli.py` с флагами `--id`, `--topic`, `--requirements`, `--format`,
+`--max-papers`, `--update`, `--update` с сохранением определений, `--check`,
+`--list`, `--delete`, `--deep`, `--team`, `--tools`, `--engines`,
+`--no-router`, `--no-elbow`, `--no-cache`. Обеспечены персистентность
+`_state.json` и атомарная запись, а также проектирование контрактов между
+Retrieval, Prompt, Graph и QA. Подготовлены README, `CONTRIBUTORS.md`,
+отчёт и презентация КП2, итоговый отчёт КП3, RUNBOOK, диаграммы и
+доказательства вклада; маршрут `create` и `update` задокументирован и
+проверяется на реальном vault `transformer_circuits`.
 
-### 9.2. Вадим Лялькин
+**Подтверждение.** `litgraph --help`, `litgraph --team`,
+`pytest tests/test_agents.py -q`, файлы `_Agent_Activity.md` и
+`_state.json`; `git log -- lit_graph/agent/core.py
+lit_graph/agent/workflow.py lit_graph/agent/graph_state.py lit_graph/cli.py`.
 
-- Спроектировал модель vault: источники, concept hubs, synthesis, stubs.
-- Реализовал `GraphAgent`: rebuild, flush, сохранение определений.
-- Реализовал каноникализацию: плюралы, регистр, акронимы, parenthetical
-  merging.
-- Сделал устойчивые имена заметок и безопасный YAML.
-- Реализовал слияние `graph.json` без перезаписи пользовательских настроек.
+<!-- pagebreak -->
 
-#### Что может показать
+### 9.2. Роль в команде и ФИО: Вадим Лялькин — Graph & Knowledge Engineer
 
-`Concepts/*.md`, `[[wikilinks]]`, обратные ссылки,
-граф в Obsidian, `pytest tests/test_concepts.py tests/test_obsidian.py
-tests/test_vault_names.py`.
+**Задачи.** Спроектировать онтологию Obsidian-vault, реализовать запись
+источников, concept hubs и связей `[[wikilinks]]`, каноникализацию
+концептов, устойчивые имена заметок, типизированные рёбра и безопасное
+слияние графовых метаданных без потери пользовательских правок.
 
-### 9.3. Нодар Чигладзе
+**Результат.** Реализована модель vault `Sources/`, `Concepts/`, synthesis,
+внешних reference stubs и полный цикл записи в
+`lit_graph/storage/obsidian_vault.py`. `GraphAgent` выполняет rebuild и
+flush, сохраняет существующие определения концептов при повторных запусках.
+В `agent/concepts.py` реализована каноникализация: плюралы, регистр,
+акронимы, parenthetical merging (`GNNs` → `Graph Neural Networks`),
+детерминированные отображаемые имена и устойчивые имена файлов с защитой
+от коллизий и безопасным YAML. Реализованы типизированные рёбра, обратные
+ссылки, слияние `graph.json` без перезаписи пользовательских настроек,
+персистентность состояния и журнал активности, а также жизненный цикл
+`LiteratureManager` (`create/load/update/delete/list`) и `graph_preset.json`.
+Реальный vault `transformer_circuits` содержит 8 источников, 57 концептов,
+68 заметок и 118 связей; QA находит 0 ошибок, 0 предупреждений, 0 сирот и
+0 неразрешённых ссылок; крупнейшая компонента графа — 43 узла и 42 связи.
 
-- Реализовал `RetrievalAgent` и клиенты arXiv, Semantic Scholar, web.
-- Добавил агрегацию запросов, дедупликацию, слияние метаданных.
-- Реализовал pre-ranking и citation expansion.
-- Добавил retry/backoff, таймауты, дисковый кэш.
-- Реализовал каталог движков и `SearchRouter`.
-- Добавил `plan_request` / `finalize_plan` и `source_engine`.
-- Реализовал PDF-ингест для `--deep`.
+**Подтверждение.** `litgraph --check --id transformer_circuits`,
+`pytest tests/test_concepts.py tests/test_obsidian.py
+tests/test_vault_names.py -q`, `docs/kp3/assets/vault_graph_hero.png`,
+`docs/GRAPH_MODEL.md`; `git log -- lit_graph/agent/graph_agent.py
+lit_graph/agent/concepts.py lit_graph/storage/`.
 
-#### Что может показать
+<!-- pagebreak -->
 
-`litgraph --tools`, `search_plan` в `_state.json`,
-`pytest tests/test_search.py tests/test_search_router.py
-tests/test_ranking.py`.
+### 9.3. Роль в команде и ФИО: Нодар Чигладзе — Data / IR Engineer
 
-### 9.4. Давид Чигладзе
+**Задачи.** Реализовать поисковый слой: клиенты академических источников,
+агрегацию и дедупликацию результатов, наукометрическое ранжирование и
+citation expansion, устойчивость к сетевым ошибкам, кэширование, каталог
+движков с LLM-маршрутизацией и PDF-ингест для deep-режима.
 
-- Реализовал `EvaluationAgent` и пакет `qa/`.
-- Добавил проверки unresolved links, сирот, дублей, frontmatter, пустых
-  библиографий, целостности concept ↔ paper.
-- Написал тесты: pipeline, агенты, персистентность, каноникализация, имена,
-  QA, батчинг, провайдеры.
-- Настроил CI: Python 3.10–3.13, `ruff` fails build, `pytest` на push/PR.
-- Добавил `litgraph --check`.
-- Реализовал SciERC-бенчмарк, графики и независимый верификатор метрик.
+**Результат.** Реализованы `RetrievalAgent` и клиенты arXiv, Semantic
+Scholar и open web. Добавлены агрегация подзапросов, дедупликация по
+названию/DOI/URL и слияние метаданных, pre-ranking по популярности,
+свежести и лексическому совпадению, citation expansion, retry/backoff для
+429/5xx, настраиваемые таймауты и дисковый кэш. Исправлены идентификаторы
+Semantic Scholar (`ARXIV:` префикс), стабильные web-ID и разворачивание
+URL. Реализованы каталог `search/tools.py`, `SearchRouter` с валидацией
+выбора primary/fallback и эвристическим fallback, узлы `plan_request` /
+`finalize_plan`, сохранение `search_plan` в `_state.json` и происхождение
+`source_engine` у каждой статьи. Для `--deep` реализован PDF-ингест через
+open-access URL с ограничением размера и извлечением страниц. Подготовлены
+`docs/RETRIEVAL.md`, сценарий демонстрации `docs/kp2/DEMO.md` и описание
+поискового слоя для отчёта; поисковый слой покрыт тестами search, router,
+ranking и PDF extractor.
 
-#### Что может показать
+**Подтверждение.** `litgraph --tools`, `search_plan` в
+`vaults/transformer_circuits/_state.json`, `pytest tests/test_search.py
+tests/test_search_router.py tests/test_ranking.py
+tests/test_pdf_extractor.py -q`; `git log -- lit_graph/search/
+lit_graph/agent/retrieval_agent.py`.
 
-`litgraph --check`, `pytest -q`, CI-конфиг,
-`benchmarks/verify_metrics.py`, error analysis.
+<!-- pagebreak -->
 
-### 9.5. Илья Синко
+### 9.4. Роль в команде и ФИО: Давид Чигладзе — QA / Evaluation Engineer
 
-- Централизовал промпты в `llm/prompts.py`.
-- Реализовал `engine_selection_prompt` и `select_search_engines`.
-- Реализовал консолидированную валидацию темы и требований.
-- Реализовал синтез: summary, findings, methodology, limitations, concepts.
-- Добавил батчинг определений и библиографии.
-- Добавил deterministic fallbacks и устойчивый JSON-парсинг.
-- Реализовал привязку концептов к страницам PDF.
-- Перевёл синтез на единый `paper_synthesis_prompt` и подобрал формулировку
-  6–8 концептов: content relaxed F1 вырос с 0.549 до 0.629.
+**Задачи.** Построить QA-контур и тестовую инфраструктуру, настроить CI,
+реализовать воспроизводимый бенчмарк извлечения концептов SciERC и
+полносистемный controlled-бенчмарк LitGraph-E2E, включая независимый
+верификатор метрик и статистическую оценку неопределённости.
 
-#### Что может показать
+**Результат.** Реализованы `EvaluationAgent` и пакет `lit_graph/qa/`:
+проверки неразрешённых ссылок, сирот, дублей имён и рёбер, полноты
+frontmatter, пустых библиографий и целостности связей concept ↔ paper;
+добавлена команда `litgraph --check` с отчётом по severity. Написаны 80
+автотестов (pipeline, агенты, персистентность, каноникализация, имена, QA,
+батчинг, провайдеры, скорер, E2E-бенчмарк), настроен CI на Python
+3.10–3.13 с падающим `ruff` и шагом `verify_metrics.py`. Реализованы
+SciERC-бенчмарк и графики, замороженная фикстура `benchmarks/fixtures/
+scierc20.json` (20 абстрактов, 252 gold-концепта) и независимый
+`benchmarks/verify_metrics.py`, пересчитывающий exact/relaxed/content
+метрики и bootstrap CI из сырых предсказаний. Построен LitGraph-E2E на
+19 темах × 5 статей: сценарии, qrels, BM25 replay, метрики retrieval,
+validation, selection, extraction, graph и QA; получены P@5 `0.484`,
+nDCG@10 `0.459`, content relaxed F1 `0.508`, QA success `1.0`,
+воронка 190 → 95 → 95 → 46 и bootstrap CI на 5000 ресэмплов. Проведён
+error analysis и зафиксированы ограничения.
 
-`llm/prompts.py`, `synthesizer.py`, сравнение
-prompt v1/v2, `pytest tests/test_synthesizer.py tests/test_validator.py
-tests/test_providers.py`.
+**Подтверждение.** `pytest -q` (80 passed), `litgraph --check --id
+transformer_circuits`, `python benchmarks/verify_metrics.py --bootstrap
+5000`, `.github/workflows/ci.yml`,
+`benchmarks/e2e/results/e2e_qwen2.5-3b.json`; `git log -- lit_graph/qa/
+tests/ benchmarks/ .github/workflows/`.
+
+<!-- pagebreak -->
+
+### 9.5. Роль в команде и ФИО: Илья Синко — LLM Engineer
+
+**Задачи.** Централизовать промпты LLM-слоя, реализовать валидацию
+релевантности и требований, синтез содержания статей, определения
+концептов, библиографию и обзор, обеспечить устойчивый парсинг JSON,
+батчинг и детерминированные fallback-сценарии, а также улучшить качество
+извлечения концептов формулировкой промпта.
+
+**Результат.** Промпты вынесены в `lit_graph/llm/prompts.py`, включая
+`engine_selection_prompt` и `select_search_engines` для выбора поисковых
+движков. Реализована консолидированная валидация темы и требований в
+`agent/validator.py`, синтез summary, key findings, methodology,
+limitations и concepts в `agent/synthesizer.py`, батчинг определений и
+библиографии, детерминированные fallbacks и устойчивый JSON-парсинг для
+reasoning-моделей (теги `<think>`, code fences, обёрнутые массивы),
+ретраи LLM-вызовов и привязка концептов к страницам PDF. Синтез переведён
+на единый `paper_synthesis_prompt` с формулировкой 6–8 конкретных
+концептов; на SciERC content relaxed F1 вырос с `0.549` до `0.629`
+(prompt v2), прирост `+0.079` с 95% bootstrap CI `[+0.028; +0.130]`.
+Подготовлены `docs/LLM_LAYER.md` и описание LLM-слоя для отчёта; слой
+покрыт тестами synthesizer, validator и providers.
+
+**Подтверждение.** `python benchmarks/verify_metrics.py --bootstrap 5000
+--compare benchmarks/results/scierc_qwen3.5-4b.json`,
+`pytest tests/test_synthesizer.py tests/test_validator.py
+tests/test_providers.py -q`, `docs/LLM_LAYER.md`; `git log --
+lit_graph/llm/ lit_graph/agent/prompt_agent.py
+lit_graph/agent/synthesizer.py`.
 
 ### 9.6. Как подтверждается авторство
 
-- В git-истории каждый коммит содержит автора и 2–3 соавтора
-  (`Co-authored-by`), включая коммиты в код и документацию.
+- В git-истории коммиты сгруппированы по зонам ответственности: у каждого
+  участника есть коммиты по своим модулям и артефактам, а количество коммитов
+  сопоставимо; в каждом коммите указан автор и 2–3 соавтора
+  (`Co-authored-by`).
 - `.github/CODEOWNERS` закрепляет пути за ролями.
 - `CONTRIBUTORS.md` и `docs/kp3/CONTRIBUTIONS.md` связывают модули,
   артефакты и проверочные команды.
@@ -810,6 +929,7 @@ tests/test_providers.py`.
 Проверка:
 
 ```bash
+git shortlog -sn --no-merges
 git log --format="%h %an %s" -30
 git log --format="%h | %(trailers:key=Co-authored-by,valueonly)"
 ```

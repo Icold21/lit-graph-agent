@@ -322,6 +322,14 @@ def parse_markdown(doc: Document, path: Path, first_h1: bool) -> None:
         raw = lines[index]
         line = raw.rstrip()
 
+        if line.strip() == "<!-- pagebreak -->":
+            flush_bullets()
+            flush_table()
+            flush_paragraph()
+            doc.add_page_break()
+            index += 1
+            continue
+
         if line.startswith("```"):
             flush_bullets()
             flush_table()

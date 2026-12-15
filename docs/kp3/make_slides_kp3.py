@@ -4,7 +4,7 @@ Run from the repository root::
 
     python docs/kp3/make_slides_kp3.py
 
-Output: docs/kp3/kp3_presentation.pptx (10 slides, 4-minute talk).
+Output: docs/kp3/kp3_presentation.pptx (11 slides, 5-minute talk).
 """
 
 from __future__ import annotations
@@ -128,14 +128,14 @@ def slide_title(prs, blank):
 
     columns = [
         (0.78, 6.5, "РЕПОЗИТОРИЙ", "github.com/Icold21/lit-graph-agent"),
-        (7.55, 4.9, "КОМАНДА", "AI-RIldium · КП3 · 15 декабря 2026"),
+        (7.55, 4.9, "КОМАНДА", "AI-RIdium · №9 · 15 декабря 2026"),
     ]
     for x, width, label, value in columns:
         typeset(slide, x, 5.80, width, 0.25, label, 11.5, SOFT, True)
         typeset(slide, x, 6.10, width, 0.62, value, 14.5, INK, True, line_spacing=1.05)
 
     ui.footer(slide, 1, FOOT)
-    ui.notes(slide, "0:00–0:15. LitGraphAgent превращает тему в готовый Obsidian-граф: источники, концепты, связи и библиографию. Всё локально, в Markdown.")
+    ui.notes(slide, "0:00–0:15. LitGraphAgent превращает тему и требования в готовый Obsidian-граф: источники, концепты, связи и библиографию. Всё локально, в Markdown.")
     return slide
 
 
@@ -161,7 +161,7 @@ def slide_problem(prs, blank):
                "Цель: локальный граф смысловых концептов, который можно читать и править руками",
                18, INK, True)
     ui.footer(slide, 2, FOOT)
-    ui.notes(slide, "0:15–0:40. Проблема не в отсутствии статей, а в их количестве: шум, потерянные связи и рутина. Пайплайн закрывает всё три: тема → проверенные источники → граф → библиография.")
+    ui.notes(slide, "0:15–0:30. Проблема не в отсутствии статей, а в их количестве: шум, потерянные связи и рутина. Пайплайн закрывает все три: тема → проверенные источники → граф → библиография.")
     return slide
 
 
@@ -223,7 +223,7 @@ def slide_roadmap(prs, blank):
         16, GREEN, True,
     )
     ui.footer(slide, 3, FOOT)
-    ui.notes(slide, "0:40–1:10. Все четыре вехи закрыты в срок: MVP, модульный поиск, стабилизация и финальный релиз. Полный vault, три движка, 80 тестов, LitGraph-E2E, отчёт и доклад.")
+    ui.notes(slide, "0:30–1:05. Путь проекта: от MVP и модульного поиска в КП1–КП2 к стабилизации и финальному релизу. Все четыре вехи закрыты в срок; по ходу курса оркестрация переведена на LangGraph, выбор движков отдан LLM, добавлены QA, CI и два бенчмарка.")
     return slide
 
 
@@ -280,7 +280,7 @@ def slide_architecture(prs, blank):
         14, SOFT,
     )
     ui.footer(slide, 4, FOOT)
-    ui.notes(slide, "1:10–1:40. Пять ролей: Lead, Retrieval, Prompt, Graph, QA. Общее состояние ResearchState, явные узлы LangGraph, журнал hand-off. Бизнес-логика — в агентах, граф только маршрутизирует.")
+    ui.notes(slide, "1:05–1:40. Архитектура — пять ролей: Lead, Retrieval, Prompt, Graph, QA. Общее состояние ResearchState, явные узлы LangGraph, журнал hand-off. Бизнес-логика — в агентах, граф только маршрутизирует.")
     return slide
 
 
@@ -311,7 +311,7 @@ def slide_prototype(prs, blank):
         12.5, INK, True, font="Consolas",
     )
     ui.footer(slide, 5, FOOT)
-    ui.notes(slide, "1:40–2:10. Это реальный vault: 8 источников, 57 концептов, 118 связей, 0 ошибок QA. Слева — концепты, справа — источники; каждое ребро — реальный [[wikilink]] из заметки.")
+    ui.notes(slide, "1:40–2:10. Результат — работающий прототип. Это реальный vault: 8 источников, 57 концептов, 118 связей, 0 ошибок QA. Слева — концепты, справа — источники; каждое ребро — реальный [[wikilink]] из заметки.")
     return slide
 
 
@@ -347,7 +347,7 @@ def slide_quality(prs, blank):
         13, TEAL, True,
     )
     ui.footer(slide, 6, FOOT)
-    ui.notes(slide, "2:10–2:45. Главный результат — полный E2E на 19 темах: P@5 0.484, nDCG@10 0.459, content F1 0.508, QA 1.0. SciERC на 20 абстрактах остаётся baseline: exact 0.422, relaxed 0.583, content 0.629, прирост промпта +0.079.")
+    ui.notes(slide, "2:10–2:50. Метрики и их обоснование. Главный результат — полный E2E на 19 темах × 5 статей: P@5 0.484, nDCG@10 0.459, content F1 0.508, QA 1.0; воронка 190 → 95 → 95 → 46. SciERC на 20 абстрактах остаётся baseline: exact 0.422, relaxed 0.583, content 0.629, прирост промпта +0.079 с CI, не пересекающим ноль.")
     return slide
 
 
@@ -379,19 +379,57 @@ def slide_repro(prs, blank):
                "python benchmarks/verify_metrics.py --bootstrap 5000",
                14, INK, True, font="Consolas")
     ui.footer(slide, 7, FOOT)
-    ui.notes(slide, "2:45–3:10. Метрики не нарисованы: фикстура, сырые предсказания, скорер, верификатор. Все числа пересчитываются без LLM, расхождений нет. Плюс 80 тестов и CI.")
+    ui.notes(slide, "2:50–3:15. Метрики воспроизводимы: фикстура, сырые предсказания, скорер, независимый верификатор. Все числа пересчитываются без LLM, расхождений нет. Плюс 80 тестов и CI.")
+    return slide
+
+
+def slide_demo(prs, blank):
+    slide = new_slide(prs, blank)
+    ui.section(slide, "Демонстрация")
+    typeset(slide, 0.75, 0.72, 11.9, 0.8, "Live-демо: реальный запуск проекта", 40, INK, True, font=FONT_BOLD)
+
+    shots = [
+        ("demo_live_cli.png", "1 · CLI", "litgraph --version, --team, --check", GREEN),
+        ("demo_live_vault.png", "2 · Vault", "файлы transformer_circuits и concept hub", PURPLE),
+        ("demo_live_verify.png", "3 · Тесты и метрики", "pytest -q: 80 passed · verify_metrics: PASS", TEAL),
+    ]
+    for index, (asset, title, caption, accent) in enumerate(shots):
+        x = 0.75 + index * 4.03
+        ui.shadow_card(slide, x, 1.58, 3.78, 2.20, fill=CARD, line=accent, radius=0.10)
+        picture(slide, ASSETS / asset, x + 0.06, 1.63, 3.66, 2.10)
+        typeset(slide, x, 3.92, 3.78, 0.30, title, 15, accent, True)
+        typeset(slide, x, 4.24, 3.78, 0.32, caption, 12.5, MUTED)
+
+    ui.shadow_card(slide, 0.75, 4.82, 11.83, 1.42, fill=PALE_TEAL, line=TEAL, radius=0.10)
+    typeset(
+        slide, 1.0, 4.98, 11.3, 0.32,
+        "Видео: docs/kp3/video/kp3_demo_live.mp4 (52 с, запись экрана) · kp3_demo.mp4 (1:55, озвучка)",
+        16, INK, True,
+    )
+    typeset(
+        slide, 1.0, 5.38, 11.3, 0.32,
+        "Команды: litgraph --version / --team / --check → python -m pytest -q → verify_metrics.py --bootstrap 5000",
+        13.5, INK, font="Consolas",
+    )
+    typeset(
+        slide, 1.0, 5.78, 11.3, 0.32,
+        "Офлайн-демо не требует сети и LLM; полный create на живом API описан в RUNBOOK и остаётся отдельным сценарием.",
+        13.5, MUTED,
+    )
+    ui.footer(slide, 8, FOOT)
+    ui.notes(slide, "3:15–3:50. Демонстрация работы проекта: на реальном экране видны CLI, QA vault с 0 ошибок, файлы и concept hub, 80 прошедших тестов и PASS независимого пересчёта метрик. Полный create с живым API не записан и честно указан как отдельный сценарий.")
     return slide
 
 
 def slide_changes(prs, blank):
     slide = new_slide(prs, blank)
-    ui.section(slide, "Изменения плана")
-    ui.heading(slide, "Что изменилось и чего нет", 40)
+    ui.section(slide, "Итоги: план и факт")
+    ui.heading(slide, "Ожидания и реальность", 40)
 
     rows = [
         ("SciERC: 100 абстрактов × 3 seed", "20 × 1 seed", "~15 ч на конфигурацию", "фикстура, CI, bootstrap"),
         ("Живой E2E-поиск", "не измерен", "нет qrels по ответам API", "E2E на 19 темах SciERC"),
-        ("Видео демонстрации", "записано", "реальные ассеты и CLI", "kp3_demo.mp4"),
+        ("Видео демонстрации", "записано", "live-экран 52 с + монтаж 1:55", "kp3_demo_live.mp4, kp3_demo.mp4"),
         ("Калибровка ранжирования", "эвристика", "нет эталонного порядка", "--no-elbow, параметры"),
     ]
     headers = ["План", "Факт", "Причина", "Компенсация"]
@@ -426,8 +464,8 @@ def slide_changes(prs, blank):
     ui.textbox(slide, 1.0, 5.80, 11.3, 0.4,
                "Итоговая цель не изменилась: тема → проверенные источники → граф → библиография.",
                18, INK, True)
-    ui.footer(slide, 8, FOOT)
-    ui.notes(slide, "3:10–3:35. Честно: SciERC-выборка 20 вместо 100, живой API-поиск не измерен — вместо него E2E на 19 темах SciERC, видеодемо записано на 1:55, ранжирование — эвристика. Причины названы, компенсация — фикстура, CI, E2E и mock-пайплайн. Цель не изменилась.")
+    ui.footer(slide, 9, FOOT)
+    ui.notes(slide, "3:50–4:25. Итоги: ожидания и реальность. SciERC-выборка 20 вместо 100, живой API-поиск не измерен — вместо него E2E на 19 темах SciERC, видео записано (live 52 с и монтаж 1:55), ранжирование осталось эвристикой. Причины и компенсация названы: фикстура, CI, E2E и mock-пайплайн. Цель не изменилась.")
     return slide
 
 
@@ -458,8 +496,8 @@ def slide_team(prs, blank):
     ui.textbox(slide, 1.0, 5.42, 11.3, 0.5,
                "Сильное: прототип, полный E2E, воспроизводимость. В backlog: живой API и multi-seed.",
                18, INK, True)
-    ui.footer(slide, 9, FOOT)
-    ui.notes(slide, "3:35–3:55. Пять ролей, у каждого свой модуль и проверяемые артефакты. Проверено: E2E на 19 темах, 80 тестов, 0 ошибок QA; живой API и multi-seed — в backlog.")
+    ui.footer(slide, 10, FOOT)
+    ui.notes(slide, "4:25–4:45. Команда — пять ролей, у каждого свой модуль, проверяемые коммиты и артефакты. Проверено: E2E на 19 темах, 80 тестов, 0 ошибок QA; живой API и multi-seed — в backlog.")
     return slide
 
 
@@ -483,8 +521,8 @@ def slide_final(prs, blank):
     ui.textbox(slide, 0.78, 6.05, 11.8, 0.35,
                "Python 3.10+ · MIT · Obsidian-native · 80 tests · SciERC + E2E",
                14, SOFT)
-    ui.footer(slide, 10, FOOT)
-    ui.notes(slide, "3:55–4:00. Спасибо. Ссылки на репозиторий, отчёт и инструкцию по запуску. Готовы к вопросам.")
+    ui.footer(slide, 11, FOOT)
+    ui.notes(slide, "4:45–5:00. Спасибо. Ссылки на репозиторий, отчёт и инструкцию по запуску. Готовы к вопросам.")
     return slide
 
 
@@ -501,6 +539,7 @@ def build() -> Path:
     slide_prototype(prs, blank)
     slide_quality(prs, blank)
     slide_repro(prs, blank)
+    slide_demo(prs, blank)
     slide_changes(prs, blank)
     slide_team(prs, blank)
     slide_final(prs, blank)
