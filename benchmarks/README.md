@@ -36,7 +36,7 @@ SciERC relation types. Reporting a relation F1 would be misleading.
 ## Full-system benchmark
 
 The concept benchmark is complemented by **LitGraph-E2E**, a controlled
-end-to-end run over 8 SciERC topics and 5 papers each. It executes search →
+end-to-end run over 19 SciERC topics and 5 papers each. It executes search →
 validation → selection → synthesis → graph → QA with a local BM25 replay
 backend and reports retrieval, selection, extraction, graph, QA and runtime
 metrics. See [`e2e/README.md`](e2e/README.md) for the protocol, results and

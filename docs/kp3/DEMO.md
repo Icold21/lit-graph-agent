@@ -8,8 +8,6 @@
   запись экрана терминала**: реальные команды CLI, QA vault, файлы vault и
   concept hub, `pytest -q` (80 passed) и `verify_metrics.py` (PASS).
   Исходник записи: `make_live_video.py`, сценарий: `demo_live.ps1`.
-- [`video/kp3_demo.mp4`](video/kp3_demo.mp4) — озвученный монтаж 1:55 из
-  реальных ассетов и вывода CLI; исходник: `make_video_demo.py`.
 
 ---
 
@@ -186,5 +184,4 @@ SciERC.
 Живой поиск через API, калибровка ранжирования и расширенная выборка.
 Controlled E2E на SciERC построен; live-API остаётся в backlog. Всё
 перечислено в отчёте. Демонстрация записана:
-`docs/kp3/video/kp3_demo_live.mp4` (52 с) и `docs/kp3/video/kp3_demo.mp4`
-(1:55, озвучка).
+`docs/kp3/video/kp3_demo_live.mp4` (52 с).
